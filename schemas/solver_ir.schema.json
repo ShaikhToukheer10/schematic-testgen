@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShaikhToukheer10/schematic-testgen/blob/main/schemas/solver_ir.schema.json",
+  "title": "SolverIR",
+  "description": "Frozen intermediate representation of expected electrical readings for one board. The LLM writer and the grounding validator both consume this document. Numbers here come from the node solver, not from the language model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metadata", "power_inputs", "stages", "nodes"],
+  "properties": {
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "power_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/power_input" }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/stage" }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["board_name", "revision", "project", "description", "kicad_version", "answer_key"],
+      "properties": {
+        "board_name": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "project": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "kicad_version": { "type": "string", "minLength": 1 },
+        "answer_key": { "type": "string", "minLength": 1 }
+      }
+    },
+    "power_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "nominal_voltage_v", "connector", "notes"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "nominal_voltage_v": { "type": "number" },
+        "connector": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "order", "description", "output_nets"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "order": { "type": "integer", "minimum": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "output_nets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "stimulus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["power_applied", "input_voltage_v", "sensor_input_v", "mcu_output"],
+      "properties": {
+        "power_applied": { "type": "boolean" },
+        "input_voltage_v": { "type": ["number", "null"] },
+        "sensor_input_v": { "type": ["number", "null"] },
+        "mcu_output": { "type": ["string", "null"], "enum": ["low", "high", null] }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "typ", "max", "unit"],
+      "properties": {
+        "min": { "type": "number" },
+        "typ": { "type": "number" },
+        "max": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "contributing_part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["refdes", "value", "tolerance", "role"],
+      "properties": {
+        "refdes": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 },
+        "tolerance": { "type": ["string", "null"] },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fault_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition", "suspect_stage", "suspect_parts", "note"],
+      "properties": {
+        "condition": { "type": "string", "enum": ["low", "high", "zero"] },
+        "suspect_stage": { "type": "string", "minLength": 1 },
+        "suspect_parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "stage_id",
+        "sequence",
+        "net_name",
+        "test_point",
+        "measurement_type",
+        "stimulus",
+        "expected",
+        "upstream_nodes",
+        "derivation_method",
+        "derivation_note",
+        "contributing_parts",
+        "fault_signatures"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "stage_id": { "type": "string", "minLength": 1 },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "net_name": { "type": "string", "minLength": 1 },
+        "test_point": { "type": "string", "minLength": 1 },
+        "measurement_type": {
+          "type": "string",
+          "enum": ["dc_voltage", "ripple", "resistance", "continuity"]
+        },
+        "stimulus": { "$ref": "#/$defs/stimulus" },
+        "expected": { "$ref": "#/$defs/expected" },
+        "upstream_nodes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "derivation_method": {
+          "type": "string",
+          "enum": ["spice", "block_rule", "passive"]
+        },
+        "derivation_note": { "type": "string", "minLength": 40 },
+        "contributing_parts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/contributing_part" }
+        },
+        "fault_signatures": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/fault_signature" }
+        }
+      }
+    }
+  }
+}

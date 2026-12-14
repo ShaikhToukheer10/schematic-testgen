@@ -1,0 +1,145 @@
+"""Deterministic technician wording. No language model is called."""
+
+from __future__ import annotations
+
+from testgen.ir.models import Node
+
+SECTION_POWER_OFF = "Power-Off Safety"
+SECTION_RAILS = "Power-On Rails"
+SECTION_SIGNAL = "Signal & Functional"
+
+SECTION_ORDER = (SECTION_POWER_OFF, SECTION_RAILS, SECTION_SIGNAL)
+
+SECTION_NOTES = {
+    SECTION_POWER_OFF: "Disconnect the bench supply from J1 before these steps.",
+    SECTION_RAILS: (
+        "Connect the bench supply to J1. Red on pin 1, black on pin 2. "
+        "Set 24.0 V and confirm it on TP1 before the later steps."
+    ),
+    SECTION_SIGNAL: (
+        "Leave the 24 V supply on. Change the sensor input and the MCU input "
+        "only when the step says so."
+    ),
+}
+
+RAIL_NETS = frozenset(
+    {
+        "NET_24V_IN",
+        "NET_24V_FUSED",
+        "NET_24V_PROT",
+        "NET_5V_RAIL",
+        "NET_3V3_RAIL",
+    }
+)
+
+COLUMNS = (
+    "Step No.",
+    "Test Point",
+    "Instrument Setting",
+    "Stimulus/Setup",
+    "Instruction",
+    "Expected Min",
+    "Expected Max",
+    "Measured Value",
+    "Pass/Fail",
+    "If Fail Check",
+)
+
+
+def sheet_section(node: Node) -> str:
+    if node.measurement_type in {"resistance", "continuity"} or not node.stimulus.power_applied:
+        return SECTION_POWER_OFF
+    if node.measurement_type == "ripple" or node.net_name in RAIL_NETS:
+        return SECTION_RAILS
+    return SECTION_SIGNAL
+
+
+def instrument_setting(node: Node) -> str:
+    return {
+        "dc_voltage": "DC volts",
+        "ripple": "Scope AC, 20 mV/div, or meter AC mV",
+        "resistance": "Ohms. Supply disconnected.",
+        "continuity": "Continuity. Supply disconnected.",
+    }[node.measurement_type]
+
+
+def stimulus_text(node: Node) -> str:
+    if not node.stimulus.power_applied:
+        return "Bench supply disconnected from J1. Board unpowered."
+    parts = ["J1 set to 24.0 V (red on pin 1, black on pin 2)."]
+    sensor = node.stimulus.sensor_input_v
+    if sensor is not None:
+        parts.append(f"Sensor input J3 set to {sensor:.1f} V.")
+    if node.stimulus.mcu_output == "low":
+        parts.append("MCU input J4 at 0 V, no jumper.")
+    elif node.stimulus.mcu_output == "high":
+        parts.append(
+            "MCU input on: jumper TP4 to TP8, or set a second supply to 3.3 V on J4 pin 1."
+        )
+    return " ".join(parts)
+
+
+def instruction(node: Node) -> str:
+    point = node.test_point
+    net = node.net_name
+    if node.measurement_type == "continuity":
+        return (
+            "Put one meter lead on J1 pin 2 and the other on TP10. "
+            "The meter should beep. A reading above 1 ohm is a fail."
+        )
+    if node.measurement_type == "resistance":
+        extra = {
+            "NET_5V_RAIL": " About 47 ohms is correct. That is preload resistor R7, not a short.",
+            "NET_3V3_RAIL": " About 330 ohms is correct. That is load resistor R8, not a short.",
+            "NET_OUT_24V": (
+                " About 2.2 kilohms is correct. That is load resistor R13. "
+                "Near 0 ohms means Q1 is shorted."
+            ),
+            "NET_24V_PROT": (
+                " Wait two seconds for the capacitor to charge. "
+                "Under 10 kilohms is a short. A very high reading or OL is a pass."
+            ),
+        }.get(net, "")
+        return f"Black lead on TP10. Red lead on {point} ({net}). Write the ohms you read.{extra}"
+    if node.measurement_type == "ripple":
+        return (
+            "Black lead on TP10. Red lead on TP3 (NET_5V_RAIL). "
+            "Prefer a scope on AC, 20 mV per division. The limit is 50 mV peak to peak. "
+            "With only a meter, use AC millivolts and fail the step if the reading is above 20 mV."
+        )
+    return (
+        f"Black lead on TP10. Red lead on {point} ({net}). "
+        "Meter on DC volts. Write the reading in Measured Value."
+    )
+
+
+def fail_text(node: Node) -> str:
+    order = {"zero": 0, "low": 1, "high": 2}
+    chunks: list[str] = []
+    for signature in sorted(node.fault_signatures, key=lambda item: order[item.condition]):
+        refs = ", ".join(signature.suspect_parts)
+        label = {
+            "zero": "If the reading is zero",
+            "low": "If the reading is low",
+            "high": "If the reading is high",
+        }[signature.condition]
+        chunks.append(f"{label}, check {refs}. {signature.note}")
+    return " ".join(chunks)
+
+
+def format_limit(value: float, unit: str) -> str:
+    if unit == "V":
+        return f"{value:.2f} V"
+    if unit == "mVpp":
+        return f"{value:.0f} mVpp"
+    if unit == "ohm":
+        if value >= 1_000_000:
+            return f"{value / 1_000_000:.0f} Mohm"
+        if value >= 1000:
+            scaled = value / 1000
+            text = f"{scaled:.0f}" if scaled == int(scaled) else f"{scaled:.1f}"
+            return f"{text} kohm"
+        if float(value) == int(value):
+            return f"{int(value)} ohm"
+        return f"{value:.1f} ohm"
+    return f"{value:g} {unit}"

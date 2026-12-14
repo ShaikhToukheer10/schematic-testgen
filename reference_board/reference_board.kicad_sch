@@ -1,0 +1,8733 @@
+(
+  kicad_sch
+  (version 20260306)
+  (generator "testgen")
+  (generator_version "0.1.0")
+  (uuid "4af60e44-5611-5980-804c-5075e058c3cf")
+  (paper "A3")
+  (
+    title_block
+    (title "24V Industrial Control Interface")
+    (date "2026-12-14")
+    (rev "A")
+    (company "schematic-testgen")
+    (comment 1 "Five-stage reference board. Symbols are embedded.")
+    (comment 2 "Open in KiCad 10.0. Logic ground and power ground are tied.")
+  )
+  (
+    lib_symbols
+    (
+      symbol
+      "testgen:R"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "R"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "R"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "R"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "R_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "R_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:F"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "F"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "F"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "F"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "F_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "F_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:L"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "L"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "L"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "L"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "L_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "L_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:C"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "C_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "C_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:CP"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "CP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "CP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "CP_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "CP_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "+" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "-" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:D"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "D_0_1"
+        (
+          rectangle
+          (start -2.54 -2.54)
+          (end 2.54 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "D_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:Z"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "Z"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "Z"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "Z_0_1"
+        (
+          rectangle
+          (start -2.54 -2.54)
+          (end 2.54 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "Z_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:J"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "J"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "J"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "J"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "J_0_1"
+        (
+          rectangle
+          (start -3.81 -5.08)
+          (end 3.81 5.08)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "J_1_1"
+        (
+          pin
+          passive
+          line
+          (at 6.35 2.54 180)
+          (length 2.54)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 6.35 -2.54 180)
+          (length 2.54)
+          (name "2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:TP"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "TP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "TP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "TP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "TP_0_1"
+        (
+          rectangle
+          (start -2.54 -2.54)
+          (end 2.54 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "TP_1_1"
+        (
+          pin
+          passive
+          line
+          (at 0.00 0.00 0)
+          (length 0.00)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:LM2596"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "LM2596"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "LM2596"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "LM2596_0_1"
+        (
+          rectangle
+          (start -10.16 -7.62)
+          (end 10.16 7.62)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "LM2596_1_1"
+        (
+          pin
+          power_in
+          line
+          (at -12.70 5.08 0)
+          (length 2.54)
+          (name "VIN" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at -12.70 -5.08 0)
+          (length 2.54)
+          (name "~{ON/OFF}" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 0.00 -10.16 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_out
+          line
+          (at 12.70 5.08 180)
+          (length 2.54)
+          (name "OUTPUT" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at 12.70 -2.54 180)
+          (length 2.54)
+          (name "FB" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:AMS1117"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "AMS1117"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "AMS1117"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "AMS1117_0_1"
+        (
+          rectangle
+          (start -8.89 -6.35)
+          (end 8.89 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "AMS1117_1_1"
+        (
+          pin
+          power_in
+          line
+          (at -11.43 2.54 0)
+          (length 2.54)
+          (name "VIN" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 0.00 -8.89 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_out
+          line
+          (at 11.43 2.54 180)
+          (length 2.54)
+          (name "VOUT" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_out
+          line
+          (at 11.43 -2.54 180)
+          (length 2.54)
+          (name "TAB" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:LM358"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "LM358"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "LM358"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "LM358_1_1"
+        (
+          rectangle
+          (start -10.16 -6.35)
+          (end 10.16 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (
+          pin
+          input
+          line
+          (at -12.70 2.54 0)
+          (length 2.54)
+          (name "+" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at -12.70 -2.54 0)
+          (length 2.54)
+          (name "-" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          output
+          line
+          (at 12.70 0.00 180)
+          (length 2.54)
+          (name "OUT" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (
+        symbol
+        "LM358_2_1"
+        (
+          rectangle
+          (start -10.16 -6.35)
+          (end 10.16 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (
+          pin
+          input
+          line
+          (at -12.70 2.54 0)
+          (length 2.54)
+          (name "+" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at -12.70 -2.54 0)
+          (length 2.54)
+          (name "-" (effects (font (size 1.27 1.27))))
+          (number "6" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          output
+          line
+          (at 12.70 0.00 180)
+          (length 2.54)
+          (name "OUT" (effects (font (size 1.27 1.27))))
+          (number "7" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (
+        symbol
+        "LM358_3_1"
+        (
+          rectangle
+          (start -5.08 -7.62)
+          (end 5.08 7.62)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 0.00 10.16 270)
+          (length 2.54)
+          (name "VCC" (effects (font (size 1.27 1.27))))
+          (number "8" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 0.00 -10.16 90)
+          (length 2.54)
+          (name "VEE" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:PC817"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "PC817"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "PC817"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "PC817_0_1"
+        (
+          rectangle
+          (start -10.16 -6.35)
+          (end 10.16 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "PC817_1_1"
+        (
+          pin
+          passive
+          line
+          (at -12.70 2.54 0)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at -12.70 -2.54 0)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 12.70 2.54 180)
+          (length 2.54)
+          (name "C" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 12.70 -2.54 180)
+          (length 2.54)
+          (name "E" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:Q_PMOS"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "Q"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "Q_PMOS"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "Q_PMOS"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "Q_PMOS_0_1"
+        (
+          rectangle
+          (start -3.81 -6.35)
+          (end 3.81 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "Q_PMOS_1_1"
+        (
+          pin
+          input
+          line
+          (at -10.16 0.00 0)
+          (length 2.54)
+          (name "G" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 10.16 270)
+          (length 2.54)
+          (name "D" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 -10.16 90)
+          (length 2.54)
+          (name "S" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:GND"
+      (power)
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom no)
+      (on_board no)
+      (in_pos_files no)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "#PWR"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "GND"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "GND"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "GND_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 0.00)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "GND_1_1"
+        (
+          pin
+          power_in
+          line
+          (at 0.00 0.00 270)
+          (length 0.00)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:PWR_FLAG"
+      (power)
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom no)
+      (on_board no)
+      (in_pos_files no)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "#FLG"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "PWR_FLAG"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "PWR_FLAG"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "PWR_FLAG_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "PWR_FLAG_1_1"
+        (
+          pin
+          power_out
+          line
+          (at 0.00 0.00 90)
+          (length 0.00)
+          (name "pwr" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+  )
+  (
+    text
+    "1  Input protection. J1 is 24 V. F1, TVS D1, then Schottky D2. NET_24V_PROT is 23.2 to 23.7 V."
+    (at 20.32 254.00 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "0d3b7dd6-2a99-5889-916b-076f3b5c81a2")
+  )
+  (
+    text
+    "2  Primary buck. LM2596S-5.0. NET_5V_RAIL is 4.85 to 5.15 V. Ripple under 50 mVpp."
+    (at 177.80 254.00 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "a5a7dfab-81ad-5a63-8a95-dbcd850cad7d")
+  )
+  (
+    text
+    "3  Logic LDO. AMS1117-3.3. NET_3V3_RAIL is 3.20 to 3.40 V."
+    (at 223.52 165.10 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "b0d31b15-e554-5a3e-a167-039608818ce8")
+  )
+  (
+    text
+    "4  Sensor conditioning. R4 22k over R5 10k, LM358 follower. 5 V in gives about 1.53 to 1.60 V at NET_ADC_CH0."
+    (at 20.32 147.32 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "69d5759d-0339-5d75-8bc9-95708e16f3da")
+  )
+  (
+    text
+    "5  Opto-isolated output. PC817 and IRF9540. Off is 0 V. On is about 23.4 V."
+    (at 190.50 147.32 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "007a58b9-f8c2-5b0f-b0a5-bea89d125327")
+  )
+  (
+    text
+    "TP10 is circuit ground. Clip the black meter lead here. Logic ground and field ground are tied on this board, so one meter reference works. The optocoupler still isolates the MCU pin from the MOSFET gate. TP11 is the buck switch node; do not measure it with a DC voltmeter."
+    (at 20.32 38.10 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "0f6a12a0-74ba-5e69-a423-0974d0704b1a")
+  )
+  (
+    wire
+    (pts (xy 26.67 218.44) (xy 33.02 218.44))
+    (stroke (width 0) (type default))
+    (uuid "150c4097-f4fe-5c32-9571-89673b6ad4ba")
+  )
+  (
+    label
+    "NET_24V_IN"
+    (at 33.02 218.44 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "147a7540-211f-55d8-9f59-33e2e665caae")
+  )
+  (
+    wire
+    (pts (xy 26.67 213.36) (xy 33.02 213.36))
+    (stroke (width 0) (type default))
+    (uuid "d6f88923-b92f-506a-a62c-581cf734c9eb")
+  )
+  (
+    wire
+    (pts (xy 40.64 220.98) (xy 34.29 220.98))
+    (stroke (width 0) (type default))
+    (uuid "50b6e8bb-8313-5b3a-8030-20b8d4552db7")
+  )
+  (
+    label
+    "NET_24V_IN"
+    (at 34.29 220.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b0aec305-0614-5e76-8184-44d77f2d9ee8")
+  )
+  (
+    wire
+    (pts (xy 50.80 220.98) (xy 57.15 220.98))
+    (stroke (width 0) (type default))
+    (uuid "4c00bf71-fbff-5399-9c85-39912c690b2c")
+  )
+  (
+    label
+    "NET_24V_FUSED"
+    (at 57.15 220.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "64c19f53-f888-56fa-89a3-b6da79ff4e88")
+  )
+  (
+    wire
+    (pts (xy 66.04 195.58) (xy 66.04 201.93))
+    (stroke (width 0) (type default))
+    (uuid "ee0d64ce-3e31-5b97-be51-eaefdb6ae9e5")
+  )
+  (
+    label
+    "NET_24V_FUSED"
+    (at 66.04 201.93 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "4a7f9a9d-9fe9-58d8-92f0-cf42cecc1393")
+  )
+  (
+    wire
+    (pts (xy 66.04 185.42) (xy 66.04 179.07))
+    (stroke (width 0) (type default))
+    (uuid "74ba9f2e-5e09-51ab-931d-495b600d8722")
+  )
+  (
+    wire
+    (pts (xy 93.98 220.98) (xy 100.33 220.98))
+    (stroke (width 0) (type default))
+    (uuid "acc1efa5-913c-524c-bacd-6412495410d6")
+  )
+  (
+    label
+    "NET_24V_PROT"
+    (at 100.33 220.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "c1da6c09-7bd4-5626-8634-ef3826149795")
+  )
+  (
+    wire
+    (pts (xy 83.82 220.98) (xy 77.47 220.98))
+    (stroke (width 0) (type default))
+    (uuid "a1e2f4f6-a86c-5820-a637-d20633b94f8c")
+  )
+  (
+    label
+    "NET_24V_FUSED"
+    (at 77.47 220.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "2af7359f-058f-5473-ba24-9335ec05e274")
+  )
+  (
+    wire
+    (pts (xy 114.30 195.58) (xy 114.30 201.93))
+    (stroke (width 0) (type default))
+    (uuid "4996abd6-d1f0-5041-b81f-add765764a05")
+  )
+  (
+    label
+    "NET_24V_PROT"
+    (at 114.30 201.93 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "e0981e17-51b0-5aad-b605-6005886d632a")
+  )
+  (
+    wire
+    (pts (xy 114.30 185.42) (xy 114.30 179.07))
+    (stroke (width 0) (type default))
+    (uuid "d280ddbc-4b40-59d9-991e-89bdcbe919e0")
+  )
+  (
+    wire
+    (pts (xy 137.16 195.58) (xy 137.16 201.93))
+    (stroke (width 0) (type default))
+    (uuid "a6e9180e-88ea-51ab-91c6-ac47a645f8ca")
+  )
+  (
+    label
+    "NET_24V_PROT"
+    (at 137.16 201.93 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "4850f54e-4845-5f5d-a605-98816c797250")
+  )
+  (
+    wire
+    (pts (xy 137.16 185.42) (xy 137.16 179.07))
+    (stroke (width 0) (type default))
+    (uuid "35173cc7-7abe-5ba9-a87b-38f42710b07a")
+  )
+  (
+    wire
+    (pts (xy 165.10 214.63) (xy 158.75 214.63))
+    (stroke (width 0) (type default))
+    (uuid "15404f5d-fc75-5f78-bd0a-f91ea9593333")
+  )
+  (
+    label
+    "NET_24V_PROT"
+    (at 158.75 214.63 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "270441f0-7cdf-58a0-afdc-954c0945d92b")
+  )
+  (
+    wire
+    (pts (xy 165.10 204.47) (xy 158.75 204.47))
+    (stroke (width 0) (type default))
+    (uuid "a2d820e1-64b6-5c08-8b4d-fe8323afcd00")
+  )
+  (
+    wire
+    (pts (xy 177.80 199.39) (xy 177.80 193.04))
+    (stroke (width 0) (type default))
+    (uuid "51fcf680-f17f-526d-bc6b-bc03f539a1e3")
+  )
+  (
+    wire
+    (pts (xy 190.50 214.63) (xy 196.85 214.63))
+    (stroke (width 0) (type default))
+    (uuid "7f37a7f2-e0c8-5bab-94f5-fd9e2f6268d4")
+  )
+  (
+    label
+    "NET_SW"
+    (at 196.85 214.63 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "56770313-0076-587f-82a3-0330d7533c0c")
+  )
+  (
+    wire
+    (pts (xy 190.50 207.01) (xy 196.85 207.01))
+    (stroke (width 0) (type default))
+    (uuid "96d574ea-c00d-5fa4-801e-d58ce4a50f2b")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 196.85 207.01 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "82157875-7d2e-5e41-9c93-6acfb4818627")
+  )
+  (
+    wire
+    (pts (xy 213.36 189.23) (xy 213.36 195.58))
+    (stroke (width 0) (type default))
+    (uuid "63b10909-88b0-5fec-b14c-e359db685042")
+  )
+  (
+    label
+    "NET_SW"
+    (at 213.36 195.58 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "670cffef-3431-55c2-a179-35a412dd2836")
+  )
+  (
+    wire
+    (pts (xy 213.36 179.07) (xy 213.36 172.72))
+    (stroke (width 0) (type default))
+    (uuid "5833e62f-6987-5b68-b4a0-0c5c4db09af3")
+  )
+  (
+    wire
+    (pts (xy 236.22 220.98) (xy 229.87 220.98))
+    (stroke (width 0) (type default))
+    (uuid "a0f08fe0-e60c-59ab-a716-72594d30be7d")
+  )
+  (
+    label
+    "NET_SW"
+    (at 229.87 220.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b4617c7f-c2fa-5e34-98a8-28976ff4222e")
+  )
+  (
+    wire
+    (pts (xy 246.38 220.98) (xy 252.73 220.98))
+    (stroke (width 0) (type default))
+    (uuid "70738845-b433-52bd-ac68-98e17ac87e6c")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 252.73 220.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "24edae22-d85d-578e-abdb-cbcb766fac34")
+  )
+  (
+    wire
+    (pts (xy 271.78 195.58) (xy 271.78 201.93))
+    (stroke (width 0) (type default))
+    (uuid "61898854-3cf8-584c-87f7-aabe5fd1ee23")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 271.78 201.93 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "a73d98a3-deb6-52b0-8de9-7a804bf2c064")
+  )
+  (
+    wire
+    (pts (xy 271.78 185.42) (xy 271.78 179.07))
+    (stroke (width 0) (type default))
+    (uuid "140c60d4-b03a-5787-9ef3-f07df484cd3a")
+  )
+  (
+    wire
+    (pts (xy 294.64 195.58) (xy 294.64 201.93))
+    (stroke (width 0) (type default))
+    (uuid "2ac40eaf-364b-5eff-8f0b-ece036a0041f")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 294.64 201.93 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "11fdcba0-2203-5f7b-9369-728a77fdc91b")
+  )
+  (
+    wire
+    (pts (xy 294.64 185.42) (xy 294.64 179.07))
+    (stroke (width 0) (type default))
+    (uuid "c2c11306-c319-5c70-8ef2-aa5695a437aa")
+  )
+  (
+    wire
+    (pts (xy 317.50 195.58) (xy 317.50 201.93))
+    (stroke (width 0) (type default))
+    (uuid "d3e94d5f-ce75-5932-bbcc-d5d418f5ee32")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 317.50 201.93 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1ebf382a-be2a-5bdb-ac53-2bc2eb40290a")
+  )
+  (
+    wire
+    (pts (xy 317.50 185.42) (xy 317.50 179.07))
+    (stroke (width 0) (type default))
+    (uuid "d8181b4e-b780-5b30-b7ea-efa2b7a9bc87")
+  )
+  (
+    wire
+    (pts (xy 242.57 142.24) (xy 236.22 142.24))
+    (stroke (width 0) (type default))
+    (uuid "89017082-0982-56c0-b225-130702c50900")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 236.22 142.24 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "65f9e32d-884a-55ef-9431-4afa64acb932")
+  )
+  (
+    wire
+    (pts (xy 254.00 130.81) (xy 254.00 124.46))
+    (stroke (width 0) (type default))
+    (uuid "daacda1e-0bc6-55a0-9df2-cf34dd92388d")
+  )
+  (
+    wire
+    (pts (xy 265.43 142.24) (xy 271.78 142.24))
+    (stroke (width 0) (type default))
+    (uuid "1c7e096d-8b07-5bd5-8388-e1ae36ecf311")
+  )
+  (
+    label
+    "NET_3V3_RAIL"
+    (at 271.78 142.24 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "e02d8c17-399e-5859-8054-0ca1b6ffbcbc")
+  )
+  (
+    wire
+    (pts (xy 265.43 137.16) (xy 271.78 137.16))
+    (stroke (width 0) (type default))
+    (uuid "a25dffb9-4442-5d8e-8680-9baf876c17fd")
+  )
+  (
+    label
+    "NET_3V3_RAIL"
+    (at 271.78 137.16 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b60dc752-8770-5def-8012-9298ef92952d")
+  )
+  (
+    wire
+    (pts (xy 223.52 127.00) (xy 223.52 133.35))
+    (stroke (width 0) (type default))
+    (uuid "b2a812a3-5e55-5d7c-9ad9-cf4186962b37")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 223.52 133.35 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b4595e95-f85f-5c54-9f5b-a4dce7c9ce5d")
+  )
+  (
+    wire
+    (pts (xy 223.52 116.84) (xy 223.52 110.49))
+    (stroke (width 0) (type default))
+    (uuid "0906e3f5-2a9c-5a63-b4dd-33a81442e1dc")
+  )
+  (
+    wire
+    (pts (xy 289.56 127.00) (xy 289.56 133.35))
+    (stroke (width 0) (type default))
+    (uuid "653a7d7a-28a4-5ed5-a740-aa9d3a34cde9")
+  )
+  (
+    label
+    "NET_3V3_RAIL"
+    (at 289.56 133.35 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "13607789-fabe-5bd6-8f64-e61f8b2479f0")
+  )
+  (
+    wire
+    (pts (xy 289.56 116.84) (xy 289.56 110.49))
+    (stroke (width 0) (type default))
+    (uuid "7e3cc75e-1a0c-53e9-bb4b-9c2442228201")
+  )
+  (
+    wire
+    (pts (xy 314.96 127.00) (xy 314.96 133.35))
+    (stroke (width 0) (type default))
+    (uuid "5d5f676c-6907-5b40-825e-48f4d1b1a8ff")
+  )
+  (
+    label
+    "NET_3V3_RAIL"
+    (at 314.96 133.35 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "c9478416-0273-5508-acca-5e625beecf72")
+  )
+  (
+    wire
+    (pts (xy 314.96 116.84) (xy 314.96 110.49))
+    (stroke (width 0) (type default))
+    (uuid "4763b2a9-8526-5379-a07c-650876beaae1")
+  )
+  (
+    wire
+    (pts (xy 26.67 116.84) (xy 33.02 116.84))
+    (stroke (width 0) (type default))
+    (uuid "16581204-bd0a-5eb3-8af6-a7dd6dbeb94e")
+  )
+  (
+    label
+    "NET_SENSOR_IN"
+    (at 33.02 116.84 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "037d05c9-05ab-59e9-83ca-582c858f1467")
+  )
+  (
+    wire
+    (pts (xy 26.67 111.76) (xy 33.02 111.76))
+    (stroke (width 0) (type default))
+    (uuid "e8df0f8b-49a8-5b3f-a19c-dffbf0ecd164")
+  )
+  (
+    wire
+    (pts (xy 45.72 119.38) (xy 39.37 119.38))
+    (stroke (width 0) (type default))
+    (uuid "fcde153e-c415-5678-ab8b-01e4376b518d")
+  )
+  (
+    label
+    "NET_SENSOR_IN"
+    (at 39.37 119.38 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "29dfd9ec-2f3d-5c24-a339-f0e40caeed8d")
+  )
+  (
+    wire
+    (pts (xy 55.88 119.38) (xy 62.23 119.38))
+    (stroke (width 0) (type default))
+    (uuid "cacc224b-cee8-5966-a639-4f01c2ac8a1e")
+  )
+  (
+    label
+    "NET_DIV_MID"
+    (at 62.23 119.38 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "7639e8e0-b447-52a0-af87-711c27181dbc")
+  )
+  (
+    wire
+    (pts (xy 73.66 99.06) (xy 73.66 105.41))
+    (stroke (width 0) (type default))
+    (uuid "ac2bef50-0cd1-52e7-8209-988a16196f50")
+  )
+  (
+    label
+    "NET_DIV_MID"
+    (at 73.66 105.41 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "d7371a87-e5e1-5c2d-a31b-ce7a1d9084c0")
+  )
+  (
+    wire
+    (pts (xy 73.66 88.90) (xy 73.66 82.55))
+    (stroke (width 0) (type default))
+    (uuid "a04a720a-8c89-5178-88d0-bc9e0f4f323d")
+  )
+  (
+    wire
+    (pts (xy 101.60 116.84) (xy 95.25 116.84))
+    (stroke (width 0) (type default))
+    (uuid "0fb4c16f-3e46-5c61-90dc-5d053f8ad4cb")
+  )
+  (
+    label
+    "NET_DIV_MID"
+    (at 95.25 116.84 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "88efe4ba-c66c-5e19-a8fb-3b08e649d57e")
+  )
+  (
+    wire
+    (pts (xy 101.60 111.76) (xy 95.25 111.76))
+    (stroke (width 0) (type default))
+    (uuid "fef2df78-df28-5e37-9245-9cc2e9ab12dd")
+  )
+  (
+    label
+    "NET_ADC_CH0"
+    (at 95.25 111.76 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "4aa74028-407e-59d6-af6c-6c19a25b8fc1")
+  )
+  (
+    wire
+    (pts (xy 127.00 114.30) (xy 133.35 114.30))
+    (stroke (width 0) (type default))
+    (uuid "54ecb13f-59c7-5279-9b7e-42384bf3583d")
+  )
+  (
+    label
+    "NET_ADC_CH0"
+    (at 133.35 114.30 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "4d8a422e-fc21-5148-b661-9b6ec863e848")
+  )
+  (
+    wire
+    (pts (xy 114.30 83.82) (xy 114.30 90.17))
+    (stroke (width 0) (type default))
+    (uuid "ecffabf5-6df8-5c8b-b8d8-d2420fe4cc8a")
+  )
+  (
+    label
+    "NET_5V_RAIL"
+    (at 114.30 90.17 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b84347d9-7359-5c46-a62b-7013b555908a")
+  )
+  (
+    wire
+    (pts (xy 114.30 63.50) (xy 114.30 57.15))
+    (stroke (width 0) (type default))
+    (uuid "5f9b4129-b9ee-5925-a314-95bcba5fad57")
+  )
+  (
+    wire
+    (pts (xy 144.78 76.20) (xy 138.43 76.20))
+    (stroke (width 0) (type default))
+    (uuid "090a1430-48b6-55d9-b0f5-6802799a0166")
+  )
+  (
+    wire
+    (pts (xy 144.78 71.12) (xy 138.43 71.12))
+    (stroke (width 0) (type default))
+    (uuid "4c9a9a10-9a5a-5e43-9ca9-4b210ac21e77")
+  )
+  (
+    label
+    "NET_U3B_OUT"
+    (at 138.43 71.12 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "99a59fe3-7146-5e4d-ac2c-8af690cbdd78")
+  )
+  (
+    wire
+    (pts (xy 170.18 73.66) (xy 176.53 73.66))
+    (stroke (width 0) (type default))
+    (uuid "eb028d95-20f1-55f9-88c7-a00eebf96161")
+  )
+  (
+    label
+    "NET_U3B_OUT"
+    (at 176.53 73.66 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "ce71e11b-59ad-54fa-9a13-9167f7c17b69")
+  )
+  (
+    wire
+    (pts (xy 196.85 91.44) (xy 203.20 91.44))
+    (stroke (width 0) (type default))
+    (uuid "29dff128-a41a-5f01-8399-467dded72018")
+  )
+  (
+    label
+    "NET_MCU_DO1"
+    (at 203.20 91.44 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "aa7426f2-504b-5ef4-90ca-b5f0335fda14")
+  )
+  (
+    wire
+    (pts (xy 196.85 86.36) (xy 203.20 86.36))
+    (stroke (width 0) (type default))
+    (uuid "6741d673-7110-5545-850e-0fe67939b5db")
+  )
+  (
+    wire
+    (pts (xy 213.36 93.98) (xy 207.01 93.98))
+    (stroke (width 0) (type default))
+    (uuid "c03d20be-8663-50bf-8c6d-a6f616f19c58")
+  )
+  (
+    label
+    "NET_MCU_DO1"
+    (at 207.01 93.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "3c3ab518-89f5-57c7-9aff-2107b8bcf777")
+  )
+  (
+    wire
+    (pts (xy 223.52 93.98) (xy 229.87 93.98))
+    (stroke (width 0) (type default))
+    (uuid "d1d919c4-404c-5393-9e58-39295852ea70")
+  )
+  (
+    label
+    "NET_OPTO_A"
+    (at 229.87 93.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "36fd26c8-a172-573e-ba57-538c6f1675cf")
+  )
+  (
+    wire
+    (pts (xy 241.30 91.44) (xy 234.95 91.44))
+    (stroke (width 0) (type default))
+    (uuid "9caf8207-cac3-5c53-8aa4-759ee87359e0")
+  )
+  (
+    label
+    "NET_OPTO_A"
+    (at 234.95 91.44 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "f6f7fb0f-b67a-586c-9132-48fcc3ffc3a1")
+  )
+  (
+    wire
+    (pts (xy 241.30 86.36) (xy 234.95 86.36))
+    (stroke (width 0) (type default))
+    (uuid "172bb174-6d45-5532-9e17-060a56651a9a")
+  )
+  (
+    wire
+    (pts (xy 266.70 91.44) (xy 273.05 91.44))
+    (stroke (width 0) (type default))
+    (uuid "0a07ee46-55bb-558f-9993-cbdde28b0839")
+  )
+  (
+    label
+    "NET_OPTO_C"
+    (at 273.05 91.44 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "ef5e34de-d4dc-54f3-b47d-6c56a86d6366")
+  )
+  (
+    wire
+    (pts (xy 266.70 86.36) (xy 273.05 86.36))
+    (stroke (width 0) (type default))
+    (uuid "51d8f264-1186-5cb0-b293-8d26af011d2a")
+  )
+  (
+    wire
+    (pts (xy 284.48 93.98) (xy 278.13 93.98))
+    (stroke (width 0) (type default))
+    (uuid "0002e226-a5ee-5109-80b0-c8e81b05d3b2")
+  )
+  (
+    label
+    "NET_OPTO_C"
+    (at 278.13 93.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b80acb72-9c54-5496-93b2-96c65d27760f")
+  )
+  (
+    wire
+    (pts (xy 294.64 93.98) (xy 300.99 93.98))
+    (stroke (width 0) (type default))
+    (uuid "2183d7b9-2029-5c48-a0ef-b9fb31d9f8d8")
+  )
+  (
+    label
+    "NET_Q1_GATE"
+    (at 300.99 93.98 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "abf22dd1-abaf-51a1-a26a-07723b7fc2f6")
+  )
+  (
+    wire
+    (pts (xy 337.82 99.06) (xy 344.17 99.06))
+    (stroke (width 0) (type default))
+    (uuid "1be20f47-efeb-58ee-a217-f35c79311fad")
+  )
+  (
+    label
+    "NET_Q1_GATE"
+    (at 344.17 99.06 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b1fc252c-a636-558e-ac40-74b6a422d880")
+  )
+  (
+    wire
+    (pts (xy 327.66 88.90) (xy 327.66 82.55))
+    (stroke (width 0) (type default))
+    (uuid "4ee6b657-4171-5cd2-b2b3-f6a971f05baf")
+  )
+  (
+    label
+    "NET_OUT_24V"
+    (at 327.66 82.55 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "7322e669-5e06-57f8-a850-25a725258979")
+  )
+  (
+    wire
+    (pts (xy 327.66 109.22) (xy 327.66 115.57))
+    (stroke (width 0) (type default))
+    (uuid "d390b990-a801-5742-bd72-30f92f654f53")
+  )
+  (
+    label
+    "NET_24V_PROT"
+    (at 327.66 115.57 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "6b319274-b0e6-5be9-8e31-4d3ba04d254f")
+  )
+  (
+    wire
+    (pts (xy 363.22 132.08) (xy 363.22 138.43))
+    (stroke (width 0) (type default))
+    (uuid "2e5bdcc2-681f-5ea6-ab0f-7db7ce5b4adb")
+  )
+  (
+    label
+    "NET_24V_PROT"
+    (at 363.22 138.43 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "7996a5a2-65cc-5ac1-beb2-22e54d4a373e")
+  )
+  (
+    wire
+    (pts (xy 363.22 121.92) (xy 363.22 115.57))
+    (stroke (width 0) (type default))
+    (uuid "24fccd29-070b-5014-86f6-3461fbacd476")
+  )
+  (
+    label
+    "NET_Q1_GATE"
+    (at 363.22 115.57 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "3165d616-b2d5-54b3-8277-5059abeffac6")
+  )
+  (
+    wire
+    (pts (xy 363.22 99.06) (xy 363.22 105.41))
+    (stroke (width 0) (type default))
+    (uuid "dacd5d34-9d2a-52f4-be82-ae5f555e82ed")
+  )
+  (
+    label
+    "NET_24V_PROT"
+    (at 363.22 105.41 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "fb714e1c-0b54-5c46-9632-063804214446")
+  )
+  (
+    wire
+    (pts (xy 363.22 88.90) (xy 363.22 82.55))
+    (stroke (width 0) (type default))
+    (uuid "5c25c829-aef1-53b6-9b51-3ff4a0a069de")
+  )
+  (
+    label
+    "NET_Q1_GATE"
+    (at 363.22 82.55 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "71da6853-ebfa-5d50-b80f-f61d0c8aa9d1")
+  )
+  (
+    wire
+    (pts (xy 327.66 66.04) (xy 327.66 72.39))
+    (stroke (width 0) (type default))
+    (uuid "76f07856-eae9-5e42-ad50-a77b0be474af")
+  )
+  (
+    label
+    "NET_OUT_24V"
+    (at 327.66 72.39 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "297b0cd3-ec7a-53eb-87e6-6bdb6b37a8fd")
+  )
+  (
+    wire
+    (pts (xy 327.66 55.88) (xy 327.66 49.53))
+    (stroke (width 0) (type default))
+    (uuid "0ddf5921-84bd-5bc9-bc73-f71808d2ab99")
+  )
+  (
+    wire
+    (pts (xy 400.05 78.74) (xy 406.40 78.74))
+    (stroke (width 0) (type default))
+    (uuid "cacc31d7-feac-5adb-97f4-ca6cf0633f8b")
+  )
+  (
+    label
+    "NET_OUT_24V"
+    (at 406.40 78.74 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "8c9a2687-63b1-5f55-8612-c46b76b8e31b")
+  )
+  (
+    wire
+    (pts (xy 400.05 73.66) (xy 406.40 73.66))
+    (stroke (width 0) (type default))
+    (uuid "5db64ae9-112f-51da-8632-e554524fc786")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 33.02 213.36 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "790edda3-f9d8-5d6a-b2c0-b94b3b7f080f")
+    (
+      property
+      "Reference"
+      "#PWR01"
+      (at 33.02 222.25 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 33.02 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "11d59b2d-b09a-508e-b6a7-35db111aa45b"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR01") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 66.04 179.07 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "38f05cf5-dce3-508c-b4ba-32e63dd7f2b1")
+    (
+      property
+      "Reference"
+      "#PWR02"
+      (at 66.04 187.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 66.04 170.18 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 66.04 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 66.04 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 66.04 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 66.04 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 66.04 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a75b8580-90eb-5525-88fb-66bc1543bb67"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR02") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 114.30 179.07 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "e57f3cff-486f-53ec-b654-312be5045154")
+    (
+      property
+      "Reference"
+      "#PWR03"
+      (at 114.30 187.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 114.30 170.18 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 114.30 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 114.30 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 114.30 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 114.30 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 114.30 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ee4320c8-8004-5e34-a0c6-c2f248f13dd6"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR03") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 137.16 179.07 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "88ad2690-83f5-50cd-ac35-fcbfe61b71f5")
+    (
+      property
+      "Reference"
+      "#PWR04"
+      (at 137.16 187.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 137.16 170.18 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 137.16 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 137.16 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 137.16 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 137.16 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 137.16 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ae7af121-9bbd-5013-a661-2b6a648b89a0"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR04") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 158.75 204.47 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "411e6928-0cb4-5868-9185-91d85b2d048b")
+    (
+      property
+      "Reference"
+      "#PWR05"
+      (at 158.75 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 158.75 195.58 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 158.75 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 158.75 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 158.75 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 158.75 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 158.75 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "e83df1c7-5bf1-5d81-98de-10be4fa5dcd8"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR05") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 177.80 193.04 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "0a23b7cf-652c-5b66-9a14-38c852d4d20e")
+    (
+      property
+      "Reference"
+      "#PWR06"
+      (at 177.80 201.93 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 177.80 184.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 177.80 193.04 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 177.80 193.04 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 177.80 193.04 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 177.80 193.04 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 177.80 193.04 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ef67fddd-d621-5e7b-8b48-2527d10ffbb7"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR06") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 213.36 172.72 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "7a6c0da8-7164-5cb3-911f-8a3a41e37d66")
+    (
+      property
+      "Reference"
+      "#PWR07"
+      (at 213.36 181.61 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 213.36 163.83 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 213.36 172.72 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 213.36 172.72 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 213.36 172.72 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 213.36 172.72 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 213.36 172.72 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "c32c10a6-0cbe-58b9-89ca-00284a64b787"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR07") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 271.78 179.07 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "a51e2dec-bdd2-5cf2-8efc-eb752f1ef197")
+    (
+      property
+      "Reference"
+      "#PWR08"
+      (at 271.78 187.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 271.78 170.18 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 271.78 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 271.78 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 271.78 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 271.78 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 271.78 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ebb4b578-07fe-5db0-a11d-5f9ef8b4d16c"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR08") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 294.64 179.07 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "4bb002fd-ae47-55fa-8c83-b57b469886c8")
+    (
+      property
+      "Reference"
+      "#PWR09"
+      (at 294.64 187.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 294.64 170.18 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 294.64 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 294.64 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 294.64 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 294.64 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 294.64 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "492b09df-5028-5580-b4eb-bb19f248858b"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR09") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 317.50 179.07 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "de1f5552-848a-5cc4-8184-e5709aea60ff")
+    (
+      property
+      "Reference"
+      "#PWR10"
+      (at 317.50 187.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 317.50 170.18 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 317.50 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 317.50 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 317.50 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 317.50 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 317.50 179.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "c4e31238-6bef-59f3-9394-22b72d961b43"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR10") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 254.00 124.46 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "e5c90af6-d723-542c-9991-5078d360e301")
+    (
+      property
+      "Reference"
+      "#PWR11"
+      (at 254.00 133.35 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 254.00 115.57 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 254.00 124.46 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 254.00 124.46 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 254.00 124.46 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 254.00 124.46 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 254.00 124.46 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "cfaf2dab-12c0-5b93-b84e-dae0e8d3e565"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR11") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 223.52 110.49 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "ee383852-7024-5bca-8a45-94fdd32c4842")
+    (
+      property
+      "Reference"
+      "#PWR12"
+      (at 223.52 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 223.52 101.60 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 223.52 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 223.52 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 223.52 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 223.52 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 223.52 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "de842b51-ae57-5cb0-97c1-826d35b9e671"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR12") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 289.56 110.49 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "6bef2b2b-cc5b-5bb3-b38c-36cb5869ea3b")
+    (
+      property
+      "Reference"
+      "#PWR13"
+      (at 289.56 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 289.56 101.60 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 289.56 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 289.56 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 289.56 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 289.56 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 289.56 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "4a51ba02-c28d-51e6-bb7f-f34d17abac6a"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR13") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 314.96 110.49 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "0282e23e-bdaf-535e-ba6d-6e425d6d7f23")
+    (
+      property
+      "Reference"
+      "#PWR14"
+      (at 314.96 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 314.96 101.60 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 314.96 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 314.96 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 314.96 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 314.96 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 314.96 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "3c450af8-545d-523d-9958-97f892cff516"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR14") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 33.02 111.76 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "f2db274f-8bef-5d2e-b75f-bbfb99a3df2a")
+    (
+      property
+      "Reference"
+      "#PWR15"
+      (at 33.02 120.65 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 33.02 102.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 33.02 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 33.02 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 33.02 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 33.02 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 33.02 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "e52e98fc-ddeb-5c4f-b427-8f6eea3943b0"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR15") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 73.66 82.55 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "b9b7d76f-1a5f-54a6-90e7-6025403cc2f3")
+    (
+      property
+      "Reference"
+      "#PWR16"
+      (at 73.66 91.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 73.66 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 73.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 73.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 73.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 73.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 73.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "675fbbed-8fde-53b3-a9d0-5ecb330ba9ea"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR16") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 114.30 57.15 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "bd29eb70-20d3-5e1e-a431-18a328a2b176")
+    (
+      property
+      "Reference"
+      "#PWR17"
+      (at 114.30 66.04 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 114.30 48.26 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 114.30 57.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 114.30 57.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 114.30 57.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 114.30 57.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 114.30 57.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "78473cc9-2a78-5577-af7e-09110a169fae"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR17") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 138.43 76.20 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "9f949a8f-0dc2-5e58-a0eb-f394b89254e9")
+    (
+      property
+      "Reference"
+      "#PWR18"
+      (at 138.43 85.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 138.43 67.31 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 138.43 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 138.43 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 138.43 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 138.43 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 138.43 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ef61c2c5-fddd-57ab-9f07-268d7c38bf45"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR18") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 203.20 86.36 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "03035ec2-4cdc-5ef5-985e-55d1e4717f9f")
+    (
+      property
+      "Reference"
+      "#PWR19"
+      (at 203.20 95.25 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 203.20 77.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 203.20 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 203.20 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 203.20 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 203.20 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 203.20 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "96aa4a16-8506-5169-b149-4c680973cc76"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR19") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 234.95 86.36 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "6a8d5431-3f87-52a4-acae-4120183f73cb")
+    (
+      property
+      "Reference"
+      "#PWR20"
+      (at 234.95 95.25 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 234.95 77.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 234.95 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 234.95 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 234.95 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 234.95 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 234.95 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "b0606830-f8c0-5ba1-bb9e-fd23da47802b"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR20") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 273.05 86.36 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "1e9dfb16-795d-5c3b-8471-adc3a985d60d")
+    (
+      property
+      "Reference"
+      "#PWR21"
+      (at 273.05 95.25 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 273.05 77.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 273.05 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 273.05 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 273.05 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 273.05 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 273.05 86.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "343bfe8f-8f07-595a-b743-262466486bc2"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR21") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 327.66 49.53 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "0c9278dc-0662-53df-8dfc-e18fc929107d")
+    (
+      property
+      "Reference"
+      "#PWR22"
+      (at 327.66 58.42 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 327.66 40.64 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 327.66 49.53 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 327.66 49.53 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 327.66 49.53 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 327.66 49.53 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 327.66 49.53 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "4ed6718e-3a93-59de-b198-ab3ac3312fce"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR22") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 406.40 73.66 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "7672b5ff-4061-5a21-9b02-7e136748799a")
+    (
+      property
+      "Reference"
+      "#PWR23"
+      (at 406.40 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 406.40 64.77 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 406.40 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 406.40 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Ground"
+      (at 406.40 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 406.40 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 406.40 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "42196822-95d1-5ab6-90e6-e24d1fd6d4d9"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "#PWR23") (unit 1) (value "GND"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:PWR_FLAG")
+    (at 100.33 220.98 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "d6faa486-b099-559c-afd4-edf627657246")
+    (
+      property
+      "Reference"
+      "#FLG01"
+      (at 100.33 229.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PWR_FLAG"
+      (at 100.33 212.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Power flag"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "939f2356-f93e-5c2d-afeb-a38714728d60"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "#FLG01")
+          (unit 1)
+          (value "PWR_FLAG")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:PWR_FLAG")
+    (at 33.02 213.36 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "3d73303a-a420-5415-b19d-64f09425ec7f")
+    (
+      property
+      "Reference"
+      "#FLG02"
+      (at 33.02 222.25 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PWR_FLAG"
+      (at 33.02 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Power flag"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "238b6b05-9cd8-58fd-b7ac-d570a83ad8b9"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "#FLG02")
+          (unit 1)
+          (value "PWR_FLAG")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 20.32 215.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "e1bacf62-f9fd-57df-8780-2010879ecf8c")
+    (
+      property
+      "Reference"
+      "J1"
+      (at 20.32 224.79 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "24V_IN"
+      (at 20.32 207.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+      (at 20.32 215.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://www.we-online.com/components/products/datasheet/61300211121.pdf"
+      (at 20.32 215.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "2-pin 24 V input. Pin 1 positive, pin 2 ground."
+      (at 20.32 215.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 20.32 215.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "61300211121"
+      (at 20.32 215.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "fcee7b45-2920-5042-a28b-99b12ed7c2de"))
+    (pin "2" (uuid "be006b95-f86d-56e0-9959-8b5b408b3b2b"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "J1") (unit 1) (value "24V_IN"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:F")
+    (at 45.72 220.98 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "2772347d-7e91-5861-95ae-ef8a153abb27")
+    (
+      property
+      "Reference"
+      "F1"
+      (at 45.72 229.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "2A"
+      (at 45.72 212.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Fuse:Fuseholder_Cylinder-5x20mm"
+      (at 45.72 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 45.72 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Littelfuse 5x20 mm 2 A slow-blow fuse"
+      (at 45.72 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 45.72 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "0218002.MXP"
+      (at 45.72 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "9427dbec-f00d-5d7a-89b5-09981b0b99d3"))
+    (pin "2" (uuid "a334bd47-a457-5a76-a18d-f83ff17c4c3a"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "F1") (unit 1) (value "2A"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:D")
+    (at 66.04 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "9d8ace06-6b23-5931-97d5-4d78731f5bfc")
+    (
+      property
+      "Reference"
+      "D1"
+      (at 66.04 199.39 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "SMBJ24A"
+      (at 66.04 181.61 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Diode_SMD:D_SMB"
+      (at 66.04 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 66.04 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Littelfuse 24 V standoff TVS, cathode on the fused rail"
+      (at 66.04 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 66.04 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "SMBJ24A"
+      (at 66.04 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "60a9794f-84c6-50c0-a49e-9509e30efbe4"))
+    (pin "2" (uuid "76093005-d0b8-5be4-8314-1253dfb2cfa0"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "D1") (unit 1) (value "SMBJ24A"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:D")
+    (at 88.90 220.98 180)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "8cd73800-9f0a-52e2-bff6-134a0c708826")
+    (
+      property
+      "Reference"
+      "D2"
+      (at 88.90 229.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "SS34"
+      (at 88.90 212.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Diode_SMD:D_SMA"
+      (at 88.90 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 88.90 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Vishay 40 V 3 A Schottky, series reverse-polarity diode"
+      (at 88.90 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 88.90 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "SS34-E3/57T"
+      (at 88.90 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "33e04415-0719-53c2-bf43-401f7e418254"))
+    (pin "2" (uuid "5b3e3582-77f4-537c-84bd-ab495bf4cbf3"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "D2") (unit 1) (value "SS34"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:CP")
+    (at 114.30 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "e397c0ce-467b-5071-a9cc-0793623a62bf")
+    (
+      property
+      "Reference"
+      "C1"
+      (at 114.30 199.39 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "100uF"
+      (at 114.30 181.61 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+      (at 114.30 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 114.30 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Panasonic 100 uF 50 V bulk capacitor on the protected rail"
+      (at 114.30 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "20%"
+      (at 114.30 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "EEU-FR1H101"
+      (at 114.30 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "fec4f9a6-64a8-592a-b963-a44b8b734edb"))
+    (pin "2" (uuid "c76549ee-977b-5206-a325-cbcaadcad696"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "C1") (unit 1) (value "100uF"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 137.16 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "75e318d4-4ad3-554b-b9d7-8ec98a310496")
+    (
+      property
+      "Reference"
+      "C2"
+      (at 137.16 199.39 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "100nF"
+      (at 137.16 181.61 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Capacitor_SMD:C_0805_2012Metric"
+      (at 137.16 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 137.16 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "100 nF 50 V X7R bypass on the protected rail"
+      (at 137.16 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "10%"
+      (at 137.16 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "CL21B104KBFNNNE"
+      (at 137.16 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "7e48526a-e601-5256-972e-9840de7ba27e"))
+    (pin "2" (uuid "9bb4828b-1462-52c0-9b32-a6db14097e10"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "C2") (unit 1) (value "100nF"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LM2596")
+    (at 177.80 209.55 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "3d1eb176-2e72-5229-9524-d2867fabf011")
+    (
+      property
+      "Reference"
+      "U1"
+      (at 177.80 218.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "LM2596S-5.0"
+      (at 177.80 200.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Package_TO_SOT_SMD:TO-263-5_TabPin3"
+      (at 177.80 209.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/lm2596.pdf"
+      (at 177.80 209.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "TI LM2596S-5.0 150 kHz buck, fixed 5 V"
+      (at 177.80 209.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 177.80 209.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "LM2596S-5.0/NOPB"
+      (at 177.80 209.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "fa743580-a145-52a6-918d-559e72d19dcc"))
+    (pin "5" (uuid "8e788bca-f433-52d7-b436-697b3b10199a"))
+    (pin "3" (uuid "943b4658-a2de-5ecb-815b-b7c68db88ed6"))
+    (pin "2" (uuid "7c576ab5-d2b6-59dd-bfa8-e70241b90b06"))
+    (pin "4" (uuid "aa086db9-bfba-52e7-bed8-890f746f9f7f"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "U1")
+          (unit 1)
+          (value "LM2596S-5.0")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:D")
+    (at 213.36 184.15 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "b430f03f-3cc0-572e-bc4a-f265ff555ab9")
+    (
+      property
+      "Reference"
+      "D3"
+      (at 213.36 193.04 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "1N5822"
+      (at 213.36 175.26 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
+      (at 213.36 184.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 213.36 184.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ON Semi 40 V 3 A Schottky catch diode, cathode on the switch node"
+      (at 213.36 184.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 213.36 184.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "1N5822G"
+      (at 213.36 184.15 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "fbf50d64-aaf3-5c95-b387-8a326d09affb"))
+    (pin "2" (uuid "6fda173f-c1a1-5d08-bb6b-e72694d91364"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "D3") (unit 1) (value "1N5822"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:L")
+    (at 241.30 220.98 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "79b062a8-d7bb-5a28-b6bf-d9e71f731f25")
+    (
+      property
+      "Reference"
+      "L1"
+      (at 241.30 229.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "33uH"
+      (at 241.30 212.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Inductor_SMD:L_Bourns_SRR1260"
+      (at 241.30 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 241.30 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Bourns 33 uH 3 A buck inductor"
+      (at 241.30 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "20%"
+      (at 241.30 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "SRR1260-330M"
+      (at 241.30 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "aac6f756-6314-54a6-959e-fd8e8440e802"))
+    (pin "2" (uuid "6a5c0f99-4867-5631-b10a-edcbbd311d83"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "L1") (unit 1) (value "33uH"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:CP")
+    (at 271.78 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "03751e8e-3ffa-5c30-acc7-78e7a9e2aea9")
+    (
+      property
+      "Reference"
+      "C5"
+      (at 271.78 199.39 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "220uF"
+      (at 271.78 181.61 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+      (at 271.78 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 271.78 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Panasonic 220 uF 25 V low-ESR buck output capacitor"
+      (at 271.78 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "20%"
+      (at 271.78 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "EEU-FR1E221"
+      (at 271.78 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "f0e982bb-67f6-59a3-81aa-f462d2c5cb74"))
+    (pin "2" (uuid "525b12d9-0827-5b67-98c6-d987df43bb67"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "C5") (unit 1) (value "220uF"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 294.64 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "7b54395d-8e0f-54ab-b0f2-f7c3e2bfd685")
+    (
+      property
+      "Reference"
+      "C6"
+      (at 294.64 199.39 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "100nF"
+      (at 294.64 181.61 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Capacitor_SMD:C_0805_2012Metric"
+      (at 294.64 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 294.64 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "100 nF bypass on the 5 V rail"
+      (at 294.64 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "10%"
+      (at 294.64 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "CL21B104KBFNNNE"
+      (at 294.64 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "03db148f-3b0d-5f4a-b495-a991254acc07"))
+    (pin "2" (uuid "93e6dae6-2407-5e6e-9d72-9dd1f2a4a40d"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "C6") (unit 1) (value "100nF"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 317.50 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "0aa09733-c8bb-58de-8d45-816b6a6e7a21")
+    (
+      property
+      "Reference"
+      "R7"
+      (at 317.50 199.39 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "47"
+      (at 317.50 181.61 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P25.40mm_Horizontal"
+      (at 317.50 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 317.50 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "47 ohm 2 W preload on the 5 V rail, about 100 mA"
+      (at 317.50 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "5%"
+      (at 317.50 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "RSF200JB-73-47R"
+      (at 317.50 190.50 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ebcff58d-127d-5668-a2c3-70466b9a3397"))
+    (pin "2" (uuid "a1c524b6-81ea-58f7-b3c5-7fd09aec9ca7"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R7") (unit 1) (value "47"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:AMS1117")
+    (at 254.00 139.70 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "e1d7d814-7ce9-5c9d-bb9b-bd9d100fff99")
+    (
+      property
+      "Reference"
+      "U2"
+      (at 254.00 148.59 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "AMS1117-3.3"
+      (at 254.00 130.81 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+      (at 254.00 139.70 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://www.advanced-monolithic.com/pdf/ds1117.pdf"
+      (at 254.00 139.70 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "AMS1117-3.3 LDO. Tab is VOUT."
+      (at 254.00 139.70 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 254.00 139.70 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "AMS1117-3.3"
+      (at 254.00 139.70 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "3" (uuid "6783acb8-c758-595f-a247-037129e7b775"))
+    (pin "1" (uuid "e0a3322f-7526-51a9-ad07-68154e54fba0"))
+    (pin "2" (uuid "ea877c8c-a305-5551-a010-e3b948bc5b8c"))
+    (pin "4" (uuid "510a8b20-393e-5766-b737-3f5b1e795370"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "U2")
+          (unit 1)
+          (value "AMS1117-3.3")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:CP")
+    (at 223.52 121.92 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "27e00e1d-946c-51d3-ba4f-bca620aac1a5")
+    (
+      property
+      "Reference"
+      "C7"
+      (at 223.52 130.81 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "10uF"
+      (at 223.52 113.03 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+      (at 223.52 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 223.52 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "10 uF 50 V capacitor on the LDO input"
+      (at 223.52 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "20%"
+      (at 223.52 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "EEU-FR1H100"
+      (at 223.52 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "7db3f271-b23b-5ee8-8d16-445bedf709dd"))
+    (pin "2" (uuid "29b43c38-fdad-5a1b-bca9-c9bafb1f1b82"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "C7") (unit 1) (value "10uF"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:CP")
+    (at 289.56 121.92 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "e45f0810-fc95-5824-aa17-b29a6916538d")
+    (
+      property
+      "Reference"
+      "C8"
+      (at 289.56 130.81 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "22uF"
+      (at 289.56 113.03 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D"
+      (at 289.56 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 289.56 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Kemet 22 uF 16 V tantalum on the LDO output, for stability"
+      (at 289.56 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "20%"
+      (at 289.56 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "T491D226K016AT"
+      (at 289.56 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "9863f124-261e-519f-bcb3-579502382ac5"))
+    (pin "2" (uuid "aa824b5b-1e5b-5710-8edc-7a82b30a4cd4"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "C8") (unit 1) (value "22uF"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 314.96 121.92 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "70ebe0f9-f9bc-5c98-b81a-911546b0a8d8")
+    (
+      property
+      "Reference"
+      "R8"
+      (at 314.96 130.81 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "330"
+      (at 314.96 113.03 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_SMD:R_0805_2012Metric"
+      (at 314.96 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 314.96 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "330 ohm 1% load on the 3.3 V rail, about 10 mA"
+      (at 314.96 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 314.96 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "RC0805FR-07330RL"
+      (at 314.96 121.92 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "1dbf1779-8049-5c18-bffa-19df438a352e"))
+    (pin "2" (uuid "071314a7-49da-503c-bcbc-55c4eeeb9653"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R8") (unit 1) (value "330"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 20.32 114.30 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "d7280d10-4d59-5c19-ad22-02e475d56f5e")
+    (
+      property
+      "Reference"
+      "J3"
+      (at 20.32 123.19 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "SENSOR_IN"
+      (at 20.32 105.41 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+      (at 20.32 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 20.32 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "2-pin 0 to 10 V sensor input. Pin 1 signal, pin 2 ground."
+      (at 20.32 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 20.32 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "61300211121"
+      (at 20.32 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "263c2a13-9d3f-54e1-a333-c476f09bc324"))
+    (pin "2" (uuid "26ac2861-51e5-58bc-ba11-1ac76f0444d1"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "J3")
+          (unit 1)
+          (value "SENSOR_IN")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 50.80 119.38 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "ee7df9e1-d57a-5c88-8e63-6768223baa8c")
+    (
+      property
+      "Reference"
+      "R4"
+      (at 50.80 128.27 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "22k"
+      (at 50.80 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_SMD:R_0805_2012Metric"
+      (at 50.80 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 50.80 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Divider top resistor, 22 kilohm 1%"
+      (at 50.80 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 50.80 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "RC0805FR-0722KL"
+      (at 50.80 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "4ab95cf2-324d-5eaf-a473-2715d387672c"))
+    (pin "2" (uuid "77ff6332-9137-5821-906d-81e55bb22538"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R4") (unit 1) (value "22k"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 73.66 93.98 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "6fd65659-ea5c-5e09-92f2-05f1bc985dcf")
+    (
+      property
+      "Reference"
+      "R5"
+      (at 73.66 102.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "10k"
+      (at 73.66 85.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_SMD:R_0805_2012Metric"
+      (at 73.66 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 73.66 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Divider bottom resistor, 10 kilohm 1%"
+      (at 73.66 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 73.66 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "RC0805FR-0710KL"
+      (at 73.66 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "62bfd622-1cd6-5f92-8c20-d3534323a8ec"))
+    (pin "2" (uuid "21a5e318-3699-5725-ad84-9b1e1aa87a3d"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R5") (unit 1) (value "10k"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LM358")
+    (at 114.30 114.30 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "c1b2f764-5aa5-5dbe-a188-4c0e2f47472a")
+    (
+      property
+      "Reference"
+      "U3"
+      (at 114.30 123.19 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "LM358"
+      (at 114.30 105.41 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Package_DIP:DIP-8_W7.62mm"
+      (at 114.30 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+      (at 114.30 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "TI LM358N dual op-amp. Unit A buffers the divider. Unit B is tied as a grounded follower."
+      (at 114.30 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 114.30 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "LM358N"
+      (at 114.30 114.30 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "3" (uuid "8db23893-7eb1-54c6-84e2-a1cd99a75330"))
+    (pin "2" (uuid "53bb395d-d215-52da-812e-9092e971d6e9"))
+    (pin "1" (uuid "5613b445-9f2b-5b50-91dd-9260cbe414bd"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "U3") (unit 1) (value "LM358"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LM358")
+    (at 114.30 73.66 0)
+    (unit 3)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "b7a65bad-0fd3-5724-9181-38ed2126232a")
+    (
+      property
+      "Reference"
+      "U3"
+      (at 114.30 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "LM358"
+      (at 114.30 64.77 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Package_DIP:DIP-8_W7.62mm"
+      (at 114.30 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+      (at 114.30 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "TI LM358N dual op-amp. Unit A buffers the divider. Unit B is tied as a grounded follower."
+      (at 114.30 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 114.30 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "LM358N"
+      (at 114.30 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "8" (uuid "0b4b7884-9593-5669-ae38-88ef67b2dd1e"))
+    (pin "4" (uuid "e540d9b7-9999-5fe9-8bba-5f68d4072fb0"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "U3") (unit 3) (value "LM358"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LM358")
+    (at 157.48 73.66 0)
+    (unit 2)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "ebcda980-819d-5a74-b987-cd78582308ff")
+    (
+      property
+      "Reference"
+      "U3"
+      (at 157.48 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "LM358"
+      (at 157.48 64.77 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Package_DIP:DIP-8_W7.62mm"
+      (at 157.48 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+      (at 157.48 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "TI LM358N dual op-amp. Unit A buffers the divider. Unit B is tied as a grounded follower."
+      (at 157.48 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 157.48 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "LM358N"
+      (at 157.48 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "5" (uuid "15f371be-dd0e-5c01-8e7c-3fcca92954ba"))
+    (pin "6" (uuid "ef4ce465-1e63-5c9d-b124-c6aa62211197"))
+    (pin "7" (uuid "168c6083-bf16-5ca1-8b06-02eab413cb90"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "U3") (unit 2) (value "LM358"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 190.50 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "3d347f43-21fa-5ae9-a9f6-052caa34337d")
+    (
+      property
+      "Reference"
+      "J4"
+      (at 190.50 97.79 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "MCU_DO"
+      (at 190.50 80.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+      (at 190.50 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 190.50 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "2-pin MCU logic input. Pin 1 is NET_MCU_DO1, pin 2 ground."
+      (at 190.50 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 190.50 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "61300211121"
+      (at 190.50 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "41fc3071-66d2-5e32-8699-494032ee2e84"))
+    (pin "2" (uuid "013c480b-9f82-5a68-9e3a-730be7a98b99"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "J4") (unit 1) (value "MCU_DO"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 218.44 93.98 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "04771950-5eb3-50aa-8e59-7eff7f285603")
+    (
+      property
+      "Reference"
+      "R6"
+      (at 218.44 102.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "220"
+      (at 218.44 85.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_SMD:R_0805_2012Metric"
+      (at 218.44 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 218.44 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "220 ohm 1% series resistor for the PC817 LED, about 9 mA at 3.3 V"
+      (at 218.44 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 218.44 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "RC0805FR-07220RL"
+      (at 218.44 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "93e060e3-8078-5493-8bc7-6feae2f7fa5e"))
+    (pin "2" (uuid "d21a63ed-83d9-5ff3-a551-d449615eb2e1"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R6") (unit 1) (value "220"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:PC817")
+    (at 254.00 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "db4b3878-3942-57dc-aa93-3b1bf47c2f17")
+    (
+      property
+      "Reference"
+      "U4"
+      (at 254.00 97.79 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PC817"
+      (at 254.00 80.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Package_DIP:DIP-4_W7.62mm"
+      (at 254.00 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf"
+      (at 254.00 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Sharp PC817 optocoupler between the MCU pin and the MOSFET gate"
+      (at 254.00 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 254.00 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "PC817X1NSZ1B"
+      (at 254.00 88.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a32adaf3-4069-5fa0-9517-5884f6ac816b"))
+    (pin "2" (uuid "3ad76f5c-4e06-584e-94c7-1d725cbf7808"))
+    (pin "4" (uuid "dba31317-6a64-55ec-bca5-f2a0d84705c2"))
+    (pin "3" (uuid "c7da0e4d-ba30-5f0e-977a-204da3ab8500"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "U4") (unit 1) (value "PC817"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 289.56 93.98 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "8011944b-6dea-552e-b8fd-1a0ed9388e0e")
+    (
+      property
+      "Reference"
+      "R12"
+      (at 289.56 102.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "10k"
+      (at 289.56 85.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_SMD:R_0805_2012Metric"
+      (at 289.56 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 289.56 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "10 kilohm between the optocoupler collector and the MOSFET gate"
+      (at 289.56 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 289.56 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "RC0805FR-0710KL"
+      (at 289.56 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "1c113779-d1f0-5e9d-bd52-91de9fe7ed58"))
+    (pin "2" (uuid "7276cfef-bb5a-5c8a-a88a-bbc06385cdb3"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R12") (unit 1) (value "10k"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:Q_PMOS")
+    (at 327.66 99.06 180)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "f4731de7-0ea0-5349-8c26-2278ff1b3462")
+    (
+      property
+      "Reference"
+      "Q1"
+      (at 327.66 107.95 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "IRF9540"
+      (at 327.66 90.17 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Package_TO_SOT_THT:TO-220-3_Vertical"
+      (at 327.66 99.06 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "https://www.vishay.com/docs/91078/91078.pdf"
+      (at 327.66 99.06 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Vishay IRF9540 P-channel MOSFET, high-side switch"
+      (at 327.66 99.06 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 327.66 99.06 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "IRF9540PBF"
+      (at 327.66 99.06 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "83d02e56-9b58-51e1-a6a7-2c4e2e8ff91e"))
+    (pin "2" (uuid "de9917c7-b4a8-5f69-bbb2-409e2af343c3"))
+    (pin "3" (uuid "94c03d2c-16a1-5152-837f-0eee3bf544f6"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "Q1") (unit 1) (value "IRF9540"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 363.22 127.00 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "b895d5dd-32b8-52ee-a5fc-2421f5342481")
+    (
+      property
+      "Reference"
+      "R11"
+      (at 363.22 135.89 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "100k"
+      (at 363.22 118.11 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_SMD:R_0805_2012Metric"
+      (at 363.22 127.00 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 363.22 127.00 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "100 kilohm gate-source resistor, holds Q1 off"
+      (at 363.22 127.00 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 363.22 127.00 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "RC0805FR-07100KL"
+      (at 363.22 127.00 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ca995a71-ac85-5ddd-8f97-ca820fbf2fdc"))
+    (pin "2" (uuid "002ab16e-ddaa-5014-9150-5e1ec748e3f1"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R11") (unit 1) (value "100k"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:Z")
+    (at 363.22 93.98 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "247f40f9-700e-594b-ac3d-c15908dd45e8")
+    (
+      property
+      "Reference"
+      "D4"
+      (at 363.22 102.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "12V"
+      (at 363.22 85.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+      (at 363.22 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 363.22 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "12 V zener from source to gate, clamps Vgs near -12 V"
+      (at 363.22 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "5%"
+      (at 363.22 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "BZX55C12"
+      (at 363.22 93.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "d5740545-813a-59c3-a77a-4f19e9885d43"))
+    (pin "2" (uuid "4a06734c-4b6f-589b-9faf-e6bda9d10dfd"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "D4") (unit 1) (value "12V"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 327.66 60.96 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "457db1e5-1d3f-5715-939e-f02033696424")
+    (
+      property
+      "Reference"
+      "R13"
+      (at 327.66 69.85 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "2.2k"
+      (at 327.66 52.07 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P14.48mm_Horizontal"
+      (at 327.66 60.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 327.66 60.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "2.2 kilohm 1 W load from the switched output to ground, about 10 mA"
+      (at 327.66 60.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "5%"
+      (at 327.66 60.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "FMP100JR-52-2K2"
+      (at 327.66 60.96 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "feaac12b-0bc0-5c01-94e8-e5bc522334b3"))
+    (pin "2" (uuid "589e4ecc-cab5-5538-af71-c350d3d24f8d"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "R13") (unit 1) (value "2.2k"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 393.70 76.20 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "c3ad75cb-181d-5e5c-9d84-8b09b4f82dbf")
+    (
+      property
+      "Reference"
+      "J2"
+      (at 393.70 85.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "OUT_24V"
+      (at 393.70 67.31 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+      (at 393.70 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 393.70 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "2-pin switched 24 V output. Pin 1 is NET_OUT_24V, pin 2 ground."
+      (at 393.70 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 393.70 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "61300211121"
+      (at 393.70 76.20 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "23ed960e-6dde-5d10-ada2-6c0f2ffe3834"))
+    (pin "2" (uuid "664eb132-8675-5b8d-8246-fe9daee7d970"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (path "/4af60e44-5611-5980-804c-5075e058c3cf" (reference "J2") (unit 1) (value "OUT_24V"))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 33.02 218.44 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "3aa5de9d-2651-59c4-8d6a-451529500c01")
+    (
+      property
+      "Reference"
+      "TP1"
+      (at 33.02 227.33 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 33.02 209.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 33.02 218.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 33.02 218.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_24V_IN"
+      (at 33.02 218.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 33.02 218.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 33.02 218.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "b0d7a32f-b22f-5a36-9071-0f41177ea64a"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP1")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 100.33 220.98 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "2f22ae28-4a75-5f59-86bc-54b0827a12f0")
+    (
+      property
+      "Reference"
+      "TP2"
+      (at 100.33 229.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 100.33 212.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_24V_PROT"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 100.33 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "0067a9b3-9d83-5ab2-8737-18ceb6e6e22b"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP2")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 196.85 207.01 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "db240f64-d96d-5e44-9f4f-72cc2b0639a1")
+    (
+      property
+      "Reference"
+      "TP3"
+      (at 196.85 215.90 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 196.85 198.12 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 196.85 207.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 196.85 207.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_5V_RAIL"
+      (at 196.85 207.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 196.85 207.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 196.85 207.01 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "e98a6e47-a17a-5fc0-a945-176ff71971d5"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP3")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 271.78 142.24 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "43b5dff6-8e92-500d-afdb-33ddcad8f6eb")
+    (
+      property
+      "Reference"
+      "TP4"
+      (at 271.78 151.13 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 271.78 133.35 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 271.78 142.24 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 271.78 142.24 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_3V3_RAIL"
+      (at 271.78 142.24 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 271.78 142.24 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 271.78 142.24 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ddae0226-172c-5028-a893-42373c4993cd"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP4")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 33.02 116.84 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "5532d5a9-e0fc-5657-8729-2cf91d2c37a5")
+    (
+      property
+      "Reference"
+      "TP5"
+      (at 33.02 125.73 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 33.02 107.95 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 33.02 116.84 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 33.02 116.84 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_SENSOR_IN"
+      (at 33.02 116.84 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 33.02 116.84 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 33.02 116.84 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "bcef2fed-0d4f-5e5a-a8fb-c8f8b374adb9"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP5")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 62.23 119.38 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "6af1958e-93f8-5582-b6aa-de3d69d88b06")
+    (
+      property
+      "Reference"
+      "TP6"
+      (at 62.23 128.27 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 62.23 110.49 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 62.23 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 62.23 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_DIV_MID"
+      (at 62.23 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 62.23 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 62.23 119.38 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a0ca6bb1-fd43-5ecb-8b86-b197f5b2f7b3"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP6")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 95.25 111.76 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "51321304-bc5e-52ec-b8ba-bd399dc4d420")
+    (
+      property
+      "Reference"
+      "TP7"
+      (at 95.25 120.65 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 95.25 102.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 95.25 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 95.25 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_ADC_CH0"
+      (at 95.25 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 95.25 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 95.25 111.76 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "8779aeb8-57a6-5a55-8f4c-686c1459b275"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP7")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 203.20 91.44 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "7746188b-8b9b-5064-83af-7cc7e6697fe1")
+    (
+      property
+      "Reference"
+      "TP8"
+      (at 203.20 100.33 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 203.20 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 203.20 91.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 203.20 91.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_MCU_DO1"
+      (at 203.20 91.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 203.20 91.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 203.20 91.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "9c472701-81b3-5215-979d-f2cf439dd33b"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP8")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 327.66 82.55 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "2dee268a-7dd5-5c51-98b9-d676614845be")
+    (
+      property
+      "Reference"
+      "TP9"
+      (at 327.66 91.44 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 327.66 73.66 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 327.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 327.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_OUT_24V"
+      (at 327.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 327.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 327.66 82.55 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "141d8bf3-a682-5b22-99a2-793fd1b46df9"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP9")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 33.02 213.36 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "f1d35950-266d-5e9b-9035-8cb496bd3c85")
+    (
+      property
+      "Reference"
+      "TP10"
+      (at 33.02 222.25 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 33.02 204.47 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on GND"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 33.02 213.36 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "676c60e2-e4be-52ba-acbd-8606b5b9d51a"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP10")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 196.85 214.63 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "c67285c0-730e-57cb-8198-1ee297bb11db")
+    (
+      property
+      "Reference"
+      "TP11"
+      (at 196.85 223.52 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 196.85 205.74 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 196.85 214.63 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 196.85 214.63 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_SW"
+      (at 196.85 214.63 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 196.85 214.63 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 196.85 214.63 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "3c8d07c7-ae09-5d87-a3f5-6df00c488ac1"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP11")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 57.15 220.98 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (dnp no)
+    (uuid "b776be56-c8dd-5bd0-a6cf-440610c54ec9")
+    (
+      property
+      "Reference"
+      "TP12"
+      (at 57.15 229.87 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 57.15 212.09 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 57.15 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 57.15 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_24V_FUSED"
+      (at 57.15 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 57.15 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Manufacturer Part Number"
+      "n/a"
+      (at 57.15 220.98 0)
+      (show_name no)
+      (do_not_autoplace yes)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "7403ff9f-6bee-57a7-a749-5009f8678d3e"))
+    (
+      instances
+      (
+        project
+        "reference_board"
+        (
+          path
+          "/4af60e44-5611-5980-804c-5075e058c3cf"
+          (reference "TP12")
+          (unit 1)
+          (value "TestPoint")
+        )
+      )
+    )
+  )
+  (sheet_instances (path "/" (page "1")))
+)
