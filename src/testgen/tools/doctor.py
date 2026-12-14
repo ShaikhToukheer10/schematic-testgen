@@ -17,14 +17,20 @@ Two messages are expected and are not failures:
   stops before the ngspice that ships with KiCad 10. The operating-point
   API still works.
 
-Those lines are filtered out of the log. Doctor still prints a one-line note
-when it saw them.
+Doctor raises the PySpice logger to ERROR and, while ngspice initializes,
+points the process stderr file descriptor at ``os.devnull``. That hides
+ngspice's own ``spinit`` line and PySpice's "Unsupported Ngspice version"
+warning. The divider node is named ``vin`` so PySpice does not warn that
+``in`` is a Python keyword.
 """
 
 from __future__ import annotations
 
 import logging
+import os
 import subprocess
+import sys
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -73,6 +79,53 @@ def _detach_filter(harmless: HarmlessNgspiceFilter) -> None:
     logging.getLogger("PySpice").removeFilter(harmless)
 
 
+def _pyspice_loggers() -> list[logging.Logger]:
+    found = [logging.getLogger("PySpice")]
+    for name, logger in list(logging.Logger.manager.loggerDict.items()):
+        if isinstance(logger, logging.Logger) and name.startswith("PySpice."):
+            found.append(logger)
+    return found
+
+
+@contextmanager
+def _quiet_ngspice_noise():
+    """Hide PySpice warnings and ngspice's C stderr while the DLL starts.
+
+    ``Unsupported Ngspice version`` is logged by a PySpice child logger, so
+    raising only a filter on the parent does not stop it. ``can't find the
+    initialization file spinit`` is written by ngspice to C file descriptor 2.
+    """
+
+    previous_levels = {logger.name: logger.level for logger in _pyspice_loggers()}
+    for logger in _pyspice_loggers():
+        logger.setLevel(logging.ERROR)
+    saved: list[tuple[int, int]] = []
+    try:
+        fds = [2]
+        try:
+            sys.stderr.flush()
+            stderr_fd = sys.stderr.fileno()
+        except (AttributeError, OSError, ValueError):
+            stderr_fd = None
+        if stderr_fd is not None and stderr_fd not in fds:
+            fds.append(stderr_fd)
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        try:
+            for fd in fds:
+                saved.append((fd, os.dup(fd)))
+                os.dup2(devnull, fd)
+        finally:
+            os.close(devnull)
+        yield
+    finally:
+        sys.stderr.flush()
+        for fd, copy in reversed(saved):
+            os.dup2(copy, fd)
+            os.close(copy)
+        for name, level in previous_levels.items():
+            logging.getLogger(name).setLevel(level)
+
+
 def kicad_cli_version(executable: Path) -> str | None:
     """First line of ``kicad-cli version``, or None if the program did not run."""
 
@@ -103,14 +156,17 @@ def _as_float(value: object) -> float:
 def simulate_divider_midpoint() -> float:
     """DC operating point at the middle of a 22 kΩ / 10 kΩ divider from 5 V."""
 
-    configure_pyspice()
-    from PySpice.Spice.Netlist import Circuit
+    with _quiet_ngspice_noise():
+        configure_pyspice()
+        from PySpice.Spice.Netlist import Circuit
 
-    circuit = Circuit("divider")
-    circuit.V("input", "in", circuit.gnd, 5)
-    circuit.R(1, "in", "mid", 22_000)
-    circuit.R(2, "mid", circuit.gnd, 10_000)
-    analysis = circuit.simulator(temperature=25, nominal_temperature=25).operating_point()
+        circuit = Circuit("divider")
+        # "in" is a Python keyword; PySpice warns on that node name.
+        circuit.V("input", "vin", circuit.gnd, 5)
+        circuit.R(1, "vin", "mid", 22_000)
+        circuit.R(2, "mid", circuit.gnd, 10_000)
+        simulator = circuit.simulator(temperature=25, nominal_temperature=25)
+        analysis = simulator.operating_point()
     return _as_float(analysis["mid"])
 
 

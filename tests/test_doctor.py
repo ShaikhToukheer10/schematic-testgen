@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sys
 from pathlib import Path
 
 from testgen import cli
@@ -10,6 +11,7 @@ from testgen.tools import doctor
 from testgen.tools.doctor import (
     DIVIDER_EXPECTED_V,
     HarmlessNgspiceFilter,
+    _quiet_ngspice_noise,
     format_report,
     kicad_prefix,
     run_doctor,
@@ -60,6 +62,29 @@ def test_harmless_filter_drops_spinit_and_version_warnings():
     assert harmless.filter(version) is False
     assert harmless.filter(other) is True
     assert len(harmless.seen) == 2
+
+
+def test_quiet_context_hides_logger_and_c_stderr_then_restores(capsys):
+    import os
+
+    child = logging.getLogger("PySpice.Spice.NgSpice.Shared")
+    original_child_level = child.level
+    child.setLevel(logging.WARNING)
+    previous = logging.getLogger("PySpice").level
+    try:
+        with _quiet_ngspice_noise():
+            child.warning("Unsupported Ngspice version 46")
+            os.write(2, b"Warning: can't find the initialization file spinit.\n")
+            sys.stderr.flush()
+        captured = capsys.readouterr()
+        assert "Unsupported Ngspice version" not in captured.err
+        assert "spinit" not in captured.err
+        assert logging.getLogger("PySpice").level == previous
+        assert child.level == logging.WARNING
+        print("stderr-restored", file=sys.stderr)
+        assert "stderr-restored" in capsys.readouterr().err
+    finally:
+        child.setLevel(original_child_level)
 
 
 def test_doctor_passes_a_good_divider(monkeypatch, capsys, tmp_path: Path):

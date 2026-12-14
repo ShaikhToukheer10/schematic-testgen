@@ -108,7 +108,7 @@ NGSPICE_LIBRARY_PATH=T:\KiCad\bin\ngspice.dll
 
 `testgen doctor` loads that DLL. Before the load it sets `NgSpiceShared.LIBRARY_PATH` and `NgSpiceShared.NGSPICE_PATH`, and it calls `os.add_dll_directory` on `T:\KiCad\bin`. PySpice 1.5 crashes with `TypeError: Path(None)` in `NgSpiceShared._load_library` if `NGSPICE_PATH` is left unset, because it derives `SPICE_LIB_DIR` from that attribute.
 
-Two messages from this setup are harmless. Doctor hides them and prints a note if it saw them:
+Two messages from this setup are harmless. Doctor silences them (PySpice's logger is raised to ERROR, and the process stderr handle is pointed at the null device while ngspice loads):
 
 * `can't find the initialization file spinit` — ngspice did not find `share\ngspice\scripts\spinit`. DC operating point does not need it.
 * `Unsupported Ngspice version 46` — PySpice 1.5's version table stops before the ngspice shipped with KiCad 10. The operating-point call still returns the divider voltage.
@@ -140,7 +140,7 @@ Declared in `pyproject.toml`: sexpdata, pandas, networkx, PySpice, pydantic, ope
 
 PySpice 1.5 is a universal wheel (`py3-none-any`, `Requires-Python >=3.6`), so it does not need its own 3.14 wheel. It pulls in numpy, scipy, and matplotlib, which do publish 3.14 wheels. If pip tries to compile those from source, upgrade pip first (`python -m pip install -U pip`) so it can see the wheels.
 
-PySpice 1.5's author tested the shared-library binding through ngspice 34. Ubuntu 26.04 ships ngspice 45, and KiCad 10 on Windows ships ngspice 46 in `<KiCad>\bin\ngspice.dll`. `import PySpice` does not load the library. `testgen doctor` does, for one DC operating point: 5 V across 22 kΩ over 10 kΩ must read 1.5625 V. That check has been run against KiCad's ngspice 46 DLL. The "unsupported version" warning and a missing `spinit` file do not fail the operating point; doctor filters both. A full-board solve is still later work.
+PySpice 1.5's author tested the shared-library binding through ngspice 34. Ubuntu 26.04 ships ngspice 45, and KiCad 10 on Windows ships ngspice 46 in `<KiCad>\bin\ngspice.dll`. `import PySpice` does not load the library. `testgen doctor` does, for one DC operating point: 5 V across 22 kΩ over 10 kΩ must read 1.5625 V. That check has been run against KiCad's ngspice 46 DLL. The "unsupported version" warning and a missing `spinit` file do not fail the operating point; doctor silences both, and the divider node is named `vin` so PySpice does not warn that `in` is a Python keyword. A full-board solve is still later work.
 
 ## Reference board
 
