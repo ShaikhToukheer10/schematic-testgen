@@ -32,6 +32,7 @@ Console entry points, installed with the package:
 | `python -m testgen.reference.generate_board` | Rewrite the schematic, netlist, and BOM from the part list |
 | `python -m testgen.exporter.template` | Rewrite the blank workbook |
 | `python -m testgen.exporter.fill_sheet` | Fill the workbook from `expected_ir.json` |
+| `testgen doctor` | Locate KiCad and ngspice, then check a 22 kΩ / 10 kΩ divider at 5 V |
 | `python -m testgen.tools.locate` | Print the kicad-cli and ngspice paths that were found |
 
 Paths inside the code go through `pathlib`. There is no shell-only script.
@@ -78,35 +79,41 @@ python -m pip install -U pip
 python -m pip install -e ".[dev]"
 python -m pytest
 python -m testgen.tools.locate
+testgen doctor
 ```
+
+`testgen doctor` is the smoke check: it prints the KiCad prefix, `kicad-cli` and its version, the ngspice library, and the DC midpoint of a 22 kΩ / 10 kΩ divider biased at 5 V. That midpoint is 1.5625 V.
 
 ## Windows 10 and 11
 
-Install Python 3.11, 3.12, 3.13, or 3.14 from python.org and check "Add python.exe to PATH". Install KiCad 10.0 with the official installer. `kicad-cli.exe` is at:
+Install Python 3.11 through 3.14 from python.org (3.13 is fine) and check "Add python.exe to PATH". Install KiCad 10.0. Do not assume it lives in `C:\Program Files\KiCad`. A normal install on another drive looks like `T:\KiCad` (KiCad 10.0.8), with `kicad-cli.exe` and KiCad's own `ngspice.dll` (ngspice 46) both in `T:\KiCad\bin`.
 
-```
-C:\Program Files\KiCad\10.0\bin\kicad-cli.exe
-```
-
-The locator also searches `PATH` and `KICAD_CLI`.
-
-PySpice loads `ngspice.dll`. From the activated venv, install the DLL the PySpice helper knows about:
+The locator checks environment variables first, then `PATH`, then default directories (`C:\Program Files\KiCad\10.0\bin` is only that last fallback):
 
 ```powershell
-py -3.14 -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -U pip
 python -m pip install -e ".[dev]"
-pyspice-post-installation --install-ngspice-dll
 python -m pytest
-python -m testgen.tools.locate
+testgen doctor
 ```
 
-`pyspice-post-installation` is installed into `.venv\Scripts` and is on `PATH` after activation. It downloads the ngspice shared DLL into the PySpice package (`Spice64_dll\dll-vs\ngspice.dll`). That DLL is older than ngspice 45.
+Set the user environment variables to the real install, then open a new shell so the venv sees them:
 
-To use a current official Windows build instead, install ngspice, then set `NGSPICE_LIBRARY_PATH` to the full path of `ngspice.dll` and `NGSPICE_BIN` to `ngspice.exe` before importing PySpice. Historical layouts also include `C:\Spice64\bin`.
+```
+KICAD_CLI=T:\KiCad\bin\kicad-cli.exe
+NGSPICE_LIBRARY_PATH=T:\KiCad\bin\ngspice.dll
+```
 
-PowerShell execution policy can block `Activate.ps1`. `.\.venv\Scripts\activate.bat` from `cmd.exe` is the fallback. Both are produced by the stdlib `venv` module; this repo does not ship its own `.bat` or `.ps1`.
+`testgen doctor` loads that DLL. Before the load it sets `NgSpiceShared.LIBRARY_PATH` and `NgSpiceShared.NGSPICE_PATH`, and it calls `os.add_dll_directory` on `T:\KiCad\bin`. PySpice 1.5 crashes with `TypeError: Path(None)` in `NgSpiceShared._load_library` if `NGSPICE_PATH` is left unset, because it derives `SPICE_LIB_DIR` from that attribute.
+
+Two messages from this setup are harmless. Doctor hides them and prints a note if it saw them:
+
+* `can't find the initialization file spinit` — ngspice did not find `share\ngspice\scripts\spinit`. DC operating point does not need it.
+* `Unsupported Ngspice version 46` — PySpice 1.5's version table stops before the ngspice shipped with KiCad 10. The operating-point call still returns the divider voltage.
+
+`pyspice-post-installation --install-ngspice-dll` is an older fallback DLL inside the PySpice package. Prefer KiCad's `ngspice.dll`. PowerShell execution policy can block `Activate.ps1`. `.\.venv\Scripts\activate.bat` from `cmd.exe` is the fallback. This repo does not ship its own `.bat` or `.ps1`.
 
 ## Environment
 
@@ -117,11 +124,11 @@ Copy `.env.example` to `.env` when the writer stage is wired up. Phase 1 does no
 | `LLM_BASE_URL` | `http://127.0.0.1:11434/v1` | OpenAI-compatible base URL (Ollama or vLLM) |
 | `LLM_API_KEY` | `ollama` | Key. Ollama ignores the value but the client requires one |
 | `LLM_MODEL` | `llama3.1` | Model name served by that endpoint |
-| `KICAD_CLI` | full path to `kicad-cli` | Optional override |
-| `NGSPICE_BIN` | full path to `ngspice` | Optional override |
-| `NGSPICE_LIBRARY_PATH` | full path to `libngspice.so.0` or `ngspice.dll` | Read by PySpice at import. Set it before importing PySpice |
+| `KICAD_CLI` | `T:\KiCad\bin\kicad-cli.exe` | Checked first, before `PATH` and default install directories |
+| `NGSPICE_BIN` | `/usr/bin/ngspice` | Same order for the ngspice executable |
+| `NGSPICE_LIBRARY_PATH` | `T:\KiCad\bin\ngspice.dll` | Same order for the shared library. On Ubuntu this is often `libngspice.so.0` |
 
-Call `testgen.tools.locate.prepare_ngspice_environment()` before `import PySpice` if you want the locator to fill `NGSPICE_LIBRARY_PATH`.
+`testgen doctor` calls `configure_pyspice`, which sets `NGSPICE_LIBRARY_PATH`, `NgSpiceShared.LIBRARY_PATH`, and `NgSpiceShared.NGSPICE_PATH` before the simulator starts. On Windows it also calls `os.add_dll_directory` on the DLL directory.
 
 ## PDF
 
@@ -133,7 +140,7 @@ Declared in `pyproject.toml`: sexpdata, pandas, networkx, PySpice, pydantic, ope
 
 PySpice 1.5 is a universal wheel (`py3-none-any`, `Requires-Python >=3.6`), so it does not need its own 3.14 wheel. It pulls in numpy, scipy, and matplotlib, which do publish 3.14 wheels. If pip tries to compile those from source, upgrade pip first (`python -m pip install -U pip`) so it can see the wheels.
 
-PySpice 1.5's author tested the shared-library binding through ngspice 34. Ubuntu 26.04 ships ngspice 45, and the Windows helper DLL is older still. This phase only locates the binary and the library. Do not assume a full PySpice simulation runs on ngspice 45 until the solver stage checks it. `import PySpice` itself does not load the library.
+PySpice 1.5's author tested the shared-library binding through ngspice 34. Ubuntu 26.04 ships ngspice 45, and KiCad 10 on Windows ships ngspice 46 in `<KiCad>\bin\ngspice.dll`. `import PySpice` does not load the library. `testgen doctor` does, for one DC operating point: 5 V across 22 kΩ over 10 kΩ must read 1.5625 V. That check has been run against KiCad's ngspice 46 DLL. The "unsupported version" warning and a missing `spinit` file do not fail the operating point; doctor filters both. A full-board solve is still later work.
 
 ## Reference board
 
@@ -225,7 +232,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs that on Ubuntu and Windows for 
 
 ## What phase 1 does not do
 
-- No live ngspice solve. The answer key is hand-written, with a derivation note on each node.
+- No full-board ngspice solve. `testgen doctor` checks one divider. The answer key is still hand-written, with a derivation note on each node.
 - No LLM call. Sheet text is a fixed template.
 - No grounding pass over model prose, because there is no model prose yet.
 - No PCB, no GUI beyond the workbook, and no PDF of the test sheet.

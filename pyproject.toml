@@ -32,6 +32,8 @@ testgen-generate-board = "testgen.reference.generate_board:main"
 testgen-build-template = "testgen.exporter.template:main"
 testgen-fill-sheet = "testgen.exporter.fill_sheet:main"
 testgen-locate-tools = "testgen.tools.locate:main"
+testgen-doctor = "testgen.tools.doctor:main"
+testgen = "testgen.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
