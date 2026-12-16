@@ -9,9 +9,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import re
+
 from sexpdata import Symbol, loads
 
 from testgen.kicad.sexpr import mm_to_grid
+
+_GROUND_NAME = re.compile(r"^GND(?:_\d+)?$", re.IGNORECASE)
 
 Point = tuple[int, int]
 
@@ -33,6 +37,15 @@ def _children(node: list, name: str) -> list[list]:
 def _child(node: list, name: str) -> list | None:
     found = _children(node, name)
     return found[0] if found else None
+
+
+def canonical_net_name(name: str) -> str:
+    """Collapse KiCad ground aliases (``GND``, ``GND_1``, …) onto ``GND``."""
+
+    token = name.strip()
+    if _GROUND_NAME.fullmatch(token):
+        return "GND"
+    return token
 
 
 def _xy(node: list) -> Point:
@@ -140,16 +153,18 @@ def extract_pin_nets(schematic_text: str) -> dict[tuple[str, str], str]:
     names: dict[Point, str] = {}
 
     def name_island(point: Point, net: str) -> None:
+        net = canonical_net_name(net)
         root = islands.find(point)
         previous = names.get(root)
         if previous is not None and previous != net:
             raise ValueError(f"Net conflict at {point}: {previous} vs {net}")
         names[root] = net
 
-    for label in _children(tree, "label"):
-        at = _child(label, "at")
-        if at is not None:
-            name_island(_xy(at), _atom(label[1]))
+    for kind in ("label", "global_label", "hierarchical_label"):
+        for label in _children(tree, kind):
+            at = _child(label, "at")
+            if at is not None and len(label) > 1:
+                name_island(_xy(at), _atom(label[1]))
 
     pending: list[tuple[str, str, Point]] = []
     for symbol in _children(tree, "symbol"):

@@ -14,6 +14,7 @@ MeasurementType = Literal["dc_voltage", "ripple", "resistance", "continuity"]
 DerivationMethod = Literal["spice", "block_rule", "passive"]
 FaultCondition = Literal["low", "high", "zero"]
 McuOutput = Literal["low", "high"]
+NodeStatus = Literal["derived", "needs_rule"]
 
 
 class _Frozen(BaseModel):
@@ -27,6 +28,7 @@ class Metadata(_Frozen):
     description: str
     kicad_version: str
     answer_key: str
+    schema_version: str = "1.0"
 
 
 class PowerInput(_Frozen):
@@ -81,7 +83,8 @@ class Node(_Frozen):
     test_point: str
     measurement_type: MeasurementType
     stimulus: Stimulus
-    expected: ExpectedValue
+    expected: ExpectedValue | None = None
+    status: NodeStatus = "derived"
     upstream_nodes: tuple[str, ...]
     derivation_method: DerivationMethod
     derivation_note: str = Field(min_length=40)

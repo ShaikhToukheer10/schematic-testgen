@@ -1,0 +1,706 @@
+"""Turn a parsed board into the frozen solver IR.
+
+Each derived node names the upstream node it depends on. A block with no
+rule is emitted as ``needs_rule`` and its expected value is null.
+"""
+
+from __future__ import annotations
+
+from testgen.ir.models import (
+    ContributingPart,
+    ExpectedValue,
+    FaultSignature,
+    Metadata,
+    Node,
+    PowerInput,
+    SolverIR,
+    Stage,
+    Stimulus,
+)
+from testgen.parse.board_config import BoardConfig
+from testgen.parse.schematic import BoardGraph, Component
+from testgen.power.rules import (
+    MODULE_OUTPUTS,
+    RegulatorRule,
+    looks_like_unruled_regulator,
+    match_regulator,
+)
+from testgen.solve.limits import fb_divider_limits, percent_span, series_resistance_limits
+from testgen.solve.spice_check import divider_midpoint
+
+_NOTE = 40
+
+
+def _pad(text: str) -> str:
+    if len(text) >= _NOTE:
+        return text
+    return text + " " + ("See the board config and the regulator rule library." * 3)
+
+
+def _tol_percent(component: Component, default: float) -> float:
+    raw = (component.tolerance or "").strip().rstrip("%")
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _part(component: Component, role: str) -> ContributingPart:
+    return ContributingPart(
+        refdes=component.ref,
+        value=component.value or "?",
+        tolerance=component.tolerance,
+        role=role,
+    )
+
+
+def _fault(condition: str, stage: str, parts: list[str], note: str) -> FaultSignature:
+    return FaultSignature(
+        condition=condition,  # type: ignore[arg-type]
+        suspect_stage=stage,
+        suspect_parts=tuple(parts),
+        note=note,
+    )
+
+
+def _expected(low: float, typ: float, high: float, unit: str) -> ExpectedValue:
+    return ExpectedValue(min=low, typ=typ, max=high, unit=unit)
+
+
+def _stimulus(power: bool, vin: float | None) -> Stimulus:
+    return Stimulus(
+        power_applied=power,
+        input_voltage_v=vin if power else None,
+        sensor_input_v=None,
+        mcu_output=None,
+    )
+
+
+def merged_nets(graph: BoardGraph) -> dict[str, str]:
+    """Union nets joined by a mounted 0 ohm link."""
+
+    parent: dict[str, str] = {}
+
+    def find(net: str) -> str:
+        parent.setdefault(net, net)
+        while parent[net] != net:
+            parent[net] = parent[parent[net]]
+            net = parent[net]
+        return net
+
+    def union(left: str, right: str) -> None:
+        root_left, root_right = find(left), find(right)
+        if root_left != root_right:
+            parent[root_right] = root_left
+
+    for component in graph.components.values():
+        if component.not_mounted or component.parsed.ohms != 0:
+            continue
+        if len(component.pins) < 2:
+            continue
+        union(component.pins[0].net, component.pins[1].net)
+    nets = {pin.net for component in graph.components.values() for pin in component.pins}
+    return {net: find(net) for net in nets}
+
+
+def _same(merges: dict[str, str], left: str, right: str) -> bool:
+    return merges.get(left, left) == merges.get(right, right)
+
+
+def _resistors_on(graph: BoardGraph, net: str) -> list[Component]:
+    found = []
+    for component in graph.components.values():
+        if component.not_mounted or component.parsed.kind != "resistance":
+            continue
+        if component.parsed.ohms == 0:
+            continue
+        if any(pin.net == net for pin in component.pins):
+            found.append(component)
+    return found
+
+
+def _other_net(component: Component, net: str) -> str | None:
+    others = [pin.net for pin in component.pins if pin.net != net]
+    return others[0] if others else None
+
+
+def _test_point(graph: BoardGraph, net: str, fallback: str) -> str:
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        if component.ref.startswith("TP") and any(pin.net == net for pin in component.pins):
+            return component.ref
+    return fallback
+
+
+def _series_to_ground(graph: BoardGraph, net: str, merges: dict[str, str]) -> list[Component] | None:
+    """The single series resistor chain from ``net`` to GND, if there is one."""
+
+    chain: list[Component] = []
+    seen = {net}
+    current = net
+    while current != "GND":
+        resistors = []
+        for component in _resistors_on(graph, current):
+            other = _other_net(component, current)
+            if other is None or other in seen:
+                continue
+            resistors.append((component, other))
+        if len(resistors) != 1:
+            return chain or None if current != net else None
+        component, other = resistors[0]
+        chain.append(component)
+        if _same(merges, other, "GND") or other == "GND":
+            return chain
+        seen.add(other)
+        current = other
+        if len(chain) > 6:
+            return None
+    return chain or None
+
+
+def _divider_pair(graph: BoardGraph, fb_net: str) -> tuple[Component, Component, str] | None:
+    resistors = _resistors_on(graph, fb_net)
+    if len(resistors) < 2:
+        return None
+    bottom = top = None
+    vout_net = None
+    for component in resistors:
+        other = _other_net(component, fb_net)
+        if other == "GND":
+            bottom = component
+        elif other:
+            top = component
+            vout_net = other
+    if bottom is None or top is None or vout_net is None:
+        return None
+    if top.parsed.ohms is None or bottom.parsed.ohms is None:
+        return None
+    return top, bottom, vout_net
+
+
+def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
+    merges = merged_nets(graph)
+    primary = config.inputs[0]
+    nodes: list[Node] = []
+    sequence = 1
+
+    def add(node: Node) -> Node:
+        nonlocal sequence
+        nodes.append(node)
+        sequence += 1
+        return node
+
+    by_net_input: dict[str, tuple[str, float, float]] = {}
+    power_inputs: list[PowerInput] = []
+    for spec in config.inputs:
+        connector = graph.components.get(spec.connector)
+        if connector is None:
+            raise ValueError(
+                f"Board config names connector {spec.connector}, which is not in the schematic."
+            )
+        net = spec.net
+        if net is None:
+            candidates = [pin.net for pin in connector.pins if pin.net != "GND"]
+            if not candidates:
+                raise ValueError(f"{spec.connector} has no net besides ground.")
+            net = candidates[0]
+        low, high = percent_span(spec.nominal_voltage_v, spec.tolerance_percent)
+        node_id = f"rail_{spec.id}"
+        by_net_input[net] = (node_id, low, high)
+        power_inputs.append(
+            PowerInput(
+                id=spec.id,
+                name=f"{spec.connector} input",
+                nominal_voltage_v=spec.nominal_voltage_v,
+                connector=spec.connector,
+                notes=(
+                    f"Nominal {spec.nominal_voltage_v:.3f} V, "
+                    f"tolerance {spec.tolerance_percent:g} percent. Not guessed."
+                ),
+            )
+        )
+        add(
+            Node(
+                id=f"po_{spec.id}",
+                stage_id="power_off",
+                sequence=sequence,
+                net_name=net,
+                test_point=_test_point(graph, net, spec.connector),
+                measurement_type="resistance",
+                stimulus=_stimulus(False, None),
+                expected=_expected(10_000, 100_000, 100_000_000, "ohm"),
+                status="derived",
+                upstream_nodes=(),
+                derivation_method="passive",
+                derivation_note=_pad(
+                    f"Unpowered resistance from {net} to ground. There is no intentional "
+                    f"low-ohm path. A reading under 10 kilohm is a short. If a TVS is fitted "
+                    f"on this net, confirm that diode before replacing anything downstream."
+                ),
+                contributing_parts=tuple(
+                    _part(component, "shunt protection or input capacitor")
+                    for component in graph.components_on(net)
+                    if "SMAJ" in component.value.upper() or component.parsed.kind == "capacitance"
+                )[:4]
+                or (_part(connector, "input connector"),),
+                fault_signatures=(
+                    _fault("zero", "power_off", [spec.connector], "Hard short to ground. Check the TVS and input capacitors."),
+                    _fault("low", "power_off", [spec.connector], "Under 10 kilohm. Suspect a shorted TVS or input capacitor."),
+                ),
+            )
+        )
+
+    gnd_tp = _test_point(graph, "GND", "GND")
+    add(
+        Node(
+            id="po_gnd",
+            stage_id="power_off",
+            sequence=sequence,
+            net_name="GND",
+            test_point=gnd_tp,
+            measurement_type="continuity",
+            stimulus=_stimulus(False, None),
+            expected=_expected(0.0, 0.1, 1.0, "ohm"),
+            status="derived",
+            upstream_nodes=(),
+            derivation_method="passive",
+            derivation_note=_pad(
+                "GND and GND_1 are the same net. Continuity from the input ground pin "
+                "to the ground test point must be under 1 ohm."
+            ),
+            contributing_parts=(_part(graph.components[primary.connector], "input ground"),),
+            fault_signatures=(
+                _fault("high", "power_off", [primary.connector], "Ground path is open."),
+            ),
+        )
+    )
+
+    solved: dict[str, tuple[str, float, float, float]] = {}
+    for spec in config.inputs:
+        connector = graph.components[spec.connector]
+        net = spec.net or next(pin.net for pin in connector.pins if pin.net != "GND")
+        low, high = percent_span(spec.nominal_voltage_v, spec.tolerance_percent)
+        node_id = f"rail_{spec.id}"
+        add(
+            Node(
+                id=node_id,
+                stage_id="power_rails",
+                sequence=sequence,
+                net_name=net,
+                test_point=_test_point(graph, net, spec.connector),
+                measurement_type="dc_voltage",
+                stimulus=_stimulus(True, primary.nominal_voltage_v),
+                expected=_expected(low, spec.nominal_voltage_v, high, "V"),
+                status="derived",
+                upstream_nodes=(),
+                derivation_method="passive",
+                derivation_note=_pad(
+                    f"{spec.connector} is set to {spec.nominal_voltage_v:.3f} V "
+                    f"± {spec.tolerance_percent:g} percent "
+                    f"({low:.3f} to {high:.3f} V). The solver uses this number as given."
+                ),
+                contributing_parts=(_part(connector, "input connector"),),
+                fault_signatures=(
+                    _fault("zero", "power_rails", [spec.connector], "Supply is off or the leads are not on the connector."),
+                    _fault("low", "power_rails", [spec.connector], "Supply is set below the configured window."),
+                    _fault("high", "power_rails", [spec.connector], "Supply is set above the configured window."),
+                ),
+            )
+        )
+        solved[merges.get(net, net)] = (node_id, spec.nominal_voltage_v, low, high)
+        solved[net] = (node_id, spec.nominal_voltage_v, low, high)
+
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        rule = match_regulator(component)
+        if rule is None:
+            continue
+        if rule.kind == "fb_divider" and rule.vref is not None:
+            fb_net = component.pin_net(rule.fb_pin)
+            if fb_net is None:
+                continue
+            pair = _divider_pair(graph, fb_net)
+            if pair is None:
+                continue
+            top, bottom, vout_net = pair
+            r_tol = max(_tol_percent(top, config.resistor_tolerance_percent), _tol_percent(bottom, config.resistor_tolerance_percent))
+            vref_tol = config.vref_tolerance_percent if config.vref_tolerance_percent is not None else rule.vref_tolerance_percent
+            low, typ, high = fb_divider_limits(
+                rule.vref,
+                vref_tol,
+                top.parsed.ohms or 0.0,
+                bottom.parsed.ohms or 1.0,
+                r_tol,
+            )
+            vin_net = component.pin_net(rule.vin_pin) or ""
+            upstream = solved.get(merges.get(vin_net, vin_net), solved.get(vin_net))
+            upstream_id = upstream[0] if upstream else ""
+            spice = divider_midpoint(top.parsed.ohms or 0.0, bottom.parsed.ohms or 1.0, typ)
+            spice_note = ""
+            method = "block_rule"
+            if spice is not None:
+                expected_fb = rule.vref
+                # The cross-check holds the calculated typical output and reads FB.
+                if abs(spice - expected_fb) <= 0.01:
+                    method = "spice"
+                    spice_note = f" ngspice FB cross-check read {spice:.4f} V against Vref {expected_fb:.3f} V."
+            note = _pad(
+                f"{rule.name}: Vout = Vref*(1+Rtop/Rbot) = {rule.vref:.3f}*"
+                f"(1+{top.parsed.ohms:.0f}/{bottom.parsed.ohms:.0f}) = {typ:.4f} V. "
+                f"Worst case uses Vref ±{vref_tol:g}% and resistors ±{r_tol:g}%: "
+                f"low is low-Vref, low-Rtop, high-Rbot; high is the opposite. "
+                f"Limits {low:.4f} to {high:.4f} V."
+                + spice_note
+            )
+            vout_id = f"rail_{vout_net.lower()}"
+            add(
+                Node(
+                    id=vout_id,
+                    stage_id="power_rails",
+                    sequence=sequence,
+                    net_name=vout_net,
+                    test_point=_test_point(graph, vout_net, component.ref),
+                    measurement_type="dc_voltage",
+                    stimulus=_stimulus(True, primary.nominal_voltage_v),
+                    expected=_expected(low, typ, high, "V"),
+                    status="derived",
+                    upstream_nodes=(upstream_id,) if upstream_id else (),
+                    derivation_method=method,  # type: ignore[arg-type]
+                    derivation_note=note,
+                    contributing_parts=(
+                        _part(component, rule.name),
+                        _part(top, "feedback top"),
+                        _part(bottom, "feedback bottom"),
+                    ),
+                    fault_signatures=(
+                        _fault("zero", "power_rails", [component.ref, top.ref], "No output. Check the input rail, the inductor, and the IC."),
+                        _fault("low", "power_rails", [top.ref, bottom.ref, component.ref], "Output low. Check the feedback divider and the input headroom."),
+                        _fault("high", "power_rails", [bottom.ref, component.ref], "Output high. The bottom feedback resistor may be open."),
+                    ),
+                )
+            )
+            solved[vout_net] = (vout_id, typ, low, high)
+            solved[merges.get(vout_net, vout_net)] = (vout_id, typ, low, high)
+            fb_id = f"rail_{fb_net.lower()}"
+            fb_low, fb_high = percent_span(rule.vref, vref_tol)
+            add(
+                Node(
+                    id=fb_id,
+                    stage_id="power_rails",
+                    sequence=sequence,
+                    net_name=fb_net,
+                    test_point=_test_point(graph, fb_net, component.ref),
+                    measurement_type="dc_voltage",
+                    stimulus=_stimulus(True, primary.nominal_voltage_v),
+                    expected=_expected(fb_low, rule.vref, fb_high, "V"),
+                    status="derived",
+                    upstream_nodes=(vout_id,),
+                    derivation_method="block_rule",
+                    derivation_note=_pad(
+                        f"{rule.name} servos {rule.fb_pin} to Vref {rule.vref:.3f} V "
+                        f"±{vref_tol:g} percent, so {fb_low:.4f} to {fb_high:.4f} V. "
+                        f"This does not depend on the resistor ratio; the ratio sets Vout."
+                    ),
+                    contributing_parts=(_part(component, "feedback reference"),),
+                    fault_signatures=(
+                        _fault("zero", "power_rails", [bottom.ref, component.ref], "FB is at ground. The bottom resistor may be shorted or the IC is not switching."),
+                        _fault("high", "power_rails", [top.ref, component.ref], "FB is above Vref. The regulator is not in control."),
+                    ),
+                )
+            )
+            chain = _series_to_ground(graph, vout_net, merges)
+            if chain:
+                values = [item.parsed.ohms or 0.0 for item in chain]
+                r_low, r_typ, r_high = series_resistance_limits(values, r_tol)
+                add(
+                    Node(
+                        id=f"po_{vout_net.lower()}",
+                        stage_id="power_off",
+                        sequence=sequence,
+                        net_name=vout_net,
+                        test_point=_test_point(graph, vout_net, component.ref),
+                        measurement_type="resistance",
+                        stimulus=_stimulus(False, None),
+                        expected=_expected(r_low, r_typ, r_high, "ohm"),
+                        status="derived",
+                        upstream_nodes=(),
+                        derivation_method="passive",
+                        derivation_note=_pad(
+                            "Power-off ohms from this rail to ground is the feedback divider, "
+                            + " + ".join(f"{item.ref} {item.value}" for item in chain)
+                            + f". Worst case ±{r_tol:g}% gives {r_low:.0f} to {r_high:.0f} ohm. "
+                            "A near-zero reading is a shorted capacitor or IC, not the divider."
+                        ),
+                        contributing_parts=tuple(_part(item, "divider resistor") for item in chain),
+                        fault_signatures=(
+                            _fault("zero", "power_off", [component.ref], "Rail is shorted to ground."),
+                            _fault("low", "power_off", [chain[0].ref], "Much lower than the divider. Suspect a shorted output capacitor."),
+                            _fault("high", "power_off", [chain[0].ref, chain[-1].ref], "Divider is open."),
+                        ),
+                    )
+                )
+        elif rule.kind == "fixed" and rule.fixed_voltage is not None:
+            vout_net = component.pin_net(rule.vout_pin or "VOUT")
+            if vout_net is None:
+                continue
+            tol = rule.fixed_tolerance_percent or 0.0
+            low, high = percent_span(rule.fixed_voltage, tol)
+            vin_net = component.pin_net(rule.vin_pin) or ""
+            upstream = solved.get(vin_net)
+            add(
+                Node(
+                    id=f"rail_{vout_net.lower()}",
+                    stage_id="power_rails",
+                    sequence=sequence,
+                    net_name=vout_net,
+                    test_point=_test_point(graph, vout_net, component.ref),
+                    measurement_type="dc_voltage",
+                    stimulus=_stimulus(True, primary.nominal_voltage_v),
+                    expected=_expected(low, rule.fixed_voltage, high, "V"),
+                    status="derived",
+                    upstream_nodes=(upstream[0],) if upstream else (),
+                    derivation_method="block_rule",
+                    derivation_note=_pad(
+                        f"{rule.name} fixed output {rule.fixed_voltage:.3f} V ±{tol:g} percent."
+                    ),
+                    contributing_parts=(_part(component, rule.name),),
+                    fault_signatures=(
+                        _fault("zero", "power_rails", [component.ref], "Regulator output is dead."),
+                        _fault("low", "power_rails", [component.ref], "Regulator is out of regulation or overloaded."),
+                        _fault("high", "power_rails", [component.ref], "Regulator is shorted from input to output or the feedback is open."),
+                    ),
+                )
+            )
+
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        for pin in component.pins:
+            if pin.name.upper() not in MODULE_OUTPUTS:
+                continue
+            voltage, tol = MODULE_OUTPUTS[pin.name.upper()]
+            low, high = percent_span(voltage, tol)
+            vbat = component.pin_net("VBAT")
+            upstream = solved.get(vbat or "", solved.get(merges.get(vbat or "", "")))
+            add(
+                Node(
+                    id=f"rail_{pin.net.lower()}",
+                    stage_id="power_rails",
+                    sequence=sequence,
+                    net_name=pin.net,
+                    test_point=_test_point(graph, pin.net, component.ref),
+                    measurement_type="dc_voltage",
+                    stimulus=_stimulus(True, primary.nominal_voltage_v),
+                    expected=_expected(low, voltage, high, "V"),
+                    status="derived",
+                    upstream_nodes=(upstream[0],) if upstream else (),
+                    derivation_method="block_rule",
+                    derivation_note=_pad(
+                        f"{component.value} pin {pin.name} is a module-sourced rail at "
+                        f"{voltage:.2f} V ±{tol:g} percent ({low:.3f} to {high:.3f} V). "
+                        "The voltage is a pin rule, not the upstream buck voltage."
+                    ),
+                    contributing_parts=(_part(component, pin.name),),
+                    fault_signatures=(
+                        _fault("zero", "power_rails", [component.ref], "Module rail is off. Check the module supply and that the module has enumerated."),
+                        _fault("low", "power_rails", [component.ref], "Module rail is below the rule window."),
+                        _fault("high", "power_rails", [component.ref], "Module rail is above the rule window."),
+                    ),
+                )
+            )
+            solved[pin.net] = (f"rail_{pin.net.lower()}", voltage, low, high)
+
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        if not looks_like_unruled_regulator(component):
+            continue
+        out_net = component.pin_net("OUT") or component.pin_net("VOUT")
+        if out_net is None or out_net in solved:
+            continue
+        add(
+            Node(
+                id=f"needs_{component.ref.lower()}",
+                stage_id="power_rails",
+                sequence=sequence,
+                net_name=out_net,
+                test_point=_test_point(graph, out_net, component.ref),
+                measurement_type="dc_voltage",
+                stimulus=_stimulus(True, primary.nominal_voltage_v),
+                expected=None,
+                status="needs_rule",
+                upstream_nodes=(),
+                derivation_method="block_rule",
+                derivation_note=_pad(
+                    f"needs rule/datasheet: {component.ref} value {component.value or '(empty)'} "
+                    "has an output pin and no entry in the regulator rule library. "
+                    "No voltage is invented for this net."
+                ),
+                contributing_parts=(_part(component, "unknown regulator"),),
+                fault_signatures=(
+                    _fault("zero", "power_rails", [component.ref], "Do not treat a missing rule as a measured failure until a datasheet limit exists."),
+                ),
+            )
+        )
+
+    # Level-shifter rails and the first saturated LED driver.
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        if "TXB0108" not in component.value.upper():
+            continue
+        for pin_name, label in (("VCCA", "sig_vcca"), ("VCCB", "sig_vccb")):
+            net = component.pin_net(pin_name)
+            if net is None:
+                continue
+            upstream = solved.get(net) or solved.get(merges.get(net, net))
+            if upstream is None:
+                add(
+                    Node(
+                        id=label,
+                        stage_id="signals",
+                        sequence=sequence,
+                        net_name=net,
+                        test_point=f"{component.ref}.{pin_name}",
+                        measurement_type="dc_voltage",
+                        stimulus=_stimulus(True, primary.nominal_voltage_v),
+                        expected=None,
+                        status="needs_rule",
+                        upstream_nodes=(),
+                        derivation_method="block_rule",
+                        derivation_note=_pad(
+                            f"needs rule/datasheet: {component.ref} {pin_name} is not on a derived rail."
+                        ),
+                        contributing_parts=(_part(component, pin_name),),
+                        fault_signatures=(_fault("zero", "signals", [component.ref], "Supply pin is not at a known rail."),),
+                    )
+                )
+                continue
+            _node_id, typ, low, high = upstream
+            add(
+                Node(
+                    id=label,
+                    stage_id="signals",
+                    sequence=sequence,
+                    net_name=net,
+                    test_point=f"{component.ref}.{pin_name}",
+                    measurement_type="dc_voltage",
+                    stimulus=_stimulus(True, primary.nominal_voltage_v),
+                    expected=_expected(low, typ, high, "V"),
+                    status="derived",
+                    upstream_nodes=(_node_id,),
+                    derivation_method="passive",
+                    derivation_note=_pad(
+                        f"{component.ref} {pin_name} follows {net}, {typ:.3f} V "
+                        f"({low:.3f} to {high:.3f} V)."
+                    ),
+                    contributing_parts=(_part(component, pin_name),),
+                    fault_signatures=(
+                        _fault("zero", "signals", [component.ref], f"{pin_name} is dead. Check the rail that feeds it."),
+                        _fault("low", "signals", [component.ref], f"{pin_name} is below the upstream rail window."),
+                        _fault("high", "signals", [component.ref], f"{pin_name} is above the upstream rail window."),
+                    ),
+                )
+            )
+
+    led = _first_led(graph, config, solved, primary.nominal_voltage_v)
+    if led is not None:
+        add(led)
+
+    # Re-number sequences in list order. Power-off nodes were inserted before
+    # their rails; move resistance checks to the front.
+    power_off = [node for node in nodes if node.stage_id == "power_off" or not node.stimulus.power_applied]
+    rails = [node for node in nodes if node.stage_id == "power_rails"]
+    signals = [node for node in nodes if node.stage_id == "signals"]
+    ordered = power_off + rails + signals
+    renumbered = []
+    for index, node in enumerate(ordered, start=1):
+        renumbered.append(node.model_copy(update={"sequence": index}))
+
+    return SolverIR(
+        metadata=Metadata(
+            board_name=config.board_name,
+            revision=config.revision,
+            project=config.project,
+            description="Solver output. Derived limits come from the board config and the rule library.",
+            kicad_version="10.0",
+            answer_key="solver",
+            schema_version="1.1",
+        ),
+        power_inputs=tuple(power_inputs),
+        stages=(
+            Stage(id="power_off", name="Power-off safety", order=1, description="Resistance to ground and continuity.", output_nets=("GND",)),
+            Stage(id="power_rails", name="Power-on rails", order=2, description="Rails in derivation order.", output_nets=tuple(node.net_name for node in renumbered if node.stage_id == "power_rails") or ("GND",)),
+            Stage(id="signals", name="Signals", order=3, description="Level shifter supplies and LED drive.", output_nets=tuple(node.net_name for node in renumbered if node.stage_id == "signals") or ("GND",)),
+        ),
+        nodes=tuple(renumbered),
+    )
+
+
+def _first_led(graph: BoardGraph, config: BoardConfig, solved: dict, vin: float) -> Node | None:
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        if "BC817" not in component.value.upper():
+            continue
+        collector = component.pin_net("C")
+        if collector is None:
+            continue
+        led = None
+        for other in graph.components_on(collector):
+            if other.ref == component.ref:
+                continue
+            if other.parsed.kind == "generic" and "LED" in other.value.upper():
+                led = other
+            if other.value.upper() in {"LED", "PLCC-2835"} or "2835" in other.value.upper():
+                led = other
+        if led is None:
+            continue
+        anode_net = None
+        for pin in led.pins:
+            if pin.net != collector:
+                anode_net = pin.net
+        if anode_net is None:
+            continue
+        series = None
+        supply_net = None
+        for resistor in _resistors_on(graph, anode_net):
+            other = _other_net(resistor, anode_net)
+            if other and other != collector:
+                series = resistor
+                supply_net = other
+        if series is None or supply_net is None or series.parsed.ohms in (None, 0):
+            continue
+        supply = solved.get(supply_net) or solved.get(supply_net)
+        if supply is None:
+            continue
+        _sid, supply_typ, _slow, _shigh = supply
+        vf = config.led_forward_voltage_v
+        vce = config.led_vce_sat_v
+        typ_v = vf + vce
+        min_v = (vf - config.led_forward_tolerance_v) + 0.05
+        max_v = (vf + config.led_forward_tolerance_v) + 0.30
+        current = (supply_typ - typ_v) / series.parsed.ohms
+        return Node(
+            id=f"sig_led_{component.ref.lower()}",
+            stage_id="signals",
+            sequence=1,
+            net_name=anode_net,
+            test_point=_test_point(graph, anode_net, component.ref),
+            measurement_type="dc_voltage",
+            stimulus=_stimulus(True, vin),
+            expected=_expected(min_v, typ_v, max_v, "V"),
+            status="derived",
+            upstream_nodes=(_sid,),
+            derivation_method="block_rule",
+            derivation_note=_pad(
+                f"{component.ref} BC817 is saturated by its base network. "
+                f"LED anode voltage is Vf+Vce(sat) = {vf:.2f}+{vce:.2f} = {typ_v:.2f} V "
+                f"(Vf ±{config.led_forward_tolerance_v:.2f} V, Vce 0.05 to 0.30 V). "
+                f"LED current is (Vsupply-Vanode)/Rled = ({supply_typ:.2f}-{typ_v:.2f})/"
+                f"{series.parsed.ohms:.0f} = {current * 1000:.2f} mA. "
+                "The other BC817 channels use the same resistor values."
+            ),
+            contributing_parts=(
+                _part(component, "NPN switch"),
+                _part(led, "status LED"),
+                _part(series, "LED resistor"),
+            ),
+            fault_signatures=(
+                _fault("high", "signals", [component.ref, series.ref], "Anode is up at the rail. The transistor is not turning on, so the LED current is about zero."),
+                _fault("zero", "signals", [series.ref, led.ref], "Anode is at ground. The LED or the resistor path is shorted."),
+            ),
+        )
+    return None

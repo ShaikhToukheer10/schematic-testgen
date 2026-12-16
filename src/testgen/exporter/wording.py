@@ -47,6 +47,10 @@ COLUMNS = (
 
 
 def sheet_section(node: Node) -> str:
+    if node.stage_id == "signals":
+        return SECTION_SIGNAL
+    if node.stage_id == "power_rails":
+        return SECTION_RAILS
     if node.measurement_type in {"resistance", "continuity"} or not node.stimulus.power_applied:
         return SECTION_POWER_OFF
     if node.measurement_type == "ripple" or node.net_name in RAIL_NETS:
@@ -65,8 +69,12 @@ def instrument_setting(node: Node) -> str:
 
 def stimulus_text(node: Node) -> str:
     if not node.stimulus.power_applied:
-        return "Bench supply disconnected from J1. Board unpowered."
-    parts = ["J1 set to 24.0 V (red on pin 1, black on pin 2)."]
+        return "Bench supply disconnected. Board unpowered."
+    vin = node.stimulus.input_voltage_v
+    if vin is None:
+        parts = ["Bench supply on at the voltage in the board config."]
+    else:
+        parts = [f"Bench supply set to {vin:.1f} V."]
     sensor = node.stimulus.sensor_input_v
     if sensor is not None:
         parts.append(f"Sensor input J3 set to {sensor:.1f} V.")
@@ -82,9 +90,14 @@ def stimulus_text(node: Node) -> str:
 def instruction(node: Node) -> str:
     point = node.test_point
     net = node.net_name
+    if node.status == "needs_rule" or node.expected is None:
+        return (
+            f"Do not guess a number for {point} ({net}). "
+            "This step needs a datasheet rule before it can be tested."
+        )
     if node.measurement_type == "continuity":
         return (
-            "Put one meter lead on J1 pin 2 and the other on TP10. "
+            f"Put one meter lead on the input connector ground pin and the other on {point}. "
             "The meter should beep. A reading above 1 ohm is a fail."
         )
     if node.measurement_type == "resistance":
@@ -100,15 +113,18 @@ def instruction(node: Node) -> str:
                 "Under 10 kilohms is a short. A very high reading or OL is a pass."
             ),
         }.get(net, "")
-        return f"Black lead on TP10. Red lead on {point} ({net}). Write the ohms you read.{extra}"
+        return (
+            f"Black lead on circuit ground. Red lead on {point} ({net}). "
+            f"Write the ohms you read.{extra}"
+        )
     if node.measurement_type == "ripple":
         return (
-            "Black lead on TP10. Red lead on TP3 (NET_5V_RAIL). "
-            "Prefer a scope on AC, 20 mV per division. The limit is 50 mV peak to peak. "
-            "With only a meter, use AC millivolts and fail the step if the reading is above 20 mV."
+            f"Black lead on circuit ground. Red lead on {point} ({net}). "
+            "Prefer a scope on AC, 20 mV per division. Read peak to peak. "
+            "With only a meter, use AC millivolts."
         )
     return (
-        f"Black lead on TP10. Red lead on {point} ({net}). "
+        f"Black lead on circuit ground. Red lead on {point} ({net}). "
         "Meter on DC volts. Write the reading in Measured Value."
     )
 

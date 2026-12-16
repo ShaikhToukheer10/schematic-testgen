@@ -70,15 +70,16 @@ def _section_header_rows(sheet) -> dict[str, int]:
     return found
 
 
-def _write_node(sheet, row: int, step: int, node: Node) -> None:
+def _write_node(sheet, row: int, step: int, node: Node, instructions: dict[str, str] | None = None) -> None:
+    step_text = (instructions or {}).get(node.id) or instruction(node)
     values = [
         step,
         f"{node.test_point} ({node.net_name})",
         instrument_setting(node),
         stimulus_text(node),
-        instruction(node),
-        format_limit(node.expected.min, node.expected.unit),
-        format_limit(node.expected.max, node.expected.unit),
+        step_text,
+        "needs rule/datasheet" if node.expected is None else format_limit(node.expected.min, node.expected.unit),
+        "needs rule/datasheet" if node.expected is None else format_limit(node.expected.max, node.expected.unit),
         None,
         None,
         fail_text(node),
@@ -112,7 +113,12 @@ def _remerge_layout(sheet) -> None:
             sheet.merge_cells(start_row=row, start_column=1, end_row=row, end_column=10)
 
 
-def fill_workbook(ir: SolverIR, template_path: Path, output_path: Path) -> None:
+def fill_workbook(
+    ir: SolverIR,
+    template_path: Path,
+    output_path: Path,
+    instructions: dict[str, str] | None = None,
+) -> None:
     book = load_workbook(template_path)
     sheet = book["Test Sheet"]
     _unmerge_all(sheet)
@@ -143,7 +149,7 @@ def fill_workbook(ir: SolverIR, template_path: Path, output_path: Path) -> None:
         sheet.insert_rows(header_row + 1, count)
         for offset, (step_no, node) in enumerate(pairs):
             row = header_row + 1 + offset
-            _write_node(sheet, row, step_no, node)
+            _write_node(sheet, row, step_no, node, instructions)
             validation.add(sheet.cell(row, 9))
 
     _remerge_layout(sheet)

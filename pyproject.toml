@@ -19,6 +19,7 @@ dependencies = [
     "openai>=1.40",
     "fpdf2>=2.7.9",
     "jsonschema>=4.23",
+    "PyYAML>=6.0",
 ]
 
 [project.optional-dependencies]

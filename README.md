@@ -84,6 +84,17 @@ testgen doctor
 
 `testgen doctor` is the smoke check: it prints the KiCad prefix, `kicad-cli` and its version, the ngspice library, and the DC midpoint of a 22 kΩ / 10 kΩ divider biased at 5 V. That midpoint is 1.5625 V.
 
+Solve a board (the stand-in, or your own project directory) with:
+
+```bash
+testgen run tests/fixtures/standin_lte_breakout \
+  --bom tests/fixtures/standin_lte_breakout/bom_kicad.csv \
+  --board-config tests/fixtures/standin_lte_breakout/board.yaml \
+  --out /tmp/standin-out
+```
+
+The input voltage has to be in the board config. If it is missing, the command exits with an error and does not guess. `kicad-cli` is used for the netlist when it is on `PATH` or `KICAD_CLI`; otherwise the committed `.net` beside the schematic is used. Nothing is sent to an LLM unless `LLM_BASE_URL` is set, and ungrounded wording falls back to the template.
+
 ## Windows 10 and 11
 
 Install Python 3.11 through 3.14 from python.org (3.13 is fine) and check "Add python.exe to PATH". Install KiCad 10.0. Do not assume it lives in `C:\Program Files\KiCad`. A normal install on another drive looks like `T:\KiCad` (KiCad 10.0.8), with `kicad-cli.exe` and KiCad's own `ngspice.dll` (ngspice 46) both in `T:\KiCad\bin`.

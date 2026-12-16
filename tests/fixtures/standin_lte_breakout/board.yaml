@@ -1,0 +1,18 @@
+board_name: Stand-in LTE breakout
+revision: A
+project: standin_lte_breakout
+resistor_tolerance_percent: 1
+vref_tolerance_percent: 1
+inputs:
+  - id: vin
+    connector: J1
+    nominal_voltage_v: 5.0
+    tolerance_percent: 2
+  - id: v3v3
+    connector: J3
+    nominal_voltage_v: 3.3
+    tolerance_percent: 2
+led:
+  forward_voltage_v: 2.0
+  forward_tolerance_v: 0.2
+  vce_sat_v: 0.2

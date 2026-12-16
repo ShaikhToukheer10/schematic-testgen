@@ -1,0 +1,91 @@
+"""Load either a kicad-cli BOM or the semicolon export used on the bench.
+
+The semicolon file groups designators (``C12, C49, C55``) onto one row.
+Each designator becomes its own component, sharing the row's value.
+"""
+
+from __future__ import annotations
+
+import csv
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class BomPart:
+    ref: str
+    value: str
+    footprint: str
+    tolerance: str | None
+    description: str
+    manufacturer_part: str
+
+
+def _detect_dialect(sample: str) -> csv.Dialect:
+    if sample.count(";") > sample.count(","):
+        class _Semi(csv.excel):
+            delimiter = ";"
+
+        return _Semi()
+    return csv.excel
+
+
+def _split_designators(text: str) -> list[str]:
+    parts = []
+    for chunk in text.replace(";", ",").split(","):
+        ref = chunk.strip()
+        if ref:
+            parts.append(ref)
+    return parts
+
+
+def _header_map(fieldnames: list[str]) -> dict[str, str]:
+    return {name.strip().lower(): name for name in fieldnames if name}
+
+
+def load_bom_parts(path: Path) -> list[BomPart]:
+    raw = Path(path).read_text(encoding="utf-8-sig")
+    sample = raw[:2000]
+    reader = csv.DictReader(raw.splitlines(), dialect=_detect_dialect(sample))
+    if not reader.fieldnames:
+        raise ValueError(f"BOM {path} has no header")
+    headers = _header_map(list(reader.fieldnames))
+    designator_key = headers.get("designator") or headers.get("reference") or headers.get("ref")
+    if designator_key is None:
+        raise ValueError(f"BOM {path} has no Reference or Designator column")
+    value_key = (
+        headers.get("value")
+        or headers.get("designation")
+        or headers.get("description")
+    )
+    footprint_key = headers.get("footprint")
+    tolerance_key = headers.get("tolerance")
+    description_key = headers.get("description") or headers.get("designation")
+    mpn_key = (
+        headers.get("manufacturer part number")
+        or headers.get("mpn")
+        or headers.get("supplier and ref")
+        or headers.get("supplier and reference")
+    )
+    parts: list[BomPart] = []
+    for row in reader:
+        designators = _split_designators(row.get(designator_key) or "")
+        value = (row.get(value_key) or "").strip() if value_key else ""
+        footprint = (row.get(footprint_key) or "").strip() if footprint_key else ""
+        tolerance = (row.get(tolerance_key) or "").strip() if tolerance_key else ""
+        description = (row.get(description_key) or "").strip() if description_key else ""
+        mpn = (row.get(mpn_key) or "").strip() if mpn_key else ""
+        for ref in designators:
+            parts.append(
+                BomPart(
+                    ref=ref,
+                    value=value,
+                    footprint=footprint,
+                    tolerance=tolerance or None,
+                    description=description,
+                    manufacturer_part=mpn,
+                )
+            )
+    if not parts:
+        raise ValueError(f"BOM {path} has no parts")
+    return parts
