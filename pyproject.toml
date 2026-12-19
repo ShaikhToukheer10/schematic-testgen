@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schematic-testgen"
+version = "0.1.0"
+description = "Generate technician test steps from a KiCad schematic, netlist, and BOM."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sexpdata>=1.0.2",
+    "pandas>=2.2.3",
+    "networkx>=3.3",
+    "PySpice>=1.5",
+    "pydantic>=2.10",
+    "openpyxl>=3.1.5",
+    "fastapi>=0.115",
+    "openai>=1.40",
+    "fpdf2>=2.7.9",
+    "jsonschema>=4.23",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+testgen-generate-board = "testgen.reference.generate_board:main"
+testgen-build-template = "testgen.exporter.template:main"
+testgen-fill-sheet = "testgen.exporter.fill_sheet:main"
+testgen-locate-tools = "testgen.tools.locate:main"
+testgen-doctor = "testgen.tools.doctor:main"
+testgen = "testgen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,56 @@
+Reference,Value,Tolerance,Footprint,Manufacturer Part Number,Description
+J1,5V_IN,n/a,standin:ref,n/a,2-pin screw terminal
+D1,SMAJ5.0CA,n/a,standin:ref,n/a,TVS
+D2,SMAJ5.0CA,n/a,standin:ref,n/a,TVS
+C1,100nf,n/a,standin:ref,n/a,100nf
+C9,100nf,n/a,standin:ref,n/a,100nf
+U1,SY21195IADC,n/a,standin:ref,n/a,synchronous buck
+L1,3.3uh,n/a,standin:ref,n/a,3.3uh
+C2,22uf/10v,n/a,standin:ref,n/a,22uf/10v
+C3,100uF,n/a,standin:ref,n/a,100uF
+C4,0.1uf,n/a,standin:ref,n/a,0.1uf
+R1,160k,1%,standin:ref,n/a,160k
+R2,30k,1%,standin:ref,n/a,30k
+R30,0r,n/a,standin:ref,n/a,0r
+U2,EG800K,n/a,standin:ref,n/a,EG800K
+J8,AUX,n/a,standin:ref,n/a,AUX
+J9,DBG,n/a,standin:ref,n/a,DBG
+J3,3V3,n/a,standin:ref,n/a,3.3 V header
+U3,TXB0108PW,n/a,standin:ref,n/a,TXB0108PW
+J4,UART,n/a,standin:ref,n/a,UART
+J5,SIM,n/a,standin:ref,n/a,SIM
+J6,U.FL,n/a,standin:ref,n/a,U.FL
+J7,TP2P,n/a,standin:ref,n/a,2-pole test point
+U9,MYSTERY_LDO,n/a,standin:ref,n/a,MYSTERY_LDO
+Q2,PMOS,n/a,standin:ref,n/a,PMOS
+C5,1.8pf,n/a,standin:ref,n/a,1.8pf
+C6,NM,n/a,standin:ref,n/a,NM
+C8,,n/a,standin:ref,n/a,empty value
+Q1,BC817,n/a,standin:ref,n/a,BC817
+R40,4.7k,1%,standin:ref,n/a,4.7k
+R44,47k,1%,standin:ref,n/a,47k
+R48,1k,1%,standin:ref,n/a,1k
+D10,PLCC-2835,n/a,standin:ref,n/a,PLCC-2835
+Q3,BC817,n/a,standin:ref,n/a,BC817
+R41,4.7k,1%,standin:ref,n/a,4.7k
+R45,47k,1%,standin:ref,n/a,47k
+R49,1k,1%,standin:ref,n/a,1k
+D11,PLCC-2835,n/a,standin:ref,n/a,PLCC-2835
+Q4,BC817,n/a,standin:ref,n/a,BC817
+R42,4.7k,1%,standin:ref,n/a,4.7k
+R46,47k,1%,standin:ref,n/a,47k
+R50,1k,1%,standin:ref,n/a,1k
+D12,PLCC-2835,n/a,standin:ref,n/a,PLCC-2835
+Q5,BC817,n/a,standin:ref,n/a,BC817
+R43,4.7k,1%,standin:ref,n/a,4.7k
+R47,47k,1%,standin:ref,n/a,47k
+R51,1k,1%,standin:ref,n/a,1k
+D13,PLCC-2835,n/a,standin:ref,n/a,PLCC-2835
+TP1,TestPoint,n/a,standin:ref,n/a,Test point on NET_VIN
+TP2,TestPoint,n/a,standin:ref,n/a,Test point on NET_VBAT
+TP3,TestPoint,n/a,standin:ref,n/a,Test point on NET_FB
+TP4,TestPoint,n/a,standin:ref,n/a,Test point on NET_VDD_EXT
+TP5,TestPoint,n/a,standin:ref,n/a,Test point on NET_3V3
+TP8,TestPoint,n/a,standin:ref,n/a,Test point on NET_LED0_A
+TP9,TestPoint,n/a,standin:ref,n/a,Test point on NET_MYSTERY
+TP10,TestPoint,n/a,standin:ref,n/a,Test point on GND

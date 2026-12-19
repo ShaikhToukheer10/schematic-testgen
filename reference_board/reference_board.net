@@ -1,0 +1,794 @@
+(
+  export
+  (version "E")
+  (
+    design
+    (source "reference_board.kicad_sch")
+    (date "2026-12-14T00:00:00")
+    (tool "testgen 0.1.0")
+  )
+  (
+    components
+    (
+      comp
+      (ref "C1")
+      (value "100uF")
+      (footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+      (datasheet "~")
+      (description "Panasonic 100 uF 50 V bulk capacitor on the protected rail")
+      (
+        fields
+        (field (name "Tolerance") "20%")
+        (field (name "Manufacturer Part Number") "EEU-FR1H101")
+      )
+      (libsource (lib "testgen") (part "CP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "67d2e111-004d-5111-b6b9-d68fcfd54646")
+    )
+    (
+      comp
+      (ref "C2")
+      (value "100nF")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (datasheet "~")
+      (description "100 nF 50 V X7R bypass on the protected rail")
+      (
+        fields
+        (field (name "Tolerance") "10%")
+        (field (name "Manufacturer Part Number") "CL21B104KBFNNNE")
+      )
+      (libsource (lib "testgen") (part "C"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "4000c434-0a33-5aca-a7dc-6d2d77225115")
+    )
+    (
+      comp
+      (ref "C5")
+      (value "220uF")
+      (footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+      (datasheet "~")
+      (description "Panasonic 220 uF 25 V low-ESR buck output capacitor")
+      (
+        fields
+        (field (name "Tolerance") "20%")
+        (field (name "Manufacturer Part Number") "EEU-FR1E221")
+      )
+      (libsource (lib "testgen") (part "CP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "ae063613-7d91-5c3a-b21f-2b7237905543")
+    )
+    (
+      comp
+      (ref "C6")
+      (value "100nF")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (datasheet "~")
+      (description "100 nF bypass on the 5 V rail")
+      (
+        fields
+        (field (name "Tolerance") "10%")
+        (field (name "Manufacturer Part Number") "CL21B104KBFNNNE")
+      )
+      (libsource (lib "testgen") (part "C"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "3a790f5c-2f97-54fb-a5cf-cda86c16aa57")
+    )
+    (
+      comp
+      (ref "C7")
+      (value "10uF")
+      (footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+      (datasheet "~")
+      (description "10 uF 50 V capacitor on the LDO input")
+      (
+        fields
+        (field (name "Tolerance") "20%")
+        (field (name "Manufacturer Part Number") "EEU-FR1H100")
+      )
+      (libsource (lib "testgen") (part "CP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "59bad8a3-a5bd-52f8-bcef-ea2b924e82c8")
+    )
+    (
+      comp
+      (ref "C8")
+      (value "22uF")
+      (footprint "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D")
+      (datasheet "~")
+      (description "Kemet 22 uF 16 V tantalum on the LDO output, for stability")
+      (
+        fields
+        (field (name "Tolerance") "20%")
+        (field (name "Manufacturer Part Number") "T491D226K016AT")
+      )
+      (libsource (lib "testgen") (part "CP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "2120cb6b-0eb2-55ad-9040-28a54ce2003e")
+    )
+    (
+      comp
+      (ref "D1")
+      (value "SMBJ24A")
+      (footprint "Diode_SMD:D_SMB")
+      (datasheet "~")
+      (description "Littelfuse 24 V standoff TVS, cathode on the fused rail")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "SMBJ24A")
+      )
+      (libsource (lib "testgen") (part "D"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "a12600c9-6a77-5393-bff0-adaa49e8353f")
+    )
+    (
+      comp
+      (ref "D2")
+      (value "SS34")
+      (footprint "Diode_SMD:D_SMA")
+      (datasheet "~")
+      (description "Vishay 40 V 3 A Schottky, series reverse-polarity diode")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "SS34-E3/57T")
+      )
+      (libsource (lib "testgen") (part "D"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "4605bfaa-e214-5261-afc1-c9fd8512a044")
+    )
+    (
+      comp
+      (ref "D3")
+      (value "1N5822")
+      (footprint "Diode_THT:D_DO-201AD_P15.24mm_Horizontal")
+      (datasheet "~")
+      (description "ON Semi 40 V 3 A Schottky catch diode, cathode on the switch node")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "1N5822G")
+      )
+      (libsource (lib "testgen") (part "D"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "8e8eef52-7434-54cd-b733-57d8094305c0")
+    )
+    (
+      comp
+      (ref "D4")
+      (value "12V")
+      (footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
+      (datasheet "~")
+      (description "12 V zener from source to gate, clamps Vgs near -12 V")
+      (
+        fields
+        (field (name "Tolerance") "5%")
+        (field (name "Manufacturer Part Number") "BZX55C12")
+      )
+      (libsource (lib "testgen") (part "Z"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "169051a2-953c-527a-bec7-458a675040e8")
+    )
+    (
+      comp
+      (ref "F1")
+      (value "2A")
+      (footprint "Fuse:Fuseholder_Cylinder-5x20mm")
+      (datasheet "~")
+      (description "Littelfuse 5x20 mm 2 A slow-blow fuse")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "0218002.MXP")
+      )
+      (libsource (lib "testgen") (part "F"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "f5d55381-07f1-5c21-b9e9-6aed2bd77b65")
+    )
+    (
+      comp
+      (ref "J1")
+      (value "24V_IN")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (datasheet "https://www.we-online.com/components/products/datasheet/61300211121.pdf")
+      (description "2-pin 24 V input. Pin 1 positive, pin 2 ground.")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "61300211121")
+      )
+      (libsource (lib "testgen") (part "J"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "1a39ba5f-7867-5d22-a753-d0762adcbb29")
+    )
+    (
+      comp
+      (ref "J2")
+      (value "OUT_24V")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (datasheet "~")
+      (description "2-pin switched 24 V output. Pin 1 is NET_OUT_24V, pin 2 ground.")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "61300211121")
+      )
+      (libsource (lib "testgen") (part "J"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "73432b9d-5bb1-5745-9db7-2efce3aff75c")
+    )
+    (
+      comp
+      (ref "J3")
+      (value "SENSOR_IN")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (datasheet "~")
+      (description "2-pin 0 to 10 V sensor input. Pin 1 signal, pin 2 ground.")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "61300211121")
+      )
+      (libsource (lib "testgen") (part "J"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "a38d5e26-aed1-5275-8c9e-9d79cf6882a1")
+    )
+    (
+      comp
+      (ref "J4")
+      (value "MCU_DO")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (datasheet "~")
+      (description "2-pin MCU logic input. Pin 1 is NET_MCU_DO1, pin 2 ground.")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "61300211121")
+      )
+      (libsource (lib "testgen") (part "J"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "2e17256d-095b-578d-b904-de99ca1ff120")
+    )
+    (
+      comp
+      (ref "L1")
+      (value "33uH")
+      (footprint "Inductor_SMD:L_Bourns_SRR1260")
+      (datasheet "~")
+      (description "Bourns 33 uH 3 A buck inductor")
+      (
+        fields
+        (field (name "Tolerance") "20%")
+        (field (name "Manufacturer Part Number") "SRR1260-330M")
+      )
+      (libsource (lib "testgen") (part "L"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "af0bdc93-a802-59d7-abeb-7be555f4a4fe")
+    )
+    (
+      comp
+      (ref "Q1")
+      (value "IRF9540")
+      (footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+      (datasheet "https://www.vishay.com/docs/91078/91078.pdf")
+      (description "Vishay IRF9540 P-channel MOSFET, high-side switch")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "IRF9540PBF")
+      )
+      (libsource (lib "testgen") (part "Q_PMOS"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "ff5ab1cf-b452-5599-8f51-799d56c0e195")
+    )
+    (
+      comp
+      (ref "R4")
+      (value "22k")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (datasheet "~")
+      (description "Divider top resistor, 22 kilohm 1%")
+      (
+        fields
+        (field (name "Tolerance") "1%")
+        (field (name "Manufacturer Part Number") "RC0805FR-0722KL")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "03983e63-cb71-5fc5-ab4e-f646dae808fe")
+    )
+    (
+      comp
+      (ref "R5")
+      (value "10k")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (datasheet "~")
+      (description "Divider bottom resistor, 10 kilohm 1%")
+      (
+        fields
+        (field (name "Tolerance") "1%")
+        (field (name "Manufacturer Part Number") "RC0805FR-0710KL")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "52a6bc9a-72b5-58f2-9b5e-62372c3705ab")
+    )
+    (
+      comp
+      (ref "R6")
+      (value "220")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (datasheet "~")
+      (description "220 ohm 1% series resistor for the PC817 LED, about 9 mA at 3.3 V")
+      (
+        fields
+        (field (name "Tolerance") "1%")
+        (field (name "Manufacturer Part Number") "RC0805FR-07220RL")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "c381ab02-e775-50e7-abe9-fff0a87c3717")
+    )
+    (
+      comp
+      (ref "R7")
+      (value "47")
+      (footprint "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P25.40mm_Horizontal")
+      (datasheet "~")
+      (description "47 ohm 2 W preload on the 5 V rail, about 100 mA")
+      (
+        fields
+        (field (name "Tolerance") "5%")
+        (field (name "Manufacturer Part Number") "RSF200JB-73-47R")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "ca1b13dc-a7a8-5d6d-af92-3473ddc6ed09")
+    )
+    (
+      comp
+      (ref "R8")
+      (value "330")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (datasheet "~")
+      (description "330 ohm 1% load on the 3.3 V rail, about 10 mA")
+      (
+        fields
+        (field (name "Tolerance") "1%")
+        (field (name "Manufacturer Part Number") "RC0805FR-07330RL")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "dc8b9a42-90c0-5351-90ca-a7d70ab1c719")
+    )
+    (
+      comp
+      (ref "R11")
+      (value "100k")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (datasheet "~")
+      (description "100 kilohm gate-source resistor, holds Q1 off")
+      (
+        fields
+        (field (name "Tolerance") "1%")
+        (field (name "Manufacturer Part Number") "RC0805FR-07100KL")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "bd7303bc-f2b6-5746-b8ae-8ae419cd19f2")
+    )
+    (
+      comp
+      (ref "R12")
+      (value "10k")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (datasheet "~")
+      (description "10 kilohm between the optocoupler collector and the MOSFET gate")
+      (
+        fields
+        (field (name "Tolerance") "1%")
+        (field (name "Manufacturer Part Number") "RC0805FR-0710KL")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "284be402-e19f-536c-a926-381f14a39f63")
+    )
+    (
+      comp
+      (ref "R13")
+      (value "2.2k")
+      (footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P14.48mm_Horizontal")
+      (datasheet "~")
+      (description "2.2 kilohm 1 W load from the switched output to ground, about 10 mA")
+      (
+        fields
+        (field (name "Tolerance") "5%")
+        (field (name "Manufacturer Part Number") "FMP100JR-52-2K2")
+      )
+      (libsource (lib "testgen") (part "R"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "493ba2ab-6bbf-5290-8fc2-76abcbcad6bc")
+    )
+    (
+      comp
+      (ref "TP1")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_24V_IN")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "1d3ee969-ba10-550b-be4f-32f86044ca23")
+    )
+    (
+      comp
+      (ref "TP2")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_24V_PROT")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "bc625b6e-f847-5b2c-afc0-555c279a42c2")
+    )
+    (
+      comp
+      (ref "TP3")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_5V_RAIL")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "45d957ac-7948-5629-8e0a-78c28ce5ab4e")
+    )
+    (
+      comp
+      (ref "TP4")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_3V3_RAIL")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "1a9ee08c-6541-58c5-87ff-97a2c3d81164")
+    )
+    (
+      comp
+      (ref "TP5")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_SENSOR_IN")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "99a178bb-fd87-599a-885a-596ae96238c6")
+    )
+    (
+      comp
+      (ref "TP6")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_DIV_MID")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "48ad5a99-3e2a-52b2-a9de-58b9dadad6e2")
+    )
+    (
+      comp
+      (ref "TP7")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_ADC_CH0")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "3cdaa5f7-6b77-54c1-ad59-956ea3c40257")
+    )
+    (
+      comp
+      (ref "TP8")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_MCU_DO1")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "b25ceb17-2c83-56d7-979c-e22f728d7090")
+    )
+    (
+      comp
+      (ref "TP9")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_OUT_24V")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "9f1d14be-ed0a-5d4e-bbeb-65ac3a88ad72")
+    )
+    (
+      comp
+      (ref "TP10")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on GND")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "3aeeb332-d93e-527c-bf0c-d2c500b0a341")
+    )
+    (
+      comp
+      (ref "TP11")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_SW")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "5063c347-f27c-53f8-a7d3-cffb557c6e83")
+    )
+    (
+      comp
+      (ref "TP12")
+      (value "TestPoint")
+      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
+      (datasheet "~")
+      (description "Test point on NET_24V_FUSED")
+      (fields (field (name "Tolerance") "n/a") (field (name "Manufacturer Part Number") "n/a"))
+      (libsource (lib "testgen") (part "TP"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "4e852750-feae-5fd7-982e-8a6a3c44dd4c")
+    )
+    (
+      comp
+      (ref "U1")
+      (value "LM2596S-5.0")
+      (footprint "Package_TO_SOT_SMD:TO-263-5_TabPin3")
+      (datasheet "https://www.ti.com/lit/ds/symlink/lm2596.pdf")
+      (description "TI LM2596S-5.0 150 kHz buck, fixed 5 V")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "LM2596S-5.0/NOPB")
+      )
+      (libsource (lib "testgen") (part "LM2596"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "b5a1fa48-4d92-5839-bf39-075e63aa8b7f")
+    )
+    (
+      comp
+      (ref "U2")
+      (value "AMS1117-3.3")
+      (footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2")
+      (datasheet "https://www.advanced-monolithic.com/pdf/ds1117.pdf")
+      (description "AMS1117-3.3 LDO. Tab is VOUT.")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "AMS1117-3.3")
+      )
+      (libsource (lib "testgen") (part "AMS1117"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "994a3d29-c161-54db-8a0b-556c6541f439")
+    )
+    (
+      comp
+      (ref "U3")
+      (value "LM358")
+      (footprint "Package_DIP:DIP-8_W7.62mm")
+      (datasheet "https://www.ti.com/lit/ds/symlink/lm358.pdf")
+      (
+        description
+        "TI LM358N dual op-amp. Unit A buffers the divider. Unit B is tied as a grounded follower."
+      )
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "LM358N")
+      )
+      (libsource (lib "testgen") (part "LM358"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "415f7dc6-ff11-597a-98a5-ccec91b77d91")
+    )
+    (
+      comp
+      (ref "U4")
+      (value "PC817")
+      (footprint "Package_DIP:DIP-4_W7.62mm")
+      (
+        datasheet
+        "https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf"
+      )
+      (description "Sharp PC817 optocoupler between the MCU pin and the MOSFET gate")
+      (
+        fields
+        (field (name "Tolerance") "n/a")
+        (field (name "Manufacturer Part Number") "PC817X1NSZ1B")
+      )
+      (libsource (lib "testgen") (part "PC817"))
+      (sheetpath (names "/") (tstamps "/4af60e44-5611-5980-804c-5075e058c3cf"))
+      (tstamps "aa66663c-1b8f-5463-9699-7bb85632db34")
+    )
+  )
+  (
+    nets
+    (
+      net
+      (code "1")
+      (name "GND")
+      (node (ref "C1") (pin "2"))
+      (node (ref "C2") (pin "2"))
+      (node (ref "C5") (pin "2"))
+      (node (ref "C6") (pin "2"))
+      (node (ref "C7") (pin "2"))
+      (node (ref "C8") (pin "2"))
+      (node (ref "D1") (pin "2"))
+      (node (ref "D3") (pin "2"))
+      (node (ref "J1") (pin "2"))
+      (node (ref "J2") (pin "2"))
+      (node (ref "J3") (pin "2"))
+      (node (ref "J4") (pin "2"))
+      (node (ref "R5") (pin "2"))
+      (node (ref "R7") (pin "2"))
+      (node (ref "R8") (pin "2"))
+      (node (ref "R13") (pin "2"))
+      (node (ref "TP10") (pin "1"))
+      (node (ref "U1") (pin "3"))
+      (node (ref "U1") (pin "5"))
+      (node (ref "U2") (pin "1"))
+      (node (ref "U3") (pin "4"))
+      (node (ref "U3") (pin "5"))
+      (node (ref "U4") (pin "2"))
+      (node (ref "U4") (pin "3"))
+    )
+    (
+      net
+      (code "2")
+      (name "NET_24V_FUSED")
+      (node (ref "D1") (pin "1"))
+      (node (ref "D2") (pin "2"))
+      (node (ref "F1") (pin "2"))
+      (node (ref "TP12") (pin "1"))
+    )
+    (
+      net
+      (code "3")
+      (name "NET_24V_IN")
+      (node (ref "F1") (pin "1"))
+      (node (ref "J1") (pin "1"))
+      (node (ref "TP1") (pin "1"))
+    )
+    (
+      net
+      (code "4")
+      (name "NET_24V_PROT")
+      (node (ref "C1") (pin "1"))
+      (node (ref "C2") (pin "1"))
+      (node (ref "D2") (pin "1"))
+      (node (ref "D4") (pin "1"))
+      (node (ref "Q1") (pin "3"))
+      (node (ref "R11") (pin "1"))
+      (node (ref "TP2") (pin "1"))
+      (node (ref "U1") (pin "1"))
+    )
+    (
+      net
+      (code "5")
+      (name "NET_3V3_RAIL")
+      (node (ref "C8") (pin "1"))
+      (node (ref "R8") (pin "1"))
+      (node (ref "TP4") (pin "1"))
+      (node (ref "U2") (pin "2"))
+      (node (ref "U2") (pin "4"))
+    )
+    (
+      net
+      (code "6")
+      (name "NET_5V_RAIL")
+      (node (ref "C5") (pin "1"))
+      (node (ref "C6") (pin "1"))
+      (node (ref "C7") (pin "1"))
+      (node (ref "L1") (pin "2"))
+      (node (ref "R7") (pin "1"))
+      (node (ref "TP3") (pin "1"))
+      (node (ref "U1") (pin "4"))
+      (node (ref "U2") (pin "3"))
+      (node (ref "U3") (pin "8"))
+    )
+    (
+      net
+      (code "7")
+      (name "NET_ADC_CH0")
+      (node (ref "TP7") (pin "1"))
+      (node (ref "U3") (pin "1"))
+      (node (ref "U3") (pin "2"))
+    )
+    (
+      net
+      (code "8")
+      (name "NET_DIV_MID")
+      (node (ref "R4") (pin "2"))
+      (node (ref "R5") (pin "1"))
+      (node (ref "TP6") (pin "1"))
+      (node (ref "U3") (pin "3"))
+    )
+    (
+      net
+      (code "9")
+      (name "NET_MCU_DO1")
+      (node (ref "J4") (pin "1"))
+      (node (ref "R6") (pin "1"))
+      (node (ref "TP8") (pin "1"))
+    )
+    (
+      net
+      (code "10")
+      (name "NET_OPTO_A")
+      (node (ref "R6") (pin "2"))
+      (node (ref "U4") (pin "1"))
+    )
+    (
+      net
+      (code "11")
+      (name "NET_OPTO_C")
+      (node (ref "R12") (pin "1"))
+      (node (ref "U4") (pin "4"))
+    )
+    (
+      net
+      (code "12")
+      (name "NET_OUT_24V")
+      (node (ref "J2") (pin "1"))
+      (node (ref "Q1") (pin "2"))
+      (node (ref "R13") (pin "1"))
+      (node (ref "TP9") (pin "1"))
+    )
+    (
+      net
+      (code "13")
+      (name "NET_Q1_GATE")
+      (node (ref "D4") (pin "2"))
+      (node (ref "Q1") (pin "1"))
+      (node (ref "R11") (pin "2"))
+      (node (ref "R12") (pin "2"))
+    )
+    (
+      net
+      (code "14")
+      (name "NET_SENSOR_IN")
+      (node (ref "J3") (pin "1"))
+      (node (ref "R4") (pin "1"))
+      (node (ref "TP5") (pin "1"))
+    )
+    (
+      net
+      (code "15")
+      (name "NET_SW")
+      (node (ref "D3") (pin "1"))
+      (node (ref "L1") (pin "1"))
+      (node (ref "TP11") (pin "1"))
+      (node (ref "U1") (pin "2"))
+    )
+    (
+      net
+      (code "16")
+      (name "NET_U3B_OUT")
+      (node (ref "U3") (pin "6"))
+      (node (ref "U3") (pin "7"))
+    )
+  )
+)

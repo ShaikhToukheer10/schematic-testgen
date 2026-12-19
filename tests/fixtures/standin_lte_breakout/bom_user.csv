@@ -1,0 +1,32 @@
+Id;Designator;Footprint;Quantity;Designation;Supplier and ref
+1;C8;standin:ref;1;;STANDIN
+2;C4;standin:ref;1;0.1uf;STANDIN
+3;R30;standin:ref;1;0r;STANDIN
+4;C5;standin:ref;1;1.8pf;STANDIN
+5;C1, C9;standin:ref;2;100nf;STANDIN
+6;C3;standin:ref;1;100uF;STANDIN
+7;R1;standin:ref;1;160k;STANDIN
+8;R48, R49, R50, R51;standin:ref;4;1k;STANDIN
+9;C2;standin:ref;1;22uf/10v;STANDIN
+10;L1;standin:ref;1;3.3uh;STANDIN
+11;R2;standin:ref;1;30k;STANDIN
+12;J3;standin:ref;1;3V3;STANDIN
+13;R40, R41, R42, R43;standin:ref;4;4.7k;STANDIN
+14;R44, R45, R46, R47;standin:ref;4;47k;STANDIN
+15;J1;standin:ref;1;5V_IN;STANDIN
+16;J8;standin:ref;1;AUX;STANDIN
+17;Q1, Q3, Q4, Q5;standin:ref;4;BC817;STANDIN
+18;J9;standin:ref;1;DBG;STANDIN
+19;U2;standin:ref;1;EG800K;STANDIN
+20;U9;standin:ref;1;MYSTERY_LDO;STANDIN
+21;C6;standin:ref;1;NM;STANDIN
+22;D10, D11, D12, D13;standin:ref;4;PLCC-2835;STANDIN
+23;Q2;standin:ref;1;PMOS;STANDIN
+24;J5;standin:ref;1;SIM;STANDIN
+25;D1, D2;standin:ref;2;SMAJ5.0CA;STANDIN
+26;U1;standin:ref;1;SY21195IADC;STANDIN
+27;J7;standin:ref;1;TP2P;STANDIN
+28;U3;standin:ref;1;TXB0108PW;STANDIN
+29;TP1, TP2, TP3, TP4, TP5, TP8, TP9, TP10;standin:ref;8;TestPoint;STANDIN
+30;J6;standin:ref;1;U.FL;STANDIN
+31;J4;standin:ref;1;UART;STANDIN
