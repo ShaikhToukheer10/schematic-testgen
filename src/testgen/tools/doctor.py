@@ -51,6 +51,8 @@ _HARMLESS_SNIPPETS = (
     "can't find init file",
     "spinit was not found",
     "Unsupported Ngspice version",
+    "Using SPARSE",
+    "Direct Linear Solver",
 )
 
 
@@ -165,8 +167,9 @@ def simulate_divider_midpoint() -> float:
         circuit.V("input", "vin", circuit.gnd, 5)
         circuit.R(1, "vin", "mid", 22_000)
         circuit.R(2, "mid", circuit.gnd, 10_000)
-        simulator = circuit.simulator(temperature=25, nominal_temperature=25)
-        analysis = simulator.operating_point()
+        from testgen.solve.spice_check import operating_point
+
+        analysis = operating_point(circuit)
     return _as_float(analysis["mid"])
 
 

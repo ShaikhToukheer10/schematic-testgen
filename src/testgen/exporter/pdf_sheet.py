@@ -10,6 +10,7 @@ from testgen.exporter.wording import (
     fail_text,
     format_limit,
     instruction,
+    section_notes,
     sheet_section,
     stimulus_text,
 )
@@ -38,12 +39,16 @@ def write_technician_pdf(ir: SolverIR, path: Path) -> None:
     grouped: dict[str, list] = {}
     for node in sorted(ir.nodes, key=lambda item: item.sequence):
         grouped.setdefault(sheet_section(node), []).append(node)
+    notes = section_notes(ir)
     for section, nodes in grouped.items():
         document.set_font("Helvetica", "B", 12)
         document.ln(2)
         document.cell(text=section)
         document.ln(6)
         document.set_font("Helvetica", size=9)
+        document.set_x(document.l_margin)
+        document.multi_cell(document.epw, 4, text=notes.get(section, ""))
+        document.ln(1)
         for node in nodes:
             low, high = _limits(node)
             width = document.epw

@@ -28,6 +28,16 @@ def _child(node: list, name: str) -> list | None:
     return found[0] if found else None
 
 
+def normalize_pin_name(name: str) -> str:
+    """Compare pin names after dropping KiCad subscript markup.
+
+    The official TXB0108 symbol names its supplies ``V_{CCA}`` and ``V_{CCB}``.
+    Stripping ``{``, ``}``, and ``_`` makes those match ``VCCA`` and ``VCCB``.
+    """
+
+    return name.replace("{", "").replace("}", "").replace("_", "").upper()
+
+
 @dataclass
 class PinInfo:
     number: str
@@ -48,16 +58,19 @@ class Component:
 
     def pin_net(self, name_or_number: str) -> str | None:
         key = name_or_number.lower()
+        normalized = normalize_pin_name(name_or_number)
         for pin in self.pins:
             if pin.number == name_or_number or pin.name.lower() == key:
+                return pin.net
+            if normalize_pin_name(pin.name) == normalized:
                 return pin.net
         return None
 
     def nets_named(self, *names: str) -> dict[str, str]:
-        wanted = {name.lower(): name for name in names}
+        wanted = {normalize_pin_name(name) for name in names}
         found: dict[str, str] = {}
         for pin in self.pins:
-            if pin.name.lower() in wanted:
+            if normalize_pin_name(pin.name) in wanted:
                 found[pin.name.upper() if pin.name.isupper() else pin.name] = pin.net
                 found[pin.name] = pin.net
         return found
@@ -68,6 +81,7 @@ class BoardGraph:
     components: dict[str, Component]
     pin_nets: dict[tuple[str, str], str]
     source: str
+    warnings: tuple[str, ...] = ()
 
     def nets_of(self, ref: str) -> list[str]:
         return [pin.net for pin in self.components[ref].pins] if ref in self.components else []
@@ -222,6 +236,11 @@ def build_graph(schematic: Path, bom_path: Path) -> BoardGraph:
     bom_by_ref = {part.ref: part for part in load_bom_parts(bom_path)}
     components: dict[str, Component] = {}
     refs = set(records) | {ref for ref, _pin in pin_nets}
+    warnings = tuple(
+        f"BOM designator {ref} is not in the schematic. It was not added as a component."
+        for ref in sorted(bom_by_ref)
+        if ref not in refs
+    )
     for ref in refs:
         record = records.get(ref, {})
         bom = bom_by_ref.get(ref)
@@ -244,4 +263,4 @@ def build_graph(schematic: Path, bom_path: Path) -> BoardGraph:
             pins=pins,
             not_mounted=parsed.not_mounted,
         )
-    return BoardGraph(components=components, pin_nets=pin_nets, source=source)
+    return BoardGraph(components=components, pin_nets=pin_nets, source=source, warnings=warnings)

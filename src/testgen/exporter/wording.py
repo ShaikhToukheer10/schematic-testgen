@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from testgen.ir.models import Node
+from testgen.ir.models import Node, SolverIR
 
 SECTION_POWER_OFF = "Power-Off Safety"
 SECTION_RAILS = "Power-On Rails"
@@ -10,15 +10,41 @@ SECTION_SIGNAL = "Signal & Functional"
 
 SECTION_ORDER = (SECTION_POWER_OFF, SECTION_RAILS, SECTION_SIGNAL)
 
+def section_notes(ir: SolverIR) -> dict[str, str]:
+    """Section instructions taken from the board's configured inputs."""
+
+    primary = ir.power_inputs[0]
+    voltage = f"{primary.nominal_voltage_v:.1f} V"
+    secondary = ""
+    if len(ir.power_inputs) > 1:
+        extras = ", ".join(
+            f"{item.connector} at {item.nominal_voltage_v:.1f} V" for item in ir.power_inputs[1:]
+        )
+        secondary = f" Also apply the other configured inputs: {extras}."
+    return {
+        SECTION_POWER_OFF: (
+            f"Disconnect the bench supply from {primary.connector} before these steps."
+        ),
+        SECTION_RAILS: (
+            f"Connect the bench supply to {primary.connector}. Red on pin 1, black on pin 2. "
+            f"Set {voltage} and confirm it before the later steps.{secondary}"
+        ),
+        SECTION_SIGNAL: (
+            f"Leave the {voltage} supply on {primary.connector}. "
+            "Change other inputs only when the step says so."
+        ),
+    }
+
+
+# Blank reference-board template. Filled sheets replace these from the solver IR.
 SECTION_NOTES = {
-    SECTION_POWER_OFF: "Disconnect the bench supply from J1 before these steps.",
+    SECTION_POWER_OFF: "Disconnect the bench supply from the input connector before these steps.",
     SECTION_RAILS: (
-        "Connect the bench supply to J1. Red on pin 1, black on pin 2. "
-        "Set 24.0 V and confirm it on TP1 before the later steps."
+        "Connect the bench supply to the input connector named in the board config. "
+        "Red on pin 1, black on pin 2. Set the configured voltage and confirm it before the later steps."
     ),
     SECTION_SIGNAL: (
-        "Leave the 24 V supply on. Change the sensor input and the MCU input "
-        "only when the step says so."
+        "Leave the configured supply on. Change other inputs only when the step says so."
     ),
 }
 

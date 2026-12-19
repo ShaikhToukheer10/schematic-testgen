@@ -1640,27 +1640,27 @@
   )
   (
     wire
-    (pts (xy 31.75 205.74) (xy 38.10 205.74))
+    (pts (xy 31.75 200.66) (xy 38.10 200.66))
     (stroke (width 0) (type default))
     (uuid "953e2462-25fb-5044-858c-c96a449eb040")
   )
   (
     label
     "NET_VIN"
-    (at 38.10 205.74 0)
+    (at 38.10 200.66 0)
     (effects (font (size 1.27 1.27)))
     (uuid "1842545a-a432-594d-a37c-c615e71aeeca")
   )
   (
     wire
-    (pts (xy 31.75 200.66) (xy 38.10 200.66))
+    (pts (xy 31.75 205.74) (xy 38.10 205.74))
     (stroke (width 0) (type default))
     (uuid "c9fc1714-30b7-5628-918c-4676d7de4935")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 38.10 200.66 0)
+    (at 38.10 205.74 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -1673,7 +1673,7 @@
       property
       "Reference"
       "#PWR02"
-      (at 38.10 208.28 0)
+      (at 38.10 213.36 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -1682,16 +1682,16 @@
       property
       "Value"
       "GND_1"
-      (at 38.10 193.04 0)
+      (at 38.10 198.12 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 38.10 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 38.10 205.74 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 38.10 200.66 0)
+      (at 38.10 205.74 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1699,7 +1699,7 @@
       property
       "Description"
       "ground"
-      (at 38.10 200.66 0)
+      (at 38.10 205.74 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1707,7 +1707,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 38.10 200.66 0)
+      (at 38.10 205.74 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1723,27 +1723,27 @@
   )
   (
     wire
-    (pts (xy 88.90 195.58) (xy 88.90 201.93))
+    (pts (xy 88.90 185.42) (xy 88.90 179.07))
     (stroke (width 0) (type default))
     (uuid "f392514f-9639-5b42-acad-774b7de1949c")
   )
   (
     label
     "NET_VIN"
-    (at 88.90 201.93 0)
+    (at 88.90 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "eea5fb26-bbf4-5f99-b058-62b6072f7b2b")
   )
   (
     wire
-    (pts (xy 88.90 185.42) (xy 88.90 179.07))
+    (pts (xy 88.90 195.58) (xy 88.90 201.93))
     (stroke (width 0) (type default))
     (uuid "e7bb8b95-af0d-5eab-a7c1-9652720a6b2e")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 88.90 179.07 0)
+    (at 88.90 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -1756,7 +1756,7 @@
       property
       "Reference"
       "#PWR04"
-      (at 88.90 186.69 0)
+      (at 88.90 209.55 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -1765,16 +1765,16 @@
       property
       "Value"
       "GND"
-      (at 88.90 171.45 0)
+      (at 88.90 194.31 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 88.90 179.07 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 88.90 201.93 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 88.90 179.07 0)
+      (at 88.90 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1782,7 +1782,7 @@
       property
       "Description"
       "ground"
-      (at 88.90 179.07 0)
+      (at 88.90 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1790,7 +1790,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 88.90 179.07 0)
+      (at 88.90 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1806,27 +1806,27 @@
   )
   (
     wire
-    (pts (xy 114.30 195.58) (xy 114.30 201.93))
+    (pts (xy 114.30 185.42) (xy 114.30 179.07))
     (stroke (width 0) (type default))
     (uuid "72b2de46-ad1d-51f4-8ecc-7dbd0a387601")
   )
   (
     label
     "NET_VIN"
-    (at 114.30 201.93 0)
+    (at 114.30 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "03fed9d9-6e0d-56b4-b329-6c204b978e31")
   )
   (
     wire
-    (pts (xy 114.30 185.42) (xy 114.30 179.07))
+    (pts (xy 114.30 195.58) (xy 114.30 201.93))
     (stroke (width 0) (type default))
     (uuid "a80bf734-8057-5a29-bf80-61827b56a66b")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 114.30 179.07 0)
+    (at 114.30 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -1839,7 +1839,7 @@
       property
       "Reference"
       "#PWR06"
-      (at 114.30 186.69 0)
+      (at 114.30 209.55 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -1848,7 +1848,7 @@
       property
       "Value"
       "GND"
-      (at 114.30 171.45 0)
+      (at 114.30 194.31 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -1856,7 +1856,7 @@
       property
       "Footprint"
       ""
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1864,7 +1864,7 @@
       property
       "Datasheet"
       "~"
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1872,7 +1872,7 @@
       property
       "Description"
       "ground"
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1880,7 +1880,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1896,27 +1896,27 @@
   )
   (
     wire
-    (pts (xy 139.70 182.88) (xy 139.70 189.23))
+    (pts (xy 139.70 172.72) (xy 139.70 166.37))
     (stroke (width 0) (type default))
     (uuid "95c6fc90-56c6-584d-b1e7-834922130834")
   )
   (
     label
     "NET_VIN"
-    (at 139.70 189.23 0)
+    (at 139.70 166.37 0)
     (effects (font (size 1.27 1.27)))
     (uuid "45d2160a-ef42-5cc0-876d-a3490104ba4d")
   )
   (
     wire
-    (pts (xy 139.70 172.72) (xy 139.70 166.37))
+    (pts (xy 139.70 182.88) (xy 139.70 189.23))
     (stroke (width 0) (type default))
     (uuid "1dcfe8fb-823c-5c27-9435-51fec0b31a30")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 139.70 166.37 0)
+    (at 139.70 189.23 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -1929,7 +1929,7 @@
       property
       "Reference"
       "#PWR08"
-      (at 139.70 173.99 0)
+      (at 139.70 196.85 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -1938,7 +1938,7 @@
       property
       "Value"
       "GND"
-      (at 139.70 158.75 0)
+      (at 139.70 181.61 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -1946,7 +1946,7 @@
       property
       "Footprint"
       ""
-      (at 139.70 166.37 0)
+      (at 139.70 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1954,7 +1954,7 @@
       property
       "Datasheet"
       "~"
-      (at 139.70 166.37 0)
+      (at 139.70 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1962,7 +1962,7 @@
       property
       "Description"
       "ground"
-      (at 139.70 166.37 0)
+      (at 139.70 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1970,7 +1970,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 139.70 166.37 0)
+      (at 139.70 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -1986,27 +1986,27 @@
   )
   (
     wire
-    (pts (xy 165.10 182.88) (xy 165.10 189.23))
+    (pts (xy 165.10 172.72) (xy 165.10 166.37))
     (stroke (width 0) (type default))
     (uuid "0ac4e378-78d4-595f-bc82-77c51d27e658")
   )
   (
     label
     "NET_3V3"
-    (at 165.10 189.23 0)
+    (at 165.10 166.37 0)
     (effects (font (size 1.27 1.27)))
     (uuid "2fe062c9-31f1-556c-aeaa-18949072b372")
   )
   (
     wire
-    (pts (xy 165.10 172.72) (xy 165.10 166.37))
+    (pts (xy 165.10 182.88) (xy 165.10 189.23))
     (stroke (width 0) (type default))
     (uuid "28936d30-34e6-5ea1-922f-c198924b9ed5")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 165.10 166.37 0)
+    (at 165.10 189.23 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2019,7 +2019,7 @@
       property
       "Reference"
       "#PWR10"
-      (at 165.10 173.99 0)
+      (at 165.10 196.85 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -2028,7 +2028,7 @@
       property
       "Value"
       "GND"
-      (at 165.10 158.75 0)
+      (at 165.10 181.61 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -2036,7 +2036,7 @@
       property
       "Footprint"
       ""
-      (at 165.10 166.37 0)
+      (at 165.10 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2044,7 +2044,7 @@
       property
       "Datasheet"
       "~"
-      (at 165.10 166.37 0)
+      (at 165.10 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2052,7 +2052,7 @@
       property
       "Description"
       "ground"
-      (at 165.10 166.37 0)
+      (at 165.10 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2060,7 +2060,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 165.10 166.37 0)
+      (at 165.10 189.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2076,40 +2076,40 @@
   )
   (
     wire
-    (pts (xy 213.36 208.28) (xy 207.01 208.28))
+    (pts (xy 213.36 198.12) (xy 207.01 198.12))
     (stroke (width 0) (type default))
     (uuid "a8588947-7b55-57ef-ac3d-6d4bf24689ae")
   )
   (
     label
     "NET_FB"
-    (at 207.01 208.28 0)
+    (at 207.01 198.12 0)
     (effects (font (size 1.27 1.27)))
     (uuid "1ad31648-0a95-5e55-8ade-042b51a4a0cf")
   )
   (
     wire
-    (pts (xy 213.36 200.66) (xy 207.01 200.66))
+    (pts (xy 213.36 205.74) (xy 207.01 205.74))
     (stroke (width 0) (type default))
     (uuid "7b6ac147-9d84-5ad4-bcf9-13a6b6eeef6e")
   )
   (
     label
     "NET_VIN"
-    (at 207.01 200.66 0)
+    (at 207.01 205.74 0)
     (effects (font (size 1.27 1.27)))
     (uuid "1b49f8f5-c6cf-5813-96af-17d6992db262")
   )
   (
     wire
-    (pts (xy 228.60 190.50) (xy 228.60 184.15))
+    (pts (xy 228.60 215.90) (xy 228.60 222.25))
     (stroke (width 0) (type default))
     (uuid "be8f0461-1677-569a-8d85-ff54c96ba164")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 228.60 184.15 0)
+    (at 228.60 222.25 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2122,7 +2122,7 @@
       property
       "Reference"
       "#PWR13"
-      (at 228.60 191.77 0)
+      (at 228.60 229.87 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -2131,7 +2131,7 @@
       property
       "Value"
       "GND"
-      (at 228.60 176.53 0)
+      (at 228.60 214.63 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -2139,7 +2139,7 @@
       property
       "Footprint"
       ""
-      (at 228.60 184.15 0)
+      (at 228.60 222.25 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2147,7 +2147,7 @@
       property
       "Datasheet"
       "~"
-      (at 228.60 184.15 0)
+      (at 228.60 222.25 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2155,7 +2155,7 @@
       property
       "Description"
       "ground"
-      (at 228.60 184.15 0)
+      (at 228.60 222.25 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2163,7 +2163,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 228.60 184.15 0)
+      (at 228.60 222.25 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2179,14 +2179,14 @@
   )
   (
     wire
-    (pts (xy 243.84 210.82) (xy 250.19 210.82))
+    (pts (xy 243.84 195.58) (xy 250.19 195.58))
     (stroke (width 0) (type default))
     (uuid "3754f4cf-d40e-5f63-ab89-8f439ebe9f2c")
   )
   (
     label
     "NET_VIN"
-    (at 250.19 210.82 0)
+    (at 250.19 195.58 0)
     (effects (font (size 1.27 1.27)))
     (uuid "49680d03-c9f2-5e85-8dbb-cf4d2605e2f5")
   )
@@ -2205,14 +2205,14 @@
   )
   (
     wire
-    (pts (xy 243.84 195.58) (xy 250.19 195.58))
+    (pts (xy 243.84 210.82) (xy 250.19 210.82))
     (stroke (width 0) (type default))
     (uuid "26d2e653-a885-5246-88ca-561f43c5f703")
   )
   (
     label
     "NET_BS"
-    (at 250.19 195.58 0)
+    (at 250.19 210.82 0)
     (effects (font (size 1.27 1.27)))
     (uuid "1db7d4d4-4a37-5cf6-80a7-8c80d53fe7a6")
   )
@@ -2244,27 +2244,27 @@
   )
   (
     wire
-    (pts (xy 355.60 195.58) (xy 355.60 201.93))
+    (pts (xy 355.60 185.42) (xy 355.60 179.07))
     (stroke (width 0) (type default))
     (uuid "9b316896-debb-5b43-8b44-0d98608d8c5a")
   )
   (
     label
     "NET_VBAT"
-    (at 355.60 201.93 0)
+    (at 355.60 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "b7775112-5cc7-50ed-865d-7f2872ea15c2")
   )
   (
     wire
-    (pts (xy 355.60 185.42) (xy 355.60 179.07))
+    (pts (xy 355.60 195.58) (xy 355.60 201.93))
     (stroke (width 0) (type default))
     (uuid "8c39325b-9f2d-5291-a5b1-7f9c306a3fa0")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 355.60 179.07 0)
+    (at 355.60 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2277,7 +2277,7 @@
       property
       "Reference"
       "#PWR20"
-      (at 355.60 186.69 0)
+      (at 355.60 209.55 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -2286,7 +2286,7 @@
       property
       "Value"
       "GND"
-      (at 355.60 171.45 0)
+      (at 355.60 194.31 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -2294,7 +2294,7 @@
       property
       "Footprint"
       ""
-      (at 355.60 179.07 0)
+      (at 355.60 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2302,7 +2302,7 @@
       property
       "Datasheet"
       "~"
-      (at 355.60 179.07 0)
+      (at 355.60 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2310,7 +2310,7 @@
       property
       "Description"
       "ground"
-      (at 355.60 179.07 0)
+      (at 355.60 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2318,7 +2318,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 355.60 179.07 0)
+      (at 355.60 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2334,27 +2334,27 @@
   )
   (
     wire
-    (pts (xy 381.00 195.58) (xy 381.00 201.93))
+    (pts (xy 381.00 185.42) (xy 381.00 179.07))
     (stroke (width 0) (type default))
     (uuid "4251269e-ecf5-546f-9639-1921b8586ce1")
   )
   (
     label
     "NET_VBAT"
-    (at 381.00 201.93 0)
+    (at 381.00 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "2a93874f-44cf-5f8e-94c5-8f2efdfb5a5e")
   )
   (
     wire
-    (pts (xy 381.00 185.42) (xy 381.00 179.07))
+    (pts (xy 381.00 195.58) (xy 381.00 201.93))
     (stroke (width 0) (type default))
     (uuid "f6b87255-6c3c-56a8-823b-6a2afde4fc96")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 381.00 179.07 0)
+    (at 381.00 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2367,7 +2367,7 @@
       property
       "Reference"
       "#PWR22"
-      (at 381.00 186.69 0)
+      (at 381.00 209.55 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -2376,7 +2376,7 @@
       property
       "Value"
       "GND"
-      (at 381.00 171.45 0)
+      (at 381.00 194.31 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -2384,7 +2384,7 @@
       property
       "Footprint"
       ""
-      (at 381.00 179.07 0)
+      (at 381.00 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2392,7 +2392,7 @@
       property
       "Datasheet"
       "~"
-      (at 381.00 179.07 0)
+      (at 381.00 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2400,7 +2400,7 @@
       property
       "Description"
       "ground"
-      (at 381.00 179.07 0)
+      (at 381.00 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2408,7 +2408,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 381.00 179.07 0)
+      (at 381.00 201.93 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2476,27 +2476,27 @@
   )
   (
     wire
-    (pts (xy 203.20 132.08) (xy 203.20 138.43))
+    (pts (xy 203.20 121.92) (xy 203.20 115.57))
     (stroke (width 0) (type default))
     (uuid "9af20145-8c1c-545b-8dd0-b6bb3713688c")
   )
   (
     label
     "NET_FB"
-    (at 203.20 138.43 0)
+    (at 203.20 115.57 0)
     (effects (font (size 1.27 1.27)))
     (uuid "2e9ef1f2-48ce-5d2b-9d26-4dc41f60aea3")
   )
   (
     wire
-    (pts (xy 203.20 121.92) (xy 203.20 115.57))
+    (pts (xy 203.20 132.08) (xy 203.20 138.43))
     (stroke (width 0) (type default))
     (uuid "47dd0c92-12a4-507e-8d3c-c81665188e6b")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 203.20 115.57 0)
+    (at 203.20 138.43 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2509,7 +2509,7 @@
       property
       "Reference"
       "#PWR28"
-      (at 203.20 123.19 0)
+      (at 203.20 146.05 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -2518,7 +2518,7 @@
       property
       "Value"
       "GND"
-      (at 203.20 107.95 0)
+      (at 203.20 130.81 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -2526,7 +2526,7 @@
       property
       "Footprint"
       ""
-      (at 203.20 115.57 0)
+      (at 203.20 138.43 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2534,7 +2534,7 @@
       property
       "Datasheet"
       "~"
-      (at 203.20 115.57 0)
+      (at 203.20 138.43 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2542,7 +2542,7 @@
       property
       "Description"
       "ground"
-      (at 203.20 115.57 0)
+      (at 203.20 138.43 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2550,7 +2550,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 203.20 115.57 0)
+      (at 203.20 138.43 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2592,27 +2592,27 @@
   )
   (
     wire
-    (pts (xy 490.22 203.20) (xy 483.87 203.20))
+    (pts (xy 490.22 177.80) (xy 483.87 177.80))
     (stroke (width 0) (type default))
     (uuid "f0f2cf88-d88a-515a-8fef-1188cf5e880a")
   )
   (
     label
     "NET_VBAT"
-    (at 483.87 203.20 0)
+    (at 483.87 177.80 0)
     (effects (font (size 1.27 1.27)))
     (uuid "ffcc079c-7d73-5613-8fe9-7c1189f81780")
   )
   (
     wire
-    (pts (xy 490.22 198.12) (xy 483.87 198.12))
+    (pts (xy 490.22 182.88) (xy 483.87 182.88))
     (stroke (width 0) (type default))
     (uuid "b1f7a8c4-159f-5a00-a902-3508e1d30245")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 483.87 198.12 0)
+    (at 483.87 182.88 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2625,7 +2625,7 @@
       property
       "Reference"
       "#PWR32"
-      (at 483.87 205.74 0)
+      (at 483.87 190.50 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -2634,7 +2634,7 @@
       property
       "Value"
       "GND"
-      (at 483.87 190.50 0)
+      (at 483.87 175.26 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -2642,7 +2642,7 @@
       property
       "Footprint"
       ""
-      (at 483.87 198.12 0)
+      (at 483.87 182.88 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2650,7 +2650,7 @@
       property
       "Datasheet"
       "~"
-      (at 483.87 198.12 0)
+      (at 483.87 182.88 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2658,7 +2658,7 @@
       property
       "Description"
       "ground"
-      (at 483.87 198.12 0)
+      (at 483.87 182.88 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2666,7 +2666,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 483.87 198.12 0)
+      (at 483.87 182.88 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -2682,20 +2682,20 @@
   )
   (
     wire
-    (pts (xy 525.78 203.20) (xy 532.13 203.20))
+    (pts (xy 525.78 177.80) (xy 532.13 177.80))
     (stroke (width 0) (type default))
     (uuid "2d9d66d8-0d66-59ef-a6bd-87b101be1161")
   )
   (
     label
     "NET_VDD_EXT"
-    (at 532.13 203.20 0)
+    (at 532.13 177.80 0)
     (effects (font (size 1.27 1.27)))
     (uuid "6b95a146-c236-5d01-a2f0-dc9a8d6010b3")
   )
   (
     wire
-    (pts (xy 490.22 193.04) (xy 483.87 193.04))
+    (pts (xy 490.22 187.96) (xy 483.87 187.96))
     (stroke (width 0) (type default))
     (uuid "0d4ae975-e05b-5292-b146-2cf78b52a644")
   )
@@ -2703,280 +2703,280 @@
     global_label
     "~{RESET}"
     (shape input)
-    (at 483.87 193.04 0)
+    (at 483.87 187.96 0)
     (effects (font (size 1.27 1.27)))
     (uuid "42c9bcd0-b789-50a8-99d2-2ab3c958c088")
   )
   (
     wire
-    (pts (xy 490.22 187.96) (xy 483.87 187.96))
+    (pts (xy 490.22 193.04) (xy 483.87 193.04))
     (stroke (width 0) (type default))
     (uuid "b05db989-5e7b-540b-8e9f-1ec2435eff4c")
   )
   (
     label
     "NET_MAIN_TXD"
-    (at 483.87 187.96 0)
+    (at 483.87 193.04 0)
     (effects (font (size 1.27 1.27)))
     (uuid "cff0e6f3-efe9-5183-9856-4cbfbfe83e5e")
   )
   (
     wire
-    (pts (xy 490.22 182.88) (xy 483.87 182.88))
+    (pts (xy 490.22 198.12) (xy 483.87 198.12))
     (stroke (width 0) (type default))
     (uuid "c35d70a1-8b6c-578d-979e-b9e4654775e6")
   )
   (
     label
     "NET_MAIN_RXD"
-    (at 483.87 182.88 0)
+    (at 483.87 198.12 0)
     (effects (font (size 1.27 1.27)))
     (uuid "3179b38f-f441-5cbd-a5c5-b6de92adfd82")
   )
   (
     wire
-    (pts (xy 525.78 198.12) (xy 532.13 198.12))
+    (pts (xy 525.78 182.88) (xy 532.13 182.88))
     (stroke (width 0) (type default))
     (uuid "005b32b4-b5b0-5080-bdc4-1d869552a3b9")
   )
   (
     label
     "NET_MAIN_RTS"
-    (at 532.13 198.12 0)
+    (at 532.13 182.88 0)
     (effects (font (size 1.27 1.27)))
     (uuid "96881214-951c-55ca-889c-7e06103cfb1a")
   )
   (
     wire
-    (pts (xy 525.78 193.04) (xy 532.13 193.04))
+    (pts (xy 525.78 187.96) (xy 532.13 187.96))
     (stroke (width 0) (type default))
     (uuid "5ff49112-d546-5942-818c-1ba8fce2d10a")
   )
   (
     label
     "NET_MAIN_CTS"
-    (at 532.13 193.04 0)
+    (at 532.13 187.96 0)
     (effects (font (size 1.27 1.27)))
     (uuid "59030bd9-b3c1-514a-8827-1c93031be7b5")
   )
   (
     wire
-    (pts (xy 525.78 187.96) (xy 532.13 187.96))
+    (pts (xy 525.78 193.04) (xy 532.13 193.04))
     (stroke (width 0) (type default))
     (uuid "1e9b3ab3-23d3-511a-976c-26962cbfc0e9")
   )
   (
     label
     "NET_I2C_SDA"
-    (at 532.13 187.96 0)
+    (at 532.13 193.04 0)
     (effects (font (size 1.27 1.27)))
     (uuid "1717146f-7ec3-53f5-a289-311e579a787d")
   )
   (
     wire
-    (pts (xy 525.78 182.88) (xy 532.13 182.88))
+    (pts (xy 525.78 198.12) (xy 532.13 198.12))
     (stroke (width 0) (type default))
     (uuid "89a6768f-e51f-5aca-990b-278cf5a05206")
   )
   (
     label
     "NET_I2C_SCL"
-    (at 532.13 182.88 0)
+    (at 532.13 198.12 0)
     (effects (font (size 1.27 1.27)))
     (uuid "78b5dcfa-5da0-5b0d-8fad-960496367ada")
   )
   (
     wire
-    (pts (xy 525.78 177.80) (xy 532.13 177.80))
+    (pts (xy 525.78 203.20) (xy 532.13 203.20))
     (stroke (width 0) (type default))
     (uuid "a236c2e7-486b-5906-a273-1451da41c473")
   )
   (
     label
     "NET_ADC0"
-    (at 532.13 177.80 0)
+    (at 532.13 203.20 0)
     (effects (font (size 1.27 1.27)))
     (uuid "74d5c3c4-370b-5382-b8a4-931a18f017ed")
   )
   (
     wire
-    (pts (xy 490.22 177.80) (xy 483.87 177.80))
+    (pts (xy 490.22 203.20) (xy 483.87 203.20))
     (stroke (width 0) (type default))
     (uuid "05b5c5be-7ee2-5c0e-b1d1-6c0913f5a580")
   )
   (
     label
     "NET_STATUS"
-    (at 483.87 177.80 0)
+    (at 483.87 203.20 0)
     (effects (font (size 1.27 1.27)))
     (uuid "327af264-c7ff-5afd-93d9-4c3a8fcf619b")
   )
   (
     wire
-    (pts (xy 490.22 172.72) (xy 483.87 172.72))
+    (pts (xy 490.22 208.28) (xy 483.87 208.28))
     (stroke (width 0) (type default))
     (uuid "40ffe4f0-a8f2-5d87-9407-a1f7d5fb6112")
   )
   (
     label
     "NET_USB_BOOT"
-    (at 483.87 172.72 0)
+    (at 483.87 208.28 0)
     (effects (font (size 1.27 1.27)))
     (uuid "bc07d4ed-6055-5012-8822-97bca64de06a")
   )
   (
     wire
-    (pts (xy 490.22 208.28) (xy 483.87 208.28))
+    (pts (xy 490.22 172.72) (xy 483.87 172.72))
     (stroke (width 0) (type default))
     (uuid "8d58ae05-7acf-5b8b-95e0-d007fc10d966")
   )
   (
     label
     "NET_MAIN_DTR"
-    (at 483.87 208.28 0)
+    (at 483.87 172.72 0)
     (effects (font (size 1.27 1.27)))
     (uuid "045b8089-df44-5f98-a893-e1b770f92253")
   )
   (
     wire
-    (pts (xy 525.78 208.28) (xy 532.13 208.28))
+    (pts (xy 525.78 172.72) (xy 532.13 172.72))
     (stroke (width 0) (type default))
     (uuid "b0b9da34-3f57-5588-9427-4ef2d245ce7c")
   )
   (
     label
     "NET_MAIN_RI"
-    (at 532.13 208.28 0)
+    (at 532.13 172.72 0)
     (effects (font (size 1.27 1.27)))
     (uuid "23b30998-8410-5948-a162-01ecf6d6ed7c")
   )
   (
     wire
-    (pts (xy 490.22 213.36) (xy 490.22 219.71))
+    (pts (xy 490.22 167.64) (xy 490.22 161.29))
     (stroke (width 0) (type default))
     (uuid "b6b682f1-7e6b-5488-81f5-d69d169fd4b4")
   )
   (
     label
     "NET_MAIN_DCD"
-    (at 490.22 219.71 0)
+    (at 490.22 161.29 0)
     (effects (font (size 1.27 1.27)))
     (uuid "6c69fb6f-896e-5fab-b70c-d2f5a63ed98d")
   )
   (
     wire
-    (pts (xy 525.78 213.36) (xy 525.78 219.71))
+    (pts (xy 525.78 167.64) (xy 525.78 161.29))
     (stroke (width 0) (type default))
     (uuid "b7cd4d3a-be92-5228-8d20-30ad238e4701")
   )
   (
     label
     "NET_AUX_TXD"
-    (at 525.78 219.71 0)
+    (at 525.78 161.29 0)
     (effects (font (size 1.27 1.27)))
     (uuid "577de5c1-3e52-5d1f-92f5-8b58239014b8")
   )
   (
     wire
-    (pts (xy 490.22 167.64) (xy 490.22 161.29))
+    (pts (xy 490.22 213.36) (xy 490.22 219.71))
     (stroke (width 0) (type default))
     (uuid "4817d9f3-0128-5d00-b235-d14d876df767")
   )
   (
     label
     "NET_AUX_RXD"
-    (at 490.22 161.29 0)
+    (at 490.22 219.71 0)
     (effects (font (size 1.27 1.27)))
     (uuid "d589ce18-2775-5ab7-947b-13980008e28c")
   )
   (
     wire
-    (pts (xy 525.78 167.64) (xy 525.78 161.29))
+    (pts (xy 525.78 213.36) (xy 525.78 219.71))
     (stroke (width 0) (type default))
     (uuid "345e284c-909a-5f4b-b945-24e86f74e18c")
   )
   (
     label
     "NET_DBG_TXD"
-    (at 525.78 161.29 0)
+    (at 525.78 219.71 0)
     (effects (font (size 1.27 1.27)))
     (uuid "93206e97-d4cb-5dd7-94f9-370cda8160da")
   )
   (
     wire
-    (pts (xy 508.00 210.82) (xy 508.00 217.17))
+    (pts (xy 508.00 170.18) (xy 508.00 163.83))
     (stroke (width 0) (type default))
     (uuid "1010bcca-f3d4-5ba5-917e-5f8b9fb52385")
   )
   (
     label
     "NET_DBG_RXD"
-    (at 508.00 217.17 0)
+    (at 508.00 163.83 0)
     (effects (font (size 1.27 1.27)))
     (uuid "8f4b5f5c-a001-5505-9268-3b6cf4108c33")
   )
   (
     wire
-    (pts (xy 508.00 165.10) (xy 508.00 158.75))
+    (pts (xy 508.00 215.90) (xy 508.00 222.25))
     (stroke (width 0) (type default))
     (uuid "c2b5b76d-eb2a-5d2a-988a-9b3f39d0404e")
   )
   (
     label
     "NET_ADC1"
-    (at 508.00 158.75 0)
+    (at 508.00 222.25 0)
     (effects (font (size 1.27 1.27)))
     (uuid "36f4f2e0-9282-5841-b70c-8fdde0090df9")
   )
   (
     wire
-    (pts (xy 971.55 104.14) (xy 977.90 104.14))
+    (pts (xy 971.55 99.06) (xy 977.90 99.06))
     (stroke (width 0) (type default))
     (uuid "659e848a-57dc-5522-9b64-2a3081380484")
   )
   (
     label
     "NET_AUX_TXD"
-    (at 977.90 104.14 0)
+    (at 977.90 99.06 0)
     (effects (font (size 1.27 1.27)))
     (uuid "a7afc94d-5961-54db-878a-7072c046dfd5")
   )
   (
     wire
-    (pts (xy 971.55 99.06) (xy 977.90 99.06))
+    (pts (xy 971.55 104.14) (xy 977.90 104.14))
     (stroke (width 0) (type default))
     (uuid "9ac78276-ef71-5844-b723-0760e0be7358")
   )
   (
     label
     "NET_AUX_RXD"
-    (at 977.90 99.06 0)
+    (at 977.90 104.14 0)
     (effects (font (size 1.27 1.27)))
     (uuid "ccfbfb2a-8ad9-5294-819a-55c576889444")
   )
   (
     wire
-    (pts (xy 1022.35 104.14) (xy 1028.70 104.14))
+    (pts (xy 1022.35 99.06) (xy 1028.70 99.06))
     (stroke (width 0) (type default))
     (uuid "ac173605-8379-53e5-9fe8-98242a01cdc3")
   )
   (
     label
     "NET_DBG_TXD"
-    (at 1028.70 104.14 0)
+    (at 1028.70 99.06 0)
     (effects (font (size 1.27 1.27)))
     (uuid "6d0147d0-0334-565b-8e88-2860575837be")
   )
   (
     wire
-    (pts (xy 1022.35 99.06) (xy 1028.70 99.06))
+    (pts (xy 1022.35 104.14) (xy 1028.70 104.14))
     (stroke (width 0) (type default))
     (uuid "8881bacb-bbcd-56c9-845f-16f019246872")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 1028.70 99.06 0)
+    (at 1028.70 104.14 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2989,7 +2989,7 @@
       property
       "Reference"
       "#PWR55"
-      (at 1028.70 106.68 0)
+      (at 1028.70 111.76 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -2998,7 +2998,7 @@
       property
       "Value"
       "GND"
-      (at 1028.70 91.44 0)
+      (at 1028.70 96.52 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -3006,7 +3006,7 @@
       property
       "Footprint"
       ""
-      (at 1028.70 99.06 0)
+      (at 1028.70 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3014,7 +3014,7 @@
       property
       "Datasheet"
       "~"
-      (at 1028.70 99.06 0)
+      (at 1028.70 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3022,7 +3022,7 @@
       property
       "Description"
       "ground"
-      (at 1028.70 99.06 0)
+      (at 1028.70 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3030,7 +3030,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 1028.70 99.06 0)
+      (at 1028.70 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3046,27 +3046,27 @@
   )
   (
     wire
-    (pts (xy 31.75 104.14) (xy 38.10 104.14))
+    (pts (xy 31.75 99.06) (xy 38.10 99.06))
     (stroke (width 0) (type default))
     (uuid "06d5e602-de48-5619-b293-3c3b4c0d92eb")
   )
   (
     label
     "NET_3V3"
-    (at 38.10 104.14 0)
+    (at 38.10 99.06 0)
     (effects (font (size 1.27 1.27)))
     (uuid "906f79e5-82b9-5508-a814-c694b8bcba89")
   )
   (
     wire
-    (pts (xy 31.75 99.06) (xy 38.10 99.06))
+    (pts (xy 31.75 104.14) (xy 38.10 104.14))
     (stroke (width 0) (type default))
     (uuid "3b7b083d-9109-5c93-9667-24c653e4d480")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 38.10 99.06 0)
+    (at 38.10 104.14 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3079,7 +3079,7 @@
       property
       "Reference"
       "#PWR57"
-      (at 38.10 106.68 0)
+      (at 38.10 111.76 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -3088,17 +3088,24 @@
       property
       "Value"
       "GND"
-      (at 38.10 91.44 0)
+      (at 38.10 96.52 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 38.10 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "~" (at 38.10 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 38.10 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 38.10 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
     (
       property
       "Description"
       "ground"
-      (at 38.10 99.06 0)
+      (at 38.10 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3106,7 +3113,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 38.10 99.06 0)
+      (at 38.10 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3122,40 +3129,40 @@
   )
   (
     wire
-    (pts (xy 88.90 106.68) (xy 82.55 106.68))
+    (pts (xy 88.90 96.52) (xy 82.55 96.52))
     (stroke (width 0) (type default))
     (uuid "03908bc8-b4dc-56c5-b426-1d9c8b3ace22")
   )
   (
     label
     "NET_3V3"
-    (at 82.55 106.68 0)
+    (at 82.55 96.52 0)
     (effects (font (size 1.27 1.27)))
     (uuid "9094046e-efef-5765-ac90-23ab3882c99b")
   )
   (
     wire
-    (pts (xy 114.30 106.68) (xy 120.65 106.68))
+    (pts (xy 114.30 96.52) (xy 120.65 96.52))
     (stroke (width 0) (type default))
     (uuid "0c80aec2-1064-5d3c-a56e-d0c8e953e12c")
   )
   (
     label
     "NET_VDD_EXT"
-    (at 120.65 106.68 0)
+    (at 120.65 96.52 0)
     (effects (font (size 1.27 1.27)))
     (uuid "a039757c-754d-5ccf-8b56-4cd41f2240eb")
   )
   (
     wire
-    (pts (xy 101.60 91.44) (xy 101.60 85.09))
+    (pts (xy 101.60 111.76) (xy 101.60 118.11))
     (stroke (width 0) (type default))
     (uuid "24afce98-f7f0-58ce-a8c9-ec1125c19bba")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 101.60 85.09 0)
+    (at 101.60 118.11 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3168,7 +3175,7 @@
       property
       "Reference"
       "#PWR60"
-      (at 101.60 92.71 0)
+      (at 101.60 125.73 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -3177,16 +3184,23 @@
       property
       "Value"
       "GND"
-      (at 101.60 77.47 0)
+      (at 101.60 110.49 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 101.60 85.09 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Footprint"
+      ""
+      (at 101.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
     (
       property
       "Datasheet"
       "~"
-      (at 101.60 85.09 0)
+      (at 101.60 118.11 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3194,7 +3208,7 @@
       property
       "Description"
       "ground"
-      (at 101.60 85.09 0)
+      (at 101.60 118.11 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3202,7 +3216,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 101.60 85.09 0)
+      (at 101.60 118.11 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3218,40 +3232,40 @@
   )
   (
     wire
-    (pts (xy 88.90 96.52) (xy 82.55 96.52))
+    (pts (xy 88.90 106.68) (xy 82.55 106.68))
     (stroke (width 0) (type default))
     (uuid "2c06f073-ed78-5224-9c4e-32786964f264")
   )
   (
     label
     "NET_3V3"
-    (at 82.55 96.52 0)
+    (at 82.55 106.68 0)
     (effects (font (size 1.27 1.27)))
     (uuid "cdb8c279-1c79-515d-960d-905ebad06d0e")
   )
   (
     wire
-    (pts (xy 184.15 104.14) (xy 190.50 104.14))
+    (pts (xy 184.15 99.06) (xy 190.50 99.06))
     (stroke (width 0) (type default))
     (uuid "95c53041-fe10-5c22-bd7f-3d2bc27335d5")
   )
   (
     label
     "NET_MAIN_TXD"
-    (at 190.50 104.14 0)
+    (at 190.50 99.06 0)
     (effects (font (size 1.27 1.27)))
     (uuid "d4ff78b7-0608-5dfb-9175-7a2690229959")
   )
   (
     wire
-    (pts (xy 184.15 99.06) (xy 190.50 99.06))
+    (pts (xy 184.15 104.14) (xy 190.50 104.14))
     (stroke (width 0) (type default))
     (uuid "59607cd4-3d79-5e43-bf58-23d6a5d4c3bf")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 190.50 99.06 0)
+    (at 190.50 104.14 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3264,7 +3278,7 @@
       property
       "Reference"
       "#PWR63"
-      (at 190.50 106.68 0)
+      (at 190.50 111.76 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -3273,16 +3287,23 @@
       property
       "Value"
       "GND"
-      (at 190.50 91.44 0)
+      (at 190.50 96.52 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 190.50 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Footprint"
+      ""
+      (at 190.50 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
     (
       property
       "Datasheet"
       "~"
-      (at 190.50 99.06 0)
+      (at 190.50 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3290,7 +3311,7 @@
       property
       "Description"
       "ground"
-      (at 190.50 99.06 0)
+      (at 190.50 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3298,7 +3319,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 190.50 99.06 0)
+      (at 190.50 104.14 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3314,27 +3335,27 @@
   )
   (
     wire
-    (pts (xy 615.95 193.04) (xy 622.30 193.04))
+    (pts (xy 615.95 187.96) (xy 622.30 187.96))
     (stroke (width 0) (type default))
     (uuid "06e28619-7267-599f-bbbd-85ba58cb9800")
   )
   (
     label
     "NET_SIM"
-    (at 622.30 193.04 0)
+    (at 622.30 187.96 0)
     (effects (font (size 1.27 1.27)))
     (uuid "00d96a0c-7092-5166-a44b-5b03fbac7653")
   )
   (
     wire
-    (pts (xy 615.95 187.96) (xy 622.30 187.96))
+    (pts (xy 615.95 193.04) (xy 622.30 193.04))
     (stroke (width 0) (type default))
     (uuid "fcd91464-fd4f-5528-a4cf-08cb1631be52")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 622.30 187.96 0)
+    (at 622.30 193.04 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3347,7 +3368,7 @@
       property
       "Reference"
       "#PWR65"
-      (at 622.30 195.58 0)
+      (at 622.30 200.66 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -3356,7 +3377,7 @@
       property
       "Value"
       "GND"
-      (at 622.30 180.34 0)
+      (at 622.30 185.42 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -3364,7 +3385,7 @@
       property
       "Footprint"
       ""
-      (at 622.30 187.96 0)
+      (at 622.30 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3372,7 +3393,7 @@
       property
       "Datasheet"
       "~"
-      (at 622.30 187.96 0)
+      (at 622.30 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3380,7 +3401,7 @@
       property
       "Description"
       "ground"
-      (at 622.30 187.96 0)
+      (at 622.30 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3388,7 +3409,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 622.30 187.96 0)
+      (at 622.30 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3404,27 +3425,27 @@
   )
   (
     wire
-    (pts (xy 666.75 193.04) (xy 673.10 193.04))
+    (pts (xy 666.75 187.96) (xy 673.10 187.96))
     (stroke (width 0) (type default))
     (uuid "df78aa21-5f16-50ca-8cdc-435ebb74d926")
   )
   (
     label
     "NET_ANT"
-    (at 673.10 193.04 0)
+    (at 673.10 187.96 0)
     (effects (font (size 1.27 1.27)))
     (uuid "3e515c1b-ed9f-5479-8996-e2a7c5bf9e82")
   )
   (
     wire
-    (pts (xy 666.75 187.96) (xy 673.10 187.96))
+    (pts (xy 666.75 193.04) (xy 673.10 193.04))
     (stroke (width 0) (type default))
     (uuid "6e74222e-462c-5257-accb-eca14e530b2f")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 673.10 187.96 0)
+    (at 673.10 193.04 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3437,7 +3458,7 @@
       property
       "Reference"
       "#PWR67"
-      (at 673.10 195.58 0)
+      (at 673.10 200.66 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -3446,7 +3467,7 @@
       property
       "Value"
       "GND"
-      (at 673.10 180.34 0)
+      (at 673.10 185.42 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -3454,7 +3475,7 @@
       property
       "Footprint"
       ""
-      (at 673.10 187.96 0)
+      (at 673.10 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3462,7 +3483,7 @@
       property
       "Datasheet"
       "~"
-      (at 673.10 187.96 0)
+      (at 673.10 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3470,7 +3491,7 @@
       property
       "Description"
       "ground"
-      (at 673.10 187.96 0)
+      (at 673.10 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3478,7 +3499,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 673.10 187.96 0)
+      (at 673.10 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3494,27 +3515,27 @@
   )
   (
     wire
-    (pts (xy 717.55 193.04) (xy 723.90 193.04))
+    (pts (xy 717.55 187.96) (xy 723.90 187.96))
     (stroke (width 0) (type default))
     (uuid "525c7cda-4439-504d-b80d-dafd51a2b1b8")
   )
   (
     label
     "NET_VBAT_LINK"
-    (at 723.90 193.04 0)
+    (at 723.90 187.96 0)
     (effects (font (size 1.27 1.27)))
     (uuid "b1d4bbcd-8365-5db5-80f7-a50810b50713")
   )
   (
     wire
-    (pts (xy 717.55 187.96) (xy 723.90 187.96))
+    (pts (xy 717.55 193.04) (xy 723.90 193.04))
     (stroke (width 0) (type default))
     (uuid "38dddf02-9d39-5ad6-af74-4dfdf7efbf4c")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 723.90 187.96 0)
+    (at 723.90 193.04 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3527,7 +3548,7 @@
       property
       "Reference"
       "#PWR69"
-      (at 723.90 195.58 0)
+      (at 723.90 200.66 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -3536,7 +3557,7 @@
       property
       "Value"
       "GND"
-      (at 723.90 180.34 0)
+      (at 723.90 185.42 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -3544,7 +3565,7 @@
       property
       "Footprint"
       ""
-      (at 723.90 187.96 0)
+      (at 723.90 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3552,7 +3573,7 @@
       property
       "Datasheet"
       "~"
-      (at 723.90 187.96 0)
+      (at 723.90 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3560,7 +3581,7 @@
       property
       "Description"
       "ground"
-      (at 723.90 187.96 0)
+      (at 723.90 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3568,7 +3589,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 723.90 187.96 0)
+      (at 723.90 193.04 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3610,14 +3631,14 @@
   )
   (
     wire
-    (pts (xy 609.60 91.44) (xy 609.60 85.09))
+    (pts (xy 609.60 111.76) (xy 609.60 118.11))
     (stroke (width 0) (type default))
     (uuid "6cb3774e-3408-56c5-8056-3749bbf9d501")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 609.60 85.09 0)
+    (at 609.60 118.11 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3630,7 +3651,7 @@
       property
       "Reference"
       "#PWR72"
-      (at 609.60 92.71 0)
+      (at 609.60 125.73 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -3639,16 +3660,23 @@
       property
       "Value"
       "GND"
-      (at 609.60 77.47 0)
+      (at 609.60 110.49 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 609.60 85.09 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Footprint"
+      ""
+      (at 609.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
     (
       property
       "Datasheet"
       "~"
-      (at 609.60 85.09 0)
+      (at 609.60 118.11 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3656,7 +3684,7 @@
       property
       "Description"
       "ground"
-      (at 609.60 85.09 0)
+      (at 609.60 118.11 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3664,7 +3692,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 609.60 85.09 0)
+      (at 609.60 118.11 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -3693,27 +3721,27 @@
   )
   (
     wire
-    (pts (xy 762.00 200.66) (xy 762.00 207.01))
+    (pts (xy 762.00 180.34) (xy 762.00 173.99))
     (stroke (width 0) (type default))
     (uuid "5b18e721-3e86-53a0-ba8f-d5f2e861a42a")
   )
   (
     label
     "NET_Q2_D"
-    (at 762.00 207.01 0)
+    (at 762.00 173.99 0)
     (effects (font (size 1.27 1.27)))
     (uuid "000770a5-8d30-51db-8cc8-eb3a30bb0942")
   )
   (
     wire
-    (pts (xy 762.00 180.34) (xy 762.00 173.99))
+    (pts (xy 762.00 200.66) (xy 762.00 207.01))
     (stroke (width 0) (type default))
     (uuid "40d62162-82c8-5abc-a577-442fa1f0fff5")
   )
   (
     label
     "NET_VBAT"
-    (at 762.00 173.99 0)
+    (at 762.00 207.01 0)
     (effects (font (size 1.27 1.27)))
     (uuid "8c243033-c3d6-59f1-b267-7a0dda8bb39b")
   )
@@ -4002,27 +4030,27 @@
   )
   (
     wire
-    (pts (xy 254.00 60.96) (xy 254.00 67.31))
+    (pts (xy 254.00 40.64) (xy 254.00 34.29))
     (stroke (width 0) (type default))
     (uuid "b65e6859-f86e-573b-bfc0-dbafc2f145d8")
   )
   (
     label
     "NET_LED0_K"
-    (at 254.00 67.31 0)
+    (at 254.00 34.29 0)
     (effects (font (size 1.27 1.27)))
     (uuid "0623fe81-4243-5703-bad1-6fe9fb47055d")
   )
   (
     wire
-    (pts (xy 254.00 40.64) (xy 254.00 34.29))
+    (pts (xy 254.00 60.96) (xy 254.00 67.31))
     (stroke (width 0) (type default))
     (uuid "f2e81c3d-f3f2-55c9-8bc6-fc63572ff65d")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 254.00 34.29 0)
+    (at 254.00 67.31 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4035,7 +4063,7 @@
       property
       "Reference"
       "#PWR84"
-      (at 254.00 41.91 0)
+      (at 254.00 74.93 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4044,16 +4072,16 @@
       property
       "Value"
       "GND"
-      (at 254.00 26.67 0)
+      (at 254.00 59.69 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 254.00 34.29 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 254.00 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 254.00 34.29 0)
+      (at 254.00 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4061,7 +4089,7 @@
       property
       "Description"
       "ground"
-      (at 254.00 34.29 0)
+      (at 254.00 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4069,7 +4097,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 254.00 34.29 0)
+      (at 254.00 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4111,27 +4139,27 @@
   )
   (
     wire
-    (pts (xy 234.95 55.88) (xy 234.95 62.23))
+    (pts (xy 234.95 45.72) (xy 234.95 39.37))
     (stroke (width 0) (type default))
     (uuid "9b18f8ff-f28d-56c5-b5cc-f852ac28b493")
   )
   (
     label
     "NET_Q1_B"
-    (at 234.95 62.23 0)
+    (at 234.95 39.37 0)
     (effects (font (size 1.27 1.27)))
     (uuid "b6966e6e-ae0e-5a06-bf50-08ae74e4747b")
   )
   (
     wire
-    (pts (xy 234.95 45.72) (xy 234.95 39.37))
+    (pts (xy 234.95 55.88) (xy 234.95 62.23))
     (stroke (width 0) (type default))
     (uuid "1efbd817-564f-5d37-88aa-7566222616a4")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 234.95 39.37 0)
+    (at 234.95 62.23 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4144,7 +4172,7 @@
       property
       "Reference"
       "#PWR88"
-      (at 234.95 46.99 0)
+      (at 234.95 69.85 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4153,16 +4181,16 @@
       property
       "Value"
       "GND"
-      (at 234.95 31.75 0)
+      (at 234.95 54.61 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 234.95 39.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 234.95 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 234.95 39.37 0)
+      (at 234.95 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4170,7 +4198,7 @@
       property
       "Description"
       "ground"
-      (at 234.95 39.37 0)
+      (at 234.95 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4178,7 +4206,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 234.95 39.37 0)
+      (at 234.95 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4259,27 +4287,27 @@
   )
   (
     wire
-    (pts (xy 355.60 60.96) (xy 355.60 67.31))
+    (pts (xy 355.60 40.64) (xy 355.60 34.29))
     (stroke (width 0) (type default))
     (uuid "23d1b3e9-4e78-5e15-816f-8ff09c1edb6b")
   )
   (
     label
     "NET_LED1_K"
-    (at 355.60 67.31 0)
+    (at 355.60 34.29 0)
     (effects (font (size 1.27 1.27)))
     (uuid "a416e38b-2230-504d-9777-03bfe973bffc")
   )
   (
     wire
-    (pts (xy 355.60 40.64) (xy 355.60 34.29))
+    (pts (xy 355.60 60.96) (xy 355.60 67.31))
     (stroke (width 0) (type default))
     (uuid "2a462f71-4f26-59d6-9cf7-eb5bba8324d9")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 355.60 34.29 0)
+    (at 355.60 67.31 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4292,7 +4320,7 @@
       property
       "Reference"
       "#PWR95"
-      (at 355.60 41.91 0)
+      (at 355.60 74.93 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4301,16 +4329,16 @@
       property
       "Value"
       "GND"
-      (at 355.60 26.67 0)
+      (at 355.60 59.69 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 355.60 34.29 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 355.60 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 355.60 34.29 0)
+      (at 355.60 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4318,7 +4346,7 @@
       property
       "Description"
       "ground"
-      (at 355.60 34.29 0)
+      (at 355.60 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4326,7 +4354,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 355.60 34.29 0)
+      (at 355.60 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4368,27 +4396,27 @@
   )
   (
     wire
-    (pts (xy 336.55 55.88) (xy 336.55 62.23))
+    (pts (xy 336.55 45.72) (xy 336.55 39.37))
     (stroke (width 0) (type default))
     (uuid "b2a6a801-5065-599c-8df0-2e131426f734")
   )
   (
     label
     "NET_Q3_B"
-    (at 336.55 62.23 0)
+    (at 336.55 39.37 0)
     (effects (font (size 1.27 1.27)))
     (uuid "a43b56a6-10bf-59c2-947f-1a6c0e7b25e2")
   )
   (
     wire
-    (pts (xy 336.55 45.72) (xy 336.55 39.37))
+    (pts (xy 336.55 55.88) (xy 336.55 62.23))
     (stroke (width 0) (type default))
     (uuid "a9a997e2-db11-578f-bfd6-43df45c8bd9d")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 336.55 39.37 0)
+    (at 336.55 62.23 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4401,7 +4429,7 @@
       property
       "Reference"
       "#PWR99"
-      (at 336.55 46.99 0)
+      (at 336.55 69.85 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4410,16 +4438,16 @@
       property
       "Value"
       "GND"
-      (at 336.55 31.75 0)
+      (at 336.55 54.61 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 336.55 39.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 336.55 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 336.55 39.37 0)
+      (at 336.55 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4427,7 +4455,7 @@
       property
       "Description"
       "ground"
-      (at 336.55 39.37 0)
+      (at 336.55 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4435,7 +4463,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 336.55 39.37 0)
+      (at 336.55 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4516,27 +4544,27 @@
   )
   (
     wire
-    (pts (xy 457.20 60.96) (xy 457.20 67.31))
+    (pts (xy 457.20 40.64) (xy 457.20 34.29))
     (stroke (width 0) (type default))
     (uuid "49bd9fc2-218a-5272-8d0b-f1bc77882500")
   )
   (
     label
     "NET_LED2_K"
-    (at 457.20 67.31 0)
+    (at 457.20 34.29 0)
     (effects (font (size 1.27 1.27)))
     (uuid "f27324a3-38de-5644-8068-8b9fd43f31b8")
   )
   (
     wire
-    (pts (xy 457.20 40.64) (xy 457.20 34.29))
+    (pts (xy 457.20 60.96) (xy 457.20 67.31))
     (stroke (width 0) (type default))
     (uuid "c21c0d85-d083-587d-8359-0759e08098d5")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 457.20 34.29 0)
+    (at 457.20 67.31 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4549,7 +4577,7 @@
       property
       "Reference"
       "#PWR106"
-      (at 457.20 41.91 0)
+      (at 457.20 74.93 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4558,16 +4586,16 @@
       property
       "Value"
       "GND"
-      (at 457.20 26.67 0)
+      (at 457.20 59.69 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 457.20 34.29 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 457.20 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 457.20 34.29 0)
+      (at 457.20 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4575,7 +4603,7 @@
       property
       "Description"
       "ground"
-      (at 457.20 34.29 0)
+      (at 457.20 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4583,7 +4611,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 457.20 34.29 0)
+      (at 457.20 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4625,27 +4653,27 @@
   )
   (
     wire
-    (pts (xy 438.15 55.88) (xy 438.15 62.23))
+    (pts (xy 438.15 45.72) (xy 438.15 39.37))
     (stroke (width 0) (type default))
     (uuid "5facd79c-0bf5-590e-9104-b8f179d627cb")
   )
   (
     label
     "NET_Q4_B"
-    (at 438.15 62.23 0)
+    (at 438.15 39.37 0)
     (effects (font (size 1.27 1.27)))
     (uuid "e052fb1c-7048-539e-94ad-aaea0c74c3dc")
   )
   (
     wire
-    (pts (xy 438.15 45.72) (xy 438.15 39.37))
+    (pts (xy 438.15 55.88) (xy 438.15 62.23))
     (stroke (width 0) (type default))
     (uuid "dc0e261f-352f-56af-8bad-4b0613c8aa87")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 438.15 39.37 0)
+    (at 438.15 62.23 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4658,7 +4686,7 @@
       property
       "Reference"
       "#PWR110"
-      (at 438.15 46.99 0)
+      (at 438.15 69.85 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4667,16 +4695,16 @@
       property
       "Value"
       "GND"
-      (at 438.15 31.75 0)
+      (at 438.15 54.61 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 438.15 39.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 438.15 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 438.15 39.37 0)
+      (at 438.15 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4684,7 +4712,7 @@
       property
       "Description"
       "ground"
-      (at 438.15 39.37 0)
+      (at 438.15 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4692,7 +4720,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 438.15 39.37 0)
+      (at 438.15 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4773,27 +4801,27 @@
   )
   (
     wire
-    (pts (xy 558.80 60.96) (xy 558.80 67.31))
+    (pts (xy 558.80 40.64) (xy 558.80 34.29))
     (stroke (width 0) (type default))
     (uuid "7812cdee-e430-5721-841f-c02c32b807df")
   )
   (
     label
     "NET_LED3_K"
-    (at 558.80 67.31 0)
+    (at 558.80 34.29 0)
     (effects (font (size 1.27 1.27)))
     (uuid "d66604ae-4b4c-511c-bc30-41382ebabc0b")
   )
   (
     wire
-    (pts (xy 558.80 40.64) (xy 558.80 34.29))
+    (pts (xy 558.80 60.96) (xy 558.80 67.31))
     (stroke (width 0) (type default))
     (uuid "b4a0253a-6ea4-5f75-b95f-ff9614b40749")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 558.80 34.29 0)
+    (at 558.80 67.31 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4806,7 +4834,7 @@
       property
       "Reference"
       "#PWR117"
-      (at 558.80 41.91 0)
+      (at 558.80 74.93 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4815,16 +4843,16 @@
       property
       "Value"
       "GND"
-      (at 558.80 26.67 0)
+      (at 558.80 59.69 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 558.80 34.29 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 558.80 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 558.80 34.29 0)
+      (at 558.80 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4832,7 +4860,7 @@
       property
       "Description"
       "ground"
-      (at 558.80 34.29 0)
+      (at 558.80 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4840,7 +4868,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 558.80 34.29 0)
+      (at 558.80 67.31 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4882,27 +4910,27 @@
   )
   (
     wire
-    (pts (xy 539.75 55.88) (xy 539.75 62.23))
+    (pts (xy 539.75 45.72) (xy 539.75 39.37))
     (stroke (width 0) (type default))
     (uuid "c635ff72-80ee-57e0-80cb-2b9b40c5279e")
   )
   (
     label
     "NET_Q5_B"
-    (at 539.75 62.23 0)
+    (at 539.75 39.37 0)
     (effects (font (size 1.27 1.27)))
     (uuid "8754f633-2de8-5780-bc5e-8b8a7bc5c0a5")
   )
   (
     wire
-    (pts (xy 539.75 45.72) (xy 539.75 39.37))
+    (pts (xy 539.75 55.88) (xy 539.75 62.23))
     (stroke (width 0) (type default))
     (uuid "415d21a6-f3f2-5b0d-a5ae-6d7d9367a40c")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 539.75 39.37 0)
+    (at 539.75 62.23 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4915,7 +4943,7 @@
       property
       "Reference"
       "#PWR121"
-      (at 539.75 46.99 0)
+      (at 539.75 69.85 0)
       (show_name no)
       (hide yes)
       (effects (font (size 1.27 1.27)))
@@ -4924,16 +4952,16 @@
       property
       "Value"
       "GND"
-      (at 539.75 31.75 0)
+      (at 539.75 54.61 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 539.75 39.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 539.75 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
     (
       property
       "Datasheet"
       "~"
-      (at 539.75 39.37 0)
+      (at 539.75 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4941,7 +4969,7 @@
       property
       "Description"
       "ground"
-      (at 539.75 39.37 0)
+      (at 539.75 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -4949,7 +4977,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 539.75 39.37 0)
+      (at 539.75 62.23 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8386,7 +8414,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 38.10 205.74 0)
+    (at 38.10 200.66 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8399,7 +8427,7 @@
       property
       "Reference"
       "TP1"
-      (at 38.10 213.36 0)
+      (at 38.10 208.28 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8407,7 +8435,7 @@
       property
       "Value"
       "TestPoint"
-      (at 38.10 198.12 0)
+      (at 38.10 193.04 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8415,7 +8443,7 @@
       property
       "Footprint"
       "standin:ref"
-      (at 38.10 205.74 0)
+      (at 38.10 200.66 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8423,7 +8451,7 @@
       property
       "Datasheet"
       "~"
-      (at 38.10 205.74 0)
+      (at 38.10 200.66 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8431,7 +8459,7 @@
       property
       "Description"
       "Test point on NET_VIN"
-      (at 38.10 205.74 0)
+      (at 38.10 200.66 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8439,7 +8467,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 38.10 205.74 0)
+      (at 38.10 200.66 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8526,7 +8554,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 207.01 208.28 0)
+    (at 207.01 198.12 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8539,7 +8567,7 @@
       property
       "Reference"
       "TP3"
-      (at 207.01 215.90 0)
+      (at 207.01 205.74 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8547,7 +8575,7 @@
       property
       "Value"
       "TestPoint"
-      (at 207.01 200.66 0)
+      (at 207.01 190.50 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8555,7 +8583,7 @@
       property
       "Footprint"
       "standin:ref"
-      (at 207.01 208.28 0)
+      (at 207.01 198.12 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8563,7 +8591,7 @@
       property
       "Datasheet"
       "~"
-      (at 207.01 208.28 0)
+      (at 207.01 198.12 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8571,7 +8599,7 @@
       property
       "Description"
       "Test point on NET_FB"
-      (at 207.01 208.28 0)
+      (at 207.01 198.12 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8579,7 +8607,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 207.01 208.28 0)
+      (at 207.01 198.12 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8596,7 +8624,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 532.13 203.20 0)
+    (at 532.13 177.80 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8609,7 +8637,7 @@
       property
       "Reference"
       "TP4"
-      (at 532.13 210.82 0)
+      (at 532.13 185.42 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8617,7 +8645,7 @@
       property
       "Value"
       "TestPoint"
-      (at 532.13 195.58 0)
+      (at 532.13 170.18 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8625,7 +8653,7 @@
       property
       "Footprint"
       "standin:ref"
-      (at 532.13 203.20 0)
+      (at 532.13 177.80 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8633,7 +8661,7 @@
       property
       "Datasheet"
       "~"
-      (at 532.13 203.20 0)
+      (at 532.13 177.80 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8641,7 +8669,7 @@
       property
       "Description"
       "Test point on NET_VDD_EXT"
-      (at 532.13 203.20 0)
+      (at 532.13 177.80 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8649,7 +8677,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 532.13 203.20 0)
+      (at 532.13 177.80 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8666,7 +8694,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 165.10 189.23 0)
+    (at 165.10 166.37 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8679,7 +8707,7 @@
       property
       "Reference"
       "TP5"
-      (at 165.10 196.85 0)
+      (at 165.10 173.99 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8687,7 +8715,7 @@
       property
       "Value"
       "TestPoint"
-      (at 165.10 181.61 0)
+      (at 165.10 158.75 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8695,7 +8723,7 @@
       property
       "Footprint"
       "standin:ref"
-      (at 165.10 189.23 0)
+      (at 165.10 166.37 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8703,7 +8731,7 @@
       property
       "Datasheet"
       "~"
-      (at 165.10 189.23 0)
+      (at 165.10 166.37 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8711,7 +8739,7 @@
       property
       "Description"
       "Test point on NET_3V3"
-      (at 165.10 189.23 0)
+      (at 165.10 166.37 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8719,7 +8747,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 165.10 189.23 0)
+      (at 165.10 166.37 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8876,7 +8904,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 38.10 200.66 0)
+    (at 38.10 205.74 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8889,7 +8917,7 @@
       property
       "Reference"
       "TP10"
-      (at 38.10 208.28 0)
+      (at 38.10 213.36 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8897,7 +8925,7 @@
       property
       "Value"
       "TestPoint"
-      (at 38.10 193.04 0)
+      (at 38.10 198.12 0)
       (show_name no)
       (effects (font (size 1.27 1.27)))
     )
@@ -8905,7 +8933,7 @@
       property
       "Footprint"
       "standin:ref"
-      (at 38.10 200.66 0)
+      (at 38.10 205.74 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8913,7 +8941,7 @@
       property
       "Datasheet"
       "~"
-      (at 38.10 200.66 0)
+      (at 38.10 205.74 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8921,7 +8949,7 @@
       property
       "Description"
       "Test point on GND"
-      (at 38.10 200.66 0)
+      (at 38.10 205.74 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
@@ -8929,7 +8957,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 38.10 200.66 0)
+      (at 38.10 205.74 0)
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )

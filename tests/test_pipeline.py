@@ -141,14 +141,14 @@ def test_run_writes_xlsx_and_pdf(tmp_path: Path):
     )
     assert code == 0
     ir = load_solver_ir(out / "solver_ir.json")
-    assert len(ir.nodes) == 13
+    assert len(ir.nodes) == 17
     assert (out / "technician_sheet.xlsx").is_file()
     assert (out / "technician_sheet.pdf").read_bytes().startswith(b"%PDF")
     from openpyxl import load_workbook
 
     sheet = load_workbook(out / "technician_sheet.xlsx")["Test Sheet"]
     steps = [sheet.cell(row, 1).value for row in range(1, sheet.max_row + 1) if isinstance(sheet.cell(row, 1).value, int)]
-    assert steps == list(range(1, 14))
+    assert steps == list(range(1, 18))
     texts = [str(sheet.cell(row, 6).value) for row in range(1, sheet.max_row + 1)]
     assert any(text.startswith("3.70") or text.startswith("3.69") for text in texts)
     assert "needs rule/datasheet" in texts

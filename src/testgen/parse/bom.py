@@ -50,9 +50,15 @@ def load_bom_parts(path: Path) -> list[BomPart]:
     if not reader.fieldnames:
         raise ValueError(f"BOM {path} has no header")
     headers = _header_map(list(reader.fieldnames))
-    designator_key = headers.get("designator") or headers.get("reference") or headers.get("ref")
+    designator_key = (
+        headers.get("designator")
+        or headers.get("reference")
+        or headers.get("references")
+        or headers.get("refs")
+        or headers.get("ref")
+    )
     if designator_key is None:
-        raise ValueError(f"BOM {path} has no Reference or Designator column")
+        raise ValueError(f"BOM {path} has no Reference, Refs, or Designator column")
     value_key = (
         headers.get("value")
         or headers.get("designation")

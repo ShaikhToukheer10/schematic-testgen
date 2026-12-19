@@ -1668,20 +1668,20 @@
   )
   (
     wire
-    (pts (xy 26.67 218.44) (xy 33.02 218.44))
+    (pts (xy 26.67 213.36) (xy 33.02 213.36))
     (stroke (width 0) (type default))
     (uuid "150c4097-f4fe-5c32-9571-89673b6ad4ba")
   )
   (
     label
     "NET_24V_IN"
-    (at 33.02 218.44 0)
+    (at 33.02 213.36 0)
     (effects (font (size 1.27 1.27)))
     (uuid "147a7540-211f-55d8-9f59-33e2e665caae")
   )
   (
     wire
-    (pts (xy 26.67 213.36) (xy 33.02 213.36))
+    (pts (xy 26.67 218.44) (xy 33.02 218.44))
     (stroke (width 0) (type default))
     (uuid "d6f88923-b92f-506a-a62c-581cf734c9eb")
   )
@@ -1713,20 +1713,20 @@
   )
   (
     wire
-    (pts (xy 66.04 195.58) (xy 66.04 201.93))
+    (pts (xy 66.04 185.42) (xy 66.04 179.07))
     (stroke (width 0) (type default))
     (uuid "ee0d64ce-3e31-5b97-be51-eaefdb6ae9e5")
   )
   (
     label
     "NET_24V_FUSED"
-    (at 66.04 201.93 0)
+    (at 66.04 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "4a7f9a9d-9fe9-58d8-92f0-cf42cecc1393")
   )
   (
     wire
-    (pts (xy 66.04 185.42) (xy 66.04 179.07))
+    (pts (xy 66.04 195.58) (xy 66.04 201.93))
     (stroke (width 0) (type default))
     (uuid "74ba9f2e-5e09-51ab-931d-495b600d8722")
   )
@@ -1758,109 +1758,109 @@
   )
   (
     wire
-    (pts (xy 114.30 195.58) (xy 114.30 201.93))
+    (pts (xy 114.30 185.42) (xy 114.30 179.07))
     (stroke (width 0) (type default))
     (uuid "4996abd6-d1f0-5041-b81f-add765764a05")
   )
   (
     label
     "NET_24V_PROT"
-    (at 114.30 201.93 0)
+    (at 114.30 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "e0981e17-51b0-5aad-b605-6005886d632a")
   )
   (
     wire
-    (pts (xy 114.30 185.42) (xy 114.30 179.07))
+    (pts (xy 114.30 195.58) (xy 114.30 201.93))
     (stroke (width 0) (type default))
     (uuid "d280ddbc-4b40-59d9-991e-89bdcbe919e0")
   )
   (
     wire
-    (pts (xy 137.16 195.58) (xy 137.16 201.93))
+    (pts (xy 137.16 185.42) (xy 137.16 179.07))
     (stroke (width 0) (type default))
     (uuid "a6e9180e-88ea-51ab-91c6-ac47a645f8ca")
   )
   (
     label
     "NET_24V_PROT"
-    (at 137.16 201.93 0)
+    (at 137.16 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "4850f54e-4845-5f5d-a605-98816c797250")
   )
   (
     wire
-    (pts (xy 137.16 185.42) (xy 137.16 179.07))
+    (pts (xy 137.16 195.58) (xy 137.16 201.93))
     (stroke (width 0) (type default))
     (uuid "35173cc7-7abe-5ba9-a87b-38f42710b07a")
   )
   (
     wire
-    (pts (xy 165.10 214.63) (xy 158.75 214.63))
+    (pts (xy 165.10 204.47) (xy 158.75 204.47))
     (stroke (width 0) (type default))
     (uuid "15404f5d-fc75-5f78-bd0a-f91ea9593333")
   )
   (
     label
     "NET_24V_PROT"
-    (at 158.75 214.63 0)
+    (at 158.75 204.47 0)
     (effects (font (size 1.27 1.27)))
     (uuid "270441f0-7cdf-58a0-afdc-954c0945d92b")
   )
   (
     wire
-    (pts (xy 165.10 204.47) (xy 158.75 204.47))
+    (pts (xy 165.10 214.63) (xy 158.75 214.63))
     (stroke (width 0) (type default))
     (uuid "a2d820e1-64b6-5c08-8b4d-fe8323afcd00")
   )
   (
     wire
-    (pts (xy 177.80 199.39) (xy 177.80 193.04))
+    (pts (xy 177.80 219.71) (xy 177.80 226.06))
     (stroke (width 0) (type default))
     (uuid "51fcf680-f17f-526d-bc6b-bc03f539a1e3")
   )
   (
     wire
-    (pts (xy 190.50 214.63) (xy 196.85 214.63))
+    (pts (xy 190.50 204.47) (xy 196.85 204.47))
     (stroke (width 0) (type default))
     (uuid "7f37a7f2-e0c8-5bab-94f5-fd9e2f6268d4")
   )
   (
     label
     "NET_SW"
-    (at 196.85 214.63 0)
+    (at 196.85 204.47 0)
     (effects (font (size 1.27 1.27)))
     (uuid "56770313-0076-587f-82a3-0330d7533c0c")
   )
   (
     wire
-    (pts (xy 190.50 207.01) (xy 196.85 207.01))
+    (pts (xy 190.50 212.09) (xy 196.85 212.09))
     (stroke (width 0) (type default))
     (uuid "96d574ea-c00d-5fa4-801e-d58ce4a50f2b")
   )
   (
     label
     "NET_5V_RAIL"
-    (at 196.85 207.01 0)
+    (at 196.85 212.09 0)
     (effects (font (size 1.27 1.27)))
     (uuid "82157875-7d2e-5e41-9c93-6acfb4818627")
   )
   (
     wire
-    (pts (xy 213.36 189.23) (xy 213.36 195.58))
+    (pts (xy 213.36 179.07) (xy 213.36 172.72))
     (stroke (width 0) (type default))
     (uuid "63b10909-88b0-5fec-b14c-e359db685042")
   )
   (
     label
     "NET_SW"
-    (at 213.36 195.58 0)
+    (at 213.36 172.72 0)
     (effects (font (size 1.27 1.27)))
     (uuid "670cffef-3431-55c2-a179-35a412dd2836")
   )
   (
     wire
-    (pts (xy 213.36 179.07) (xy 213.36 172.72))
+    (pts (xy 213.36 189.23) (xy 213.36 195.58))
     (stroke (width 0) (type default))
     (uuid "5833e62f-6987-5b68-b4a0-0c5c4db09af3")
   )
@@ -1892,179 +1892,179 @@
   )
   (
     wire
-    (pts (xy 271.78 195.58) (xy 271.78 201.93))
+    (pts (xy 271.78 185.42) (xy 271.78 179.07))
     (stroke (width 0) (type default))
     (uuid "61898854-3cf8-584c-87f7-aabe5fd1ee23")
   )
   (
     label
     "NET_5V_RAIL"
-    (at 271.78 201.93 0)
+    (at 271.78 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "a73d98a3-deb6-52b0-8de9-7a804bf2c064")
   )
   (
     wire
-    (pts (xy 271.78 185.42) (xy 271.78 179.07))
+    (pts (xy 271.78 195.58) (xy 271.78 201.93))
     (stroke (width 0) (type default))
     (uuid "140c60d4-b03a-5787-9ef3-f07df484cd3a")
   )
   (
     wire
-    (pts (xy 294.64 195.58) (xy 294.64 201.93))
+    (pts (xy 294.64 185.42) (xy 294.64 179.07))
     (stroke (width 0) (type default))
     (uuid "2ac40eaf-364b-5eff-8f0b-ece036a0041f")
   )
   (
     label
     "NET_5V_RAIL"
-    (at 294.64 201.93 0)
+    (at 294.64 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "11fdcba0-2203-5f7b-9369-728a77fdc91b")
   )
   (
     wire
-    (pts (xy 294.64 185.42) (xy 294.64 179.07))
+    (pts (xy 294.64 195.58) (xy 294.64 201.93))
     (stroke (width 0) (type default))
     (uuid "c2c11306-c319-5c70-8ef2-aa5695a437aa")
   )
   (
     wire
-    (pts (xy 317.50 195.58) (xy 317.50 201.93))
+    (pts (xy 317.50 185.42) (xy 317.50 179.07))
     (stroke (width 0) (type default))
     (uuid "d3e94d5f-ce75-5932-bbcc-d5d418f5ee32")
   )
   (
     label
     "NET_5V_RAIL"
-    (at 317.50 201.93 0)
+    (at 317.50 179.07 0)
     (effects (font (size 1.27 1.27)))
     (uuid "1ebf382a-be2a-5bdb-ac53-2bc2eb40290a")
   )
   (
     wire
-    (pts (xy 317.50 185.42) (xy 317.50 179.07))
+    (pts (xy 317.50 195.58) (xy 317.50 201.93))
     (stroke (width 0) (type default))
     (uuid "d8181b4e-b780-5b30-b7ea-efa2b7a9bc87")
   )
   (
     wire
-    (pts (xy 242.57 142.24) (xy 236.22 142.24))
+    (pts (xy 242.57 137.16) (xy 236.22 137.16))
     (stroke (width 0) (type default))
     (uuid "89017082-0982-56c0-b225-130702c50900")
   )
   (
     label
     "NET_5V_RAIL"
-    (at 236.22 142.24 0)
+    (at 236.22 137.16 0)
     (effects (font (size 1.27 1.27)))
     (uuid "65f9e32d-884a-55ef-9431-4afa64acb932")
   )
   (
     wire
-    (pts (xy 254.00 130.81) (xy 254.00 124.46))
+    (pts (xy 254.00 148.59) (xy 254.00 154.94))
     (stroke (width 0) (type default))
     (uuid "daacda1e-0bc6-55a0-9df2-cf34dd92388d")
   )
   (
     wire
-    (pts (xy 265.43 142.24) (xy 271.78 142.24))
+    (pts (xy 265.43 137.16) (xy 271.78 137.16))
     (stroke (width 0) (type default))
     (uuid "1c7e096d-8b07-5bd5-8388-e1ae36ecf311")
   )
   (
     label
     "NET_3V3_RAIL"
-    (at 271.78 142.24 0)
+    (at 271.78 137.16 0)
     (effects (font (size 1.27 1.27)))
     (uuid "e02d8c17-399e-5859-8054-0ca1b6ffbcbc")
   )
   (
     wire
-    (pts (xy 265.43 137.16) (xy 271.78 137.16))
+    (pts (xy 265.43 142.24) (xy 271.78 142.24))
     (stroke (width 0) (type default))
     (uuid "a25dffb9-4442-5d8e-8680-9baf876c17fd")
   )
   (
     label
     "NET_3V3_RAIL"
-    (at 271.78 137.16 0)
+    (at 271.78 142.24 0)
     (effects (font (size 1.27 1.27)))
     (uuid "b60dc752-8770-5def-8012-9298ef92952d")
   )
   (
     wire
-    (pts (xy 223.52 127.00) (xy 223.52 133.35))
+    (pts (xy 223.52 116.84) (xy 223.52 110.49))
     (stroke (width 0) (type default))
     (uuid "b2a812a3-5e55-5d7c-9ad9-cf4186962b37")
   )
   (
     label
     "NET_5V_RAIL"
-    (at 223.52 133.35 0)
+    (at 223.52 110.49 0)
     (effects (font (size 1.27 1.27)))
     (uuid "b4595e95-f85f-5c54-9f5b-a4dce7c9ce5d")
   )
   (
     wire
-    (pts (xy 223.52 116.84) (xy 223.52 110.49))
+    (pts (xy 223.52 127.00) (xy 223.52 133.35))
     (stroke (width 0) (type default))
     (uuid "0906e3f5-2a9c-5a63-b4dd-33a81442e1dc")
   )
   (
     wire
-    (pts (xy 289.56 127.00) (xy 289.56 133.35))
+    (pts (xy 289.56 116.84) (xy 289.56 110.49))
     (stroke (width 0) (type default))
     (uuid "653a7d7a-28a4-5ed5-a740-aa9d3a34cde9")
   )
   (
     label
     "NET_3V3_RAIL"
-    (at 289.56 133.35 0)
+    (at 289.56 110.49 0)
     (effects (font (size 1.27 1.27)))
     (uuid "13607789-fabe-5bd6-8f64-e61f8b2479f0")
   )
   (
     wire
-    (pts (xy 289.56 116.84) (xy 289.56 110.49))
+    (pts (xy 289.56 127.00) (xy 289.56 133.35))
     (stroke (width 0) (type default))
     (uuid "7e3cc75e-1a0c-53e9-bb4b-9c2442228201")
   )
   (
     wire
-    (pts (xy 314.96 127.00) (xy 314.96 133.35))
+    (pts (xy 314.96 116.84) (xy 314.96 110.49))
     (stroke (width 0) (type default))
     (uuid "5d5f676c-6907-5b40-825e-48f4d1b1a8ff")
   )
   (
     label
     "NET_3V3_RAIL"
-    (at 314.96 133.35 0)
+    (at 314.96 110.49 0)
     (effects (font (size 1.27 1.27)))
     (uuid "c9478416-0273-5508-acca-5e625beecf72")
   )
   (
     wire
-    (pts (xy 314.96 116.84) (xy 314.96 110.49))
+    (pts (xy 314.96 127.00) (xy 314.96 133.35))
     (stroke (width 0) (type default))
     (uuid "4763b2a9-8526-5379-a07c-650876beaae1")
   )
   (
     wire
-    (pts (xy 26.67 116.84) (xy 33.02 116.84))
+    (pts (xy 26.67 111.76) (xy 33.02 111.76))
     (stroke (width 0) (type default))
     (uuid "16581204-bd0a-5eb3-8af6-a7dd6dbeb94e")
   )
   (
     label
     "NET_SENSOR_IN"
-    (at 33.02 116.84 0)
+    (at 33.02 111.76 0)
     (effects (font (size 1.27 1.27)))
     (uuid "037d05c9-05ab-59e9-83ca-582c858f1467")
   )
   (
     wire
-    (pts (xy 26.67 111.76) (xy 33.02 111.76))
+    (pts (xy 26.67 116.84) (xy 33.02 116.84))
     (stroke (width 0) (type default))
     (uuid "e8df0f8b-49a8-5b3f-a19c-dffbf0ecd164")
   )
@@ -2096,46 +2096,46 @@
   )
   (
     wire
-    (pts (xy 73.66 99.06) (xy 73.66 105.41))
+    (pts (xy 73.66 88.90) (xy 73.66 82.55))
     (stroke (width 0) (type default))
     (uuid "ac2bef50-0cd1-52e7-8209-988a16196f50")
   )
   (
     label
     "NET_DIV_MID"
-    (at 73.66 105.41 0)
+    (at 73.66 82.55 0)
     (effects (font (size 1.27 1.27)))
     (uuid "d7371a87-e5e1-5c2d-a31b-ce7a1d9084c0")
   )
   (
     wire
-    (pts (xy 73.66 88.90) (xy 73.66 82.55))
+    (pts (xy 73.66 99.06) (xy 73.66 105.41))
     (stroke (width 0) (type default))
     (uuid "a04a720a-8c89-5178-88d0-bc9e0f4f323d")
   )
   (
     wire
-    (pts (xy 101.60 116.84) (xy 95.25 116.84))
+    (pts (xy 101.60 111.76) (xy 95.25 111.76))
     (stroke (width 0) (type default))
     (uuid "0fb4c16f-3e46-5c61-90dc-5d053f8ad4cb")
   )
   (
     label
     "NET_DIV_MID"
-    (at 95.25 116.84 0)
+    (at 95.25 111.76 0)
     (effects (font (size 1.27 1.27)))
     (uuid "88efe4ba-c66c-5e19-a8fb-3b08e649d57e")
   )
   (
     wire
-    (pts (xy 101.60 111.76) (xy 95.25 111.76))
+    (pts (xy 101.60 116.84) (xy 95.25 116.84))
     (stroke (width 0) (type default))
     (uuid "fef2df78-df28-5e37-9245-9cc2e9ab12dd")
   )
   (
     label
     "NET_ADC_CH0"
-    (at 95.25 111.76 0)
+    (at 95.25 116.84 0)
     (effects (font (size 1.27 1.27)))
     (uuid "4aa74028-407e-59d6-af6c-6c19a25b8fc1")
   )
@@ -2154,39 +2154,39 @@
   )
   (
     wire
-    (pts (xy 114.30 83.82) (xy 114.30 90.17))
+    (pts (xy 114.30 63.50) (xy 114.30 57.15))
     (stroke (width 0) (type default))
     (uuid "ecffabf5-6df8-5c8b-b8d8-d2420fe4cc8a")
   )
   (
     label
     "NET_5V_RAIL"
-    (at 114.30 90.17 0)
+    (at 114.30 57.15 0)
     (effects (font (size 1.27 1.27)))
     (uuid "b84347d9-7359-5c46-a62b-7013b555908a")
   )
   (
     wire
-    (pts (xy 114.30 63.50) (xy 114.30 57.15))
+    (pts (xy 114.30 83.82) (xy 114.30 90.17))
     (stroke (width 0) (type default))
     (uuid "5f9b4129-b9ee-5925-a314-95bcba5fad57")
   )
   (
     wire
-    (pts (xy 144.78 76.20) (xy 138.43 76.20))
+    (pts (xy 144.78 71.12) (xy 138.43 71.12))
     (stroke (width 0) (type default))
     (uuid "090a1430-48b6-55d9-b0f5-6802799a0166")
   )
   (
     wire
-    (pts (xy 144.78 71.12) (xy 138.43 71.12))
+    (pts (xy 144.78 76.20) (xy 138.43 76.20))
     (stroke (width 0) (type default))
     (uuid "4c9a9a10-9a5a-5e43-9ca9-4b210ac21e77")
   )
   (
     label
     "NET_U3B_OUT"
-    (at 138.43 71.12 0)
+    (at 138.43 76.20 0)
     (effects (font (size 1.27 1.27)))
     (uuid "99a59fe3-7146-5e4d-ac2c-8af690cbdd78")
   )
@@ -2205,20 +2205,20 @@
   )
   (
     wire
-    (pts (xy 196.85 91.44) (xy 203.20 91.44))
+    (pts (xy 196.85 86.36) (xy 203.20 86.36))
     (stroke (width 0) (type default))
     (uuid "29dff128-a41a-5f01-8399-467dded72018")
   )
   (
     label
     "NET_MCU_DO1"
-    (at 203.20 91.44 0)
+    (at 203.20 86.36 0)
     (effects (font (size 1.27 1.27)))
     (uuid "aa7426f2-504b-5ef4-90ca-b5f0335fda14")
   )
   (
     wire
-    (pts (xy 196.85 86.36) (xy 203.20 86.36))
+    (pts (xy 196.85 91.44) (xy 203.20 91.44))
     (stroke (width 0) (type default))
     (uuid "6741d673-7110-5545-850e-0fe67939b5db")
   )
@@ -2250,39 +2250,39 @@
   )
   (
     wire
-    (pts (xy 241.30 91.44) (xy 234.95 91.44))
+    (pts (xy 241.30 86.36) (xy 234.95 86.36))
     (stroke (width 0) (type default))
     (uuid "9caf8207-cac3-5c53-8aa4-759ee87359e0")
   )
   (
     label
     "NET_OPTO_A"
-    (at 234.95 91.44 0)
+    (at 234.95 86.36 0)
     (effects (font (size 1.27 1.27)))
     (uuid "f6f7fb0f-b67a-586c-9132-48fcc3ffc3a1")
   )
   (
     wire
-    (pts (xy 241.30 86.36) (xy 234.95 86.36))
+    (pts (xy 241.30 91.44) (xy 234.95 91.44))
     (stroke (width 0) (type default))
     (uuid "172bb174-6d45-5532-9e17-060a56651a9a")
   )
   (
     wire
-    (pts (xy 266.70 91.44) (xy 273.05 91.44))
+    (pts (xy 266.70 86.36) (xy 273.05 86.36))
     (stroke (width 0) (type default))
     (uuid "0a07ee46-55bb-558f-9993-cbdde28b0839")
   )
   (
     label
     "NET_OPTO_C"
-    (at 273.05 91.44 0)
+    (at 273.05 86.36 0)
     (effects (font (size 1.27 1.27)))
     (uuid "ef5e34de-d4dc-54f3-b47d-6c56a86d6366")
   )
   (
     wire
-    (pts (xy 266.70 86.36) (xy 273.05 86.36))
+    (pts (xy 266.70 91.44) (xy 273.05 91.44))
     (stroke (width 0) (type default))
     (uuid "51d8f264-1186-5cb0-b293-8d26af011d2a")
   )
@@ -2327,124 +2327,124 @@
   )
   (
     wire
-    (pts (xy 327.66 88.90) (xy 327.66 82.55))
+    (pts (xy 327.66 109.22) (xy 327.66 115.57))
     (stroke (width 0) (type default))
     (uuid "4ee6b657-4171-5cd2-b2b3-f6a971f05baf")
   )
   (
     label
     "NET_OUT_24V"
-    (at 327.66 82.55 0)
+    (at 327.66 115.57 0)
     (effects (font (size 1.27 1.27)))
     (uuid "7322e669-5e06-57f8-a850-25a725258979")
   )
   (
     wire
-    (pts (xy 327.66 109.22) (xy 327.66 115.57))
+    (pts (xy 327.66 88.90) (xy 327.66 82.55))
     (stroke (width 0) (type default))
     (uuid "d390b990-a801-5742-bd72-30f92f654f53")
   )
   (
     label
     "NET_24V_PROT"
-    (at 327.66 115.57 0)
+    (at 327.66 82.55 0)
     (effects (font (size 1.27 1.27)))
     (uuid "6b319274-b0e6-5be9-8e31-4d3ba04d254f")
   )
   (
     wire
-    (pts (xy 363.22 132.08) (xy 363.22 138.43))
+    (pts (xy 363.22 121.92) (xy 363.22 115.57))
     (stroke (width 0) (type default))
     (uuid "2e5bdcc2-681f-5ea6-ab0f-7db7ce5b4adb")
   )
   (
     label
     "NET_24V_PROT"
-    (at 363.22 138.43 0)
+    (at 363.22 115.57 0)
     (effects (font (size 1.27 1.27)))
     (uuid "7996a5a2-65cc-5ac1-beb2-22e54d4a373e")
   )
   (
     wire
-    (pts (xy 363.22 121.92) (xy 363.22 115.57))
+    (pts (xy 363.22 132.08) (xy 363.22 138.43))
     (stroke (width 0) (type default))
     (uuid "24fccd29-070b-5014-86f6-3461fbacd476")
   )
   (
     label
     "NET_Q1_GATE"
-    (at 363.22 115.57 0)
+    (at 363.22 138.43 0)
     (effects (font (size 1.27 1.27)))
     (uuid "3165d616-b2d5-54b3-8277-5059abeffac6")
   )
   (
     wire
-    (pts (xy 363.22 99.06) (xy 363.22 105.41))
+    (pts (xy 363.22 88.90) (xy 363.22 82.55))
     (stroke (width 0) (type default))
     (uuid "dacd5d34-9d2a-52f4-be82-ae5f555e82ed")
   )
   (
     label
     "NET_24V_PROT"
-    (at 363.22 105.41 0)
+    (at 363.22 82.55 0)
     (effects (font (size 1.27 1.27)))
     (uuid "fb714e1c-0b54-5c46-9632-063804214446")
   )
   (
     wire
-    (pts (xy 363.22 88.90) (xy 363.22 82.55))
+    (pts (xy 363.22 99.06) (xy 363.22 105.41))
     (stroke (width 0) (type default))
     (uuid "5c25c829-aef1-53b6-9b51-3ff4a0a069de")
   )
   (
     label
     "NET_Q1_GATE"
-    (at 363.22 82.55 0)
+    (at 363.22 105.41 0)
     (effects (font (size 1.27 1.27)))
     (uuid "71da6853-ebfa-5d50-b80f-f61d0c8aa9d1")
   )
   (
     wire
-    (pts (xy 327.66 66.04) (xy 327.66 72.39))
+    (pts (xy 327.66 55.88) (xy 327.66 49.53))
     (stroke (width 0) (type default))
     (uuid "76f07856-eae9-5e42-ad50-a77b0be474af")
   )
   (
     label
     "NET_OUT_24V"
-    (at 327.66 72.39 0)
+    (at 327.66 49.53 0)
     (effects (font (size 1.27 1.27)))
     (uuid "297b0cd3-ec7a-53eb-87e6-6bdb6b37a8fd")
   )
   (
     wire
-    (pts (xy 327.66 55.88) (xy 327.66 49.53))
+    (pts (xy 327.66 66.04) (xy 327.66 72.39))
     (stroke (width 0) (type default))
     (uuid "0ddf5921-84bd-5bc9-bc73-f71808d2ab99")
   )
   (
     wire
-    (pts (xy 400.05 78.74) (xy 406.40 78.74))
+    (pts (xy 400.05 73.66) (xy 406.40 73.66))
     (stroke (width 0) (type default))
     (uuid "cacc31d7-feac-5adb-97f4-ca6cf0633f8b")
   )
   (
     label
     "NET_OUT_24V"
-    (at 406.40 78.74 0)
+    (at 406.40 73.66 0)
     (effects (font (size 1.27 1.27)))
     (uuid "8c9a2687-63b1-5f55-8612-c46b76b8e31b")
   )
   (
     wire
-    (pts (xy 400.05 73.66) (xy 406.40 73.66))
+    (pts (xy 400.05 78.74) (xy 406.40 78.74))
     (stroke (width 0) (type default))
     (uuid "5db64ae9-112f-51da-8632-e554524fc786")
   )
   (
     symbol
     (lib_id "testgen:GND")
-    (at 33.02 213.36 0)
+    (at 33.02 218.44 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2452,12 +2452,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "790edda3-f9d8-5d6a-b2c0-b94b3b7f080f")
+    (uuid "4b777280-ae15-5161-8bfa-56429644e9f8")
     (
       property
       "Reference"
       "#PWR01"
-      (at 33.02 222.25 0)
+      (at 33.02 227.33 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2467,7 +2467,7 @@
       property
       "Value"
       "GND"
-      (at 33.02 204.47 0)
+      (at 33.02 209.55 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -2476,7 +2476,7 @@
       property
       "Footprint"
       ""
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2486,7 +2486,7 @@
       property
       "Datasheet"
       "~"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2496,7 +2496,7 @@
       property
       "Description"
       "Ground"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2506,7 +2506,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2516,7 +2516,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2535,7 +2535,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 66.04 179.07 0)
+    (at 66.04 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2543,12 +2543,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "38f05cf5-dce3-508c-b4ba-32e63dd7f2b1")
+    (uuid "13a25881-b954-5639-b9ba-93cfff10bbe9")
     (
       property
       "Reference"
       "#PWR02"
-      (at 66.04 187.96 0)
+      (at 66.04 210.82 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2558,7 +2558,7 @@
       property
       "Value"
       "GND"
-      (at 66.04 170.18 0)
+      (at 66.04 193.04 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -2567,7 +2567,7 @@
       property
       "Footprint"
       ""
-      (at 66.04 179.07 0)
+      (at 66.04 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2577,7 +2577,7 @@
       property
       "Datasheet"
       "~"
-      (at 66.04 179.07 0)
+      (at 66.04 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2587,7 +2587,7 @@
       property
       "Description"
       "Ground"
-      (at 66.04 179.07 0)
+      (at 66.04 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2597,7 +2597,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 66.04 179.07 0)
+      (at 66.04 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2607,7 +2607,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 66.04 179.07 0)
+      (at 66.04 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2626,7 +2626,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 114.30 179.07 0)
+    (at 114.30 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2634,12 +2634,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "e57f3cff-486f-53ec-b654-312be5045154")
+    (uuid "bda2a3b0-9a01-5a02-9456-34c2b075c73f")
     (
       property
       "Reference"
       "#PWR03"
-      (at 114.30 187.96 0)
+      (at 114.30 210.82 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2649,7 +2649,7 @@
       property
       "Value"
       "GND"
-      (at 114.30 170.18 0)
+      (at 114.30 193.04 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -2658,7 +2658,7 @@
       property
       "Footprint"
       ""
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2668,7 +2668,7 @@
       property
       "Datasheet"
       "~"
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2678,7 +2678,7 @@
       property
       "Description"
       "Ground"
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2688,7 +2688,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2698,7 +2698,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 114.30 179.07 0)
+      (at 114.30 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2717,7 +2717,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 137.16 179.07 0)
+    (at 137.16 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2725,12 +2725,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "88ad2690-83f5-50cd-ac35-fcbfe61b71f5")
+    (uuid "11f4ca6b-1614-59b0-9a69-8b10423237aa")
     (
       property
       "Reference"
       "#PWR04"
-      (at 137.16 187.96 0)
+      (at 137.16 210.82 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2740,7 +2740,7 @@
       property
       "Value"
       "GND"
-      (at 137.16 170.18 0)
+      (at 137.16 193.04 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -2749,7 +2749,7 @@
       property
       "Footprint"
       ""
-      (at 137.16 179.07 0)
+      (at 137.16 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2759,7 +2759,7 @@
       property
       "Datasheet"
       "~"
-      (at 137.16 179.07 0)
+      (at 137.16 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2769,7 +2769,7 @@
       property
       "Description"
       "Ground"
-      (at 137.16 179.07 0)
+      (at 137.16 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2779,7 +2779,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 137.16 179.07 0)
+      (at 137.16 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2789,7 +2789,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 137.16 179.07 0)
+      (at 137.16 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2808,7 +2808,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 158.75 204.47 0)
+    (at 158.75 214.63 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2816,12 +2816,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "411e6928-0cb4-5868-9185-91d85b2d048b")
+    (uuid "498502ee-7a06-5610-b1e4-d1732b6cf6fa")
     (
       property
       "Reference"
       "#PWR05"
-      (at 158.75 213.36 0)
+      (at 158.75 223.52 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2831,7 +2831,7 @@
       property
       "Value"
       "GND"
-      (at 158.75 195.58 0)
+      (at 158.75 205.74 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -2840,7 +2840,7 @@
       property
       "Footprint"
       ""
-      (at 158.75 204.47 0)
+      (at 158.75 214.63 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2850,7 +2850,7 @@
       property
       "Datasheet"
       "~"
-      (at 158.75 204.47 0)
+      (at 158.75 214.63 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2860,7 +2860,7 @@
       property
       "Description"
       "Ground"
-      (at 158.75 204.47 0)
+      (at 158.75 214.63 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2870,7 +2870,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 158.75 204.47 0)
+      (at 158.75 214.63 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2880,7 +2880,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 158.75 204.47 0)
+      (at 158.75 214.63 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2899,7 +2899,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 177.80 193.04 0)
+    (at 177.80 226.06 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2907,12 +2907,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "0a23b7cf-652c-5b66-9a14-38c852d4d20e")
+    (uuid "e0b3bee8-8de4-5246-8b28-d0014161c4d6")
     (
       property
       "Reference"
       "#PWR06"
-      (at 177.80 201.93 0)
+      (at 177.80 234.95 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2922,7 +2922,7 @@
       property
       "Value"
       "GND"
-      (at 177.80 184.15 0)
+      (at 177.80 217.17 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -2931,7 +2931,7 @@
       property
       "Footprint"
       ""
-      (at 177.80 193.04 0)
+      (at 177.80 226.06 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2941,7 +2941,7 @@
       property
       "Datasheet"
       "~"
-      (at 177.80 193.04 0)
+      (at 177.80 226.06 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2951,7 +2951,7 @@
       property
       "Description"
       "Ground"
-      (at 177.80 193.04 0)
+      (at 177.80 226.06 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2961,7 +2961,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 177.80 193.04 0)
+      (at 177.80 226.06 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2971,7 +2971,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 177.80 193.04 0)
+      (at 177.80 226.06 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -2990,7 +2990,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 213.36 172.72 0)
+    (at 213.36 195.58 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -2998,12 +2998,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "7a6c0da8-7164-5cb3-911f-8a3a41e37d66")
+    (uuid "cb13f25c-61ef-565b-b864-ff5e1538e594")
     (
       property
       "Reference"
       "#PWR07"
-      (at 213.36 181.61 0)
+      (at 213.36 204.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3013,7 +3013,7 @@
       property
       "Value"
       "GND"
-      (at 213.36 163.83 0)
+      (at 213.36 186.69 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3022,7 +3022,7 @@
       property
       "Footprint"
       ""
-      (at 213.36 172.72 0)
+      (at 213.36 195.58 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3032,7 +3032,7 @@
       property
       "Datasheet"
       "~"
-      (at 213.36 172.72 0)
+      (at 213.36 195.58 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3042,7 +3042,7 @@
       property
       "Description"
       "Ground"
-      (at 213.36 172.72 0)
+      (at 213.36 195.58 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3052,7 +3052,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 213.36 172.72 0)
+      (at 213.36 195.58 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3062,7 +3062,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 213.36 172.72 0)
+      (at 213.36 195.58 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3081,7 +3081,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 271.78 179.07 0)
+    (at 271.78 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3089,12 +3089,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "a51e2dec-bdd2-5cf2-8efc-eb752f1ef197")
+    (uuid "88ae8149-8760-5331-96a2-65adb4b46926")
     (
       property
       "Reference"
       "#PWR08"
-      (at 271.78 187.96 0)
+      (at 271.78 210.82 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3104,7 +3104,7 @@
       property
       "Value"
       "GND"
-      (at 271.78 170.18 0)
+      (at 271.78 193.04 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3113,7 +3113,7 @@
       property
       "Footprint"
       ""
-      (at 271.78 179.07 0)
+      (at 271.78 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3123,7 +3123,7 @@
       property
       "Datasheet"
       "~"
-      (at 271.78 179.07 0)
+      (at 271.78 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3133,7 +3133,7 @@
       property
       "Description"
       "Ground"
-      (at 271.78 179.07 0)
+      (at 271.78 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3143,7 +3143,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 271.78 179.07 0)
+      (at 271.78 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3153,7 +3153,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 271.78 179.07 0)
+      (at 271.78 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3172,7 +3172,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 294.64 179.07 0)
+    (at 294.64 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3180,12 +3180,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "4bb002fd-ae47-55fa-8c83-b57b469886c8")
+    (uuid "dd0e1d66-6617-557b-b37a-f436d7deca9d")
     (
       property
       "Reference"
       "#PWR09"
-      (at 294.64 187.96 0)
+      (at 294.64 210.82 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3195,7 +3195,7 @@
       property
       "Value"
       "GND"
-      (at 294.64 170.18 0)
+      (at 294.64 193.04 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3204,7 +3204,7 @@
       property
       "Footprint"
       ""
-      (at 294.64 179.07 0)
+      (at 294.64 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3214,7 +3214,7 @@
       property
       "Datasheet"
       "~"
-      (at 294.64 179.07 0)
+      (at 294.64 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3224,7 +3224,7 @@
       property
       "Description"
       "Ground"
-      (at 294.64 179.07 0)
+      (at 294.64 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3234,7 +3234,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 294.64 179.07 0)
+      (at 294.64 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3244,7 +3244,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 294.64 179.07 0)
+      (at 294.64 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3263,7 +3263,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 317.50 179.07 0)
+    (at 317.50 201.93 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3271,12 +3271,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "de1f5552-848a-5cc4-8184-e5709aea60ff")
+    (uuid "e09dba8e-7fa1-5edc-a78e-38cc96670283")
     (
       property
       "Reference"
       "#PWR10"
-      (at 317.50 187.96 0)
+      (at 317.50 210.82 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3286,7 +3286,7 @@
       property
       "Value"
       "GND"
-      (at 317.50 170.18 0)
+      (at 317.50 193.04 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3295,7 +3295,7 @@
       property
       "Footprint"
       ""
-      (at 317.50 179.07 0)
+      (at 317.50 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3305,7 +3305,7 @@
       property
       "Datasheet"
       "~"
-      (at 317.50 179.07 0)
+      (at 317.50 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3315,7 +3315,7 @@
       property
       "Description"
       "Ground"
-      (at 317.50 179.07 0)
+      (at 317.50 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3325,7 +3325,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 317.50 179.07 0)
+      (at 317.50 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3335,7 +3335,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 317.50 179.07 0)
+      (at 317.50 201.93 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3354,7 +3354,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 254.00 124.46 0)
+    (at 254.00 154.94 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3362,12 +3362,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "e5c90af6-d723-542c-9991-5078d360e301")
+    (uuid "c01cb2cc-b2d3-5cb8-9c8c-31519cc0549e")
     (
       property
       "Reference"
       "#PWR11"
-      (at 254.00 133.35 0)
+      (at 254.00 163.83 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3377,7 +3377,7 @@
       property
       "Value"
       "GND"
-      (at 254.00 115.57 0)
+      (at 254.00 146.05 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3386,7 +3386,7 @@
       property
       "Footprint"
       ""
-      (at 254.00 124.46 0)
+      (at 254.00 154.94 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3396,7 +3396,7 @@
       property
       "Datasheet"
       "~"
-      (at 254.00 124.46 0)
+      (at 254.00 154.94 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3406,7 +3406,7 @@
       property
       "Description"
       "Ground"
-      (at 254.00 124.46 0)
+      (at 254.00 154.94 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3416,7 +3416,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 254.00 124.46 0)
+      (at 254.00 154.94 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3426,7 +3426,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 254.00 124.46 0)
+      (at 254.00 154.94 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3445,7 +3445,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 223.52 110.49 0)
+    (at 223.52 133.35 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3453,12 +3453,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "ee383852-7024-5bca-8a45-94fdd32c4842")
+    (uuid "1905c277-b189-572d-90e1-27b9d940f51c")
     (
       property
       "Reference"
       "#PWR12"
-      (at 223.52 119.38 0)
+      (at 223.52 142.24 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3468,7 +3468,7 @@
       property
       "Value"
       "GND"
-      (at 223.52 101.60 0)
+      (at 223.52 124.46 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3477,7 +3477,7 @@
       property
       "Footprint"
       ""
-      (at 223.52 110.49 0)
+      (at 223.52 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3487,7 +3487,7 @@
       property
       "Datasheet"
       "~"
-      (at 223.52 110.49 0)
+      (at 223.52 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3497,7 +3497,7 @@
       property
       "Description"
       "Ground"
-      (at 223.52 110.49 0)
+      (at 223.52 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3507,7 +3507,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 223.52 110.49 0)
+      (at 223.52 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3517,7 +3517,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 223.52 110.49 0)
+      (at 223.52 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3536,7 +3536,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 289.56 110.49 0)
+    (at 289.56 133.35 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3544,12 +3544,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "6bef2b2b-cc5b-5bb3-b38c-36cb5869ea3b")
+    (uuid "8001ea03-9ebd-5fe0-b67e-d20538deb1ed")
     (
       property
       "Reference"
       "#PWR13"
-      (at 289.56 119.38 0)
+      (at 289.56 142.24 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3559,7 +3559,7 @@
       property
       "Value"
       "GND"
-      (at 289.56 101.60 0)
+      (at 289.56 124.46 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3568,7 +3568,7 @@
       property
       "Footprint"
       ""
-      (at 289.56 110.49 0)
+      (at 289.56 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3578,7 +3578,7 @@
       property
       "Datasheet"
       "~"
-      (at 289.56 110.49 0)
+      (at 289.56 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3588,7 +3588,7 @@
       property
       "Description"
       "Ground"
-      (at 289.56 110.49 0)
+      (at 289.56 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3598,7 +3598,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 289.56 110.49 0)
+      (at 289.56 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3608,7 +3608,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 289.56 110.49 0)
+      (at 289.56 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3627,7 +3627,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 314.96 110.49 0)
+    (at 314.96 133.35 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3635,12 +3635,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "0282e23e-bdaf-535e-ba6d-6e425d6d7f23")
+    (uuid "7fdc6e7d-a967-5966-a811-650ba9650046")
     (
       property
       "Reference"
       "#PWR14"
-      (at 314.96 119.38 0)
+      (at 314.96 142.24 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3650,7 +3650,7 @@
       property
       "Value"
       "GND"
-      (at 314.96 101.60 0)
+      (at 314.96 124.46 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3659,7 +3659,7 @@
       property
       "Footprint"
       ""
-      (at 314.96 110.49 0)
+      (at 314.96 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3669,7 +3669,7 @@
       property
       "Datasheet"
       "~"
-      (at 314.96 110.49 0)
+      (at 314.96 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3679,7 +3679,7 @@
       property
       "Description"
       "Ground"
-      (at 314.96 110.49 0)
+      (at 314.96 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3689,7 +3689,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 314.96 110.49 0)
+      (at 314.96 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3699,7 +3699,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 314.96 110.49 0)
+      (at 314.96 133.35 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3718,7 +3718,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 33.02 111.76 0)
+    (at 33.02 116.84 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3726,12 +3726,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "f2db274f-8bef-5d2e-b75f-bbfb99a3df2a")
+    (uuid "3f7c73b5-ccde-5cf9-b674-d2b14c10245b")
     (
       property
       "Reference"
       "#PWR15"
-      (at 33.02 120.65 0)
+      (at 33.02 125.73 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3741,7 +3741,7 @@
       property
       "Value"
       "GND"
-      (at 33.02 102.87 0)
+      (at 33.02 107.95 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3750,7 +3750,7 @@
       property
       "Footprint"
       ""
-      (at 33.02 111.76 0)
+      (at 33.02 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3760,7 +3760,7 @@
       property
       "Datasheet"
       "~"
-      (at 33.02 111.76 0)
+      (at 33.02 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3770,7 +3770,7 @@
       property
       "Description"
       "Ground"
-      (at 33.02 111.76 0)
+      (at 33.02 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3780,7 +3780,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 33.02 111.76 0)
+      (at 33.02 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3790,7 +3790,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 33.02 111.76 0)
+      (at 33.02 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3809,7 +3809,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 73.66 82.55 0)
+    (at 73.66 105.41 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3817,12 +3817,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "b9b7d76f-1a5f-54a6-90e7-6025403cc2f3")
+    (uuid "24bf266b-2a3c-5b07-a131-a62540317bef")
     (
       property
       "Reference"
       "#PWR16"
-      (at 73.66 91.44 0)
+      (at 73.66 114.30 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3832,7 +3832,7 @@
       property
       "Value"
       "GND"
-      (at 73.66 73.66 0)
+      (at 73.66 96.52 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3841,7 +3841,7 @@
       property
       "Footprint"
       ""
-      (at 73.66 82.55 0)
+      (at 73.66 105.41 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3851,7 +3851,7 @@
       property
       "Datasheet"
       "~"
-      (at 73.66 82.55 0)
+      (at 73.66 105.41 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3861,7 +3861,7 @@
       property
       "Description"
       "Ground"
-      (at 73.66 82.55 0)
+      (at 73.66 105.41 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3871,7 +3871,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 73.66 82.55 0)
+      (at 73.66 105.41 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3881,7 +3881,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 73.66 82.55 0)
+      (at 73.66 105.41 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3900,7 +3900,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 114.30 57.15 0)
+    (at 114.30 90.17 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3908,12 +3908,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "bd29eb70-20d3-5e1e-a431-18a328a2b176")
+    (uuid "104a9dad-e9f5-56eb-aa04-6f92644265e6")
     (
       property
       "Reference"
       "#PWR17"
-      (at 114.30 66.04 0)
+      (at 114.30 99.06 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3923,7 +3923,7 @@
       property
       "Value"
       "GND"
-      (at 114.30 48.26 0)
+      (at 114.30 81.28 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -3932,7 +3932,7 @@
       property
       "Footprint"
       ""
-      (at 114.30 57.15 0)
+      (at 114.30 90.17 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3942,7 +3942,7 @@
       property
       "Datasheet"
       "~"
-      (at 114.30 57.15 0)
+      (at 114.30 90.17 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3952,7 +3952,7 @@
       property
       "Description"
       "Ground"
-      (at 114.30 57.15 0)
+      (at 114.30 90.17 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3962,7 +3962,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 114.30 57.15 0)
+      (at 114.30 90.17 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3972,7 +3972,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 114.30 57.15 0)
+      (at 114.30 90.17 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -3991,7 +3991,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 138.43 76.20 0)
+    (at 138.43 71.12 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -3999,12 +3999,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "9f949a8f-0dc2-5e58-a0eb-f394b89254e9")
+    (uuid "6fab583b-7f9c-5ffd-b535-28290d31a1fc")
     (
       property
       "Reference"
       "#PWR18"
-      (at 138.43 85.09 0)
+      (at 138.43 80.01 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4014,7 +4014,7 @@
       property
       "Value"
       "GND"
-      (at 138.43 67.31 0)
+      (at 138.43 62.23 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -4023,7 +4023,7 @@
       property
       "Footprint"
       ""
-      (at 138.43 76.20 0)
+      (at 138.43 71.12 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4033,7 +4033,7 @@
       property
       "Datasheet"
       "~"
-      (at 138.43 76.20 0)
+      (at 138.43 71.12 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4043,7 +4043,7 @@
       property
       "Description"
       "Ground"
-      (at 138.43 76.20 0)
+      (at 138.43 71.12 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4053,7 +4053,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 138.43 76.20 0)
+      (at 138.43 71.12 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4063,7 +4063,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 138.43 76.20 0)
+      (at 138.43 71.12 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4082,7 +4082,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 203.20 86.36 0)
+    (at 203.20 91.44 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4090,12 +4090,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "03035ec2-4cdc-5ef5-985e-55d1e4717f9f")
+    (uuid "cf5d4c63-f0d2-5c8e-9ee8-34717673fcc2")
     (
       property
       "Reference"
       "#PWR19"
-      (at 203.20 95.25 0)
+      (at 203.20 100.33 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4105,7 +4105,7 @@
       property
       "Value"
       "GND"
-      (at 203.20 77.47 0)
+      (at 203.20 82.55 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -4114,7 +4114,7 @@
       property
       "Footprint"
       ""
-      (at 203.20 86.36 0)
+      (at 203.20 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4124,7 +4124,7 @@
       property
       "Datasheet"
       "~"
-      (at 203.20 86.36 0)
+      (at 203.20 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4134,7 +4134,7 @@
       property
       "Description"
       "Ground"
-      (at 203.20 86.36 0)
+      (at 203.20 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4144,7 +4144,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 203.20 86.36 0)
+      (at 203.20 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4154,7 +4154,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 203.20 86.36 0)
+      (at 203.20 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4173,7 +4173,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 234.95 86.36 0)
+    (at 234.95 91.44 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4181,12 +4181,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "6a8d5431-3f87-52a4-acae-4120183f73cb")
+    (uuid "2723601f-ca09-575b-a8f5-c7fb1da4e5f6")
     (
       property
       "Reference"
       "#PWR20"
-      (at 234.95 95.25 0)
+      (at 234.95 100.33 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4196,7 +4196,7 @@
       property
       "Value"
       "GND"
-      (at 234.95 77.47 0)
+      (at 234.95 82.55 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -4205,7 +4205,7 @@
       property
       "Footprint"
       ""
-      (at 234.95 86.36 0)
+      (at 234.95 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4215,7 +4215,7 @@
       property
       "Datasheet"
       "~"
-      (at 234.95 86.36 0)
+      (at 234.95 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4225,7 +4225,7 @@
       property
       "Description"
       "Ground"
-      (at 234.95 86.36 0)
+      (at 234.95 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4235,7 +4235,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 234.95 86.36 0)
+      (at 234.95 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4245,7 +4245,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 234.95 86.36 0)
+      (at 234.95 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4264,7 +4264,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 273.05 86.36 0)
+    (at 273.05 91.44 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4272,12 +4272,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "1e9dfb16-795d-5c3b-8471-adc3a985d60d")
+    (uuid "7b8cf2a9-9114-5473-bd20-1b90bd2aaaf0")
     (
       property
       "Reference"
       "#PWR21"
-      (at 273.05 95.25 0)
+      (at 273.05 100.33 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4287,7 +4287,7 @@
       property
       "Value"
       "GND"
-      (at 273.05 77.47 0)
+      (at 273.05 82.55 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -4296,7 +4296,7 @@
       property
       "Footprint"
       ""
-      (at 273.05 86.36 0)
+      (at 273.05 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4306,7 +4306,7 @@
       property
       "Datasheet"
       "~"
-      (at 273.05 86.36 0)
+      (at 273.05 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4316,7 +4316,7 @@
       property
       "Description"
       "Ground"
-      (at 273.05 86.36 0)
+      (at 273.05 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4326,7 +4326,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 273.05 86.36 0)
+      (at 273.05 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4336,7 +4336,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 273.05 86.36 0)
+      (at 273.05 91.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4355,7 +4355,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 327.66 49.53 0)
+    (at 327.66 72.39 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4363,12 +4363,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "0c9278dc-0662-53df-8dfc-e18fc929107d")
+    (uuid "35dcba58-f32a-506d-a5d6-7178dfbb480e")
     (
       property
       "Reference"
       "#PWR22"
-      (at 327.66 58.42 0)
+      (at 327.66 81.28 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4378,7 +4378,7 @@
       property
       "Value"
       "GND"
-      (at 327.66 40.64 0)
+      (at 327.66 63.50 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -4387,7 +4387,7 @@
       property
       "Footprint"
       ""
-      (at 327.66 49.53 0)
+      (at 327.66 72.39 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4397,7 +4397,7 @@
       property
       "Datasheet"
       "~"
-      (at 327.66 49.53 0)
+      (at 327.66 72.39 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4407,7 +4407,7 @@
       property
       "Description"
       "Ground"
-      (at 327.66 49.53 0)
+      (at 327.66 72.39 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4417,7 +4417,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 327.66 49.53 0)
+      (at 327.66 72.39 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4427,7 +4427,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 327.66 49.53 0)
+      (at 327.66 72.39 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4446,7 +4446,7 @@
   (
     symbol
     (lib_id "testgen:GND")
-    (at 406.40 73.66 0)
+    (at 406.40 78.74 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4454,12 +4454,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "7672b5ff-4061-5a21-9b02-7e136748799a")
+    (uuid "496df65c-02b2-5efd-9684-4f081287c73b")
     (
       property
       "Reference"
       "#PWR23"
-      (at 406.40 82.55 0)
+      (at 406.40 87.63 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4469,7 +4469,7 @@
       property
       "Value"
       "GND"
-      (at 406.40 64.77 0)
+      (at 406.40 69.85 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -4478,7 +4478,7 @@
       property
       "Footprint"
       ""
-      (at 406.40 73.66 0)
+      (at 406.40 78.74 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4488,7 +4488,7 @@
       property
       "Datasheet"
       "~"
-      (at 406.40 73.66 0)
+      (at 406.40 78.74 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4498,7 +4498,7 @@
       property
       "Description"
       "Ground"
-      (at 406.40 73.66 0)
+      (at 406.40 78.74 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4508,7 +4508,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 406.40 73.66 0)
+      (at 406.40 78.74 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4518,7 +4518,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 406.40 73.66 0)
+      (at 406.40 78.74 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4634,7 +4634,7 @@
   (
     symbol
     (lib_id "testgen:PWR_FLAG")
-    (at 33.02 213.36 0)
+    (at 33.02 218.44 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -4642,12 +4642,12 @@
     (on_board no)
     (in_pos_files no)
     (dnp no)
-    (uuid "3d73303a-a420-5415-b19d-64f09425ec7f")
+    (uuid "a40a65d3-4fec-57aa-821f-91e461938b3f")
     (
       property
       "Reference"
       "#FLG02"
-      (at 33.02 222.25 0)
+      (at 33.02 227.33 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4657,7 +4657,7 @@
       property
       "Value"
       "PWR_FLAG"
-      (at 33.02 204.47 0)
+      (at 33.02 209.55 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -4666,7 +4666,7 @@
       property
       "Footprint"
       ""
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4676,7 +4676,7 @@
       property
       "Datasheet"
       "~"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4686,7 +4686,7 @@
       property
       "Description"
       "Power flag"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4696,7 +4696,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -4706,7 +4706,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7580,7 +7580,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 33.02 218.44 0)
+    (at 33.02 213.36 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -7588,12 +7588,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "3aa5de9d-2651-59c4-8d6a-451529500c01")
+    (uuid "36a54a79-d116-511a-84ce-ef06c14cbcaf")
     (
       property
       "Reference"
       "TP1"
-      (at 33.02 227.33 0)
+      (at 33.02 222.25 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7602,7 +7602,7 @@
       property
       "Value"
       "TestPoint"
-      (at 33.02 209.55 0)
+      (at 33.02 204.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7611,7 +7611,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 33.02 218.44 0)
+      (at 33.02 213.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7621,7 +7621,7 @@
       property
       "Datasheet"
       "~"
-      (at 33.02 218.44 0)
+      (at 33.02 213.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7631,7 +7631,7 @@
       property
       "Description"
       "Test point on NET_24V_IN"
-      (at 33.02 218.44 0)
+      (at 33.02 213.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7641,7 +7641,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 33.02 218.44 0)
+      (at 33.02 213.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7651,7 +7651,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 33.02 218.44 0)
+      (at 33.02 213.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7772,7 +7772,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 196.85 207.01 0)
+    (at 196.85 212.09 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -7780,12 +7780,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "db240f64-d96d-5e44-9f4f-72cc2b0639a1")
+    (uuid "5deeae7f-bba0-5a0f-8b8f-e72f5ac25ae4")
     (
       property
       "Reference"
       "TP3"
-      (at 196.85 215.90 0)
+      (at 196.85 220.98 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7794,7 +7794,7 @@
       property
       "Value"
       "TestPoint"
-      (at 196.85 198.12 0)
+      (at 196.85 203.20 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7803,7 +7803,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 196.85 207.01 0)
+      (at 196.85 212.09 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7813,7 +7813,7 @@
       property
       "Datasheet"
       "~"
-      (at 196.85 207.01 0)
+      (at 196.85 212.09 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7823,7 +7823,7 @@
       property
       "Description"
       "Test point on NET_5V_RAIL"
-      (at 196.85 207.01 0)
+      (at 196.85 212.09 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7833,7 +7833,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 196.85 207.01 0)
+      (at 196.85 212.09 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7843,7 +7843,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 196.85 207.01 0)
+      (at 196.85 212.09 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7868,7 +7868,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 271.78 142.24 0)
+    (at 271.78 137.16 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -7876,12 +7876,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "43b5dff6-8e92-500d-afdb-33ddcad8f6eb")
+    (uuid "762c427c-677d-5ded-a35a-4de603961353")
     (
       property
       "Reference"
       "TP4"
-      (at 271.78 151.13 0)
+      (at 271.78 146.05 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7890,7 +7890,7 @@
       property
       "Value"
       "TestPoint"
-      (at 271.78 133.35 0)
+      (at 271.78 128.27 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7899,7 +7899,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 271.78 142.24 0)
+      (at 271.78 137.16 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7909,7 +7909,7 @@
       property
       "Datasheet"
       "~"
-      (at 271.78 142.24 0)
+      (at 271.78 137.16 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7919,7 +7919,7 @@
       property
       "Description"
       "Test point on NET_3V3_RAIL"
-      (at 271.78 142.24 0)
+      (at 271.78 137.16 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7929,7 +7929,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 271.78 142.24 0)
+      (at 271.78 137.16 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7939,7 +7939,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 271.78 142.24 0)
+      (at 271.78 137.16 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -7964,7 +7964,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 33.02 116.84 0)
+    (at 33.02 111.76 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -7972,12 +7972,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "5532d5a9-e0fc-5657-8729-2cf91d2c37a5")
+    (uuid "819e2b8d-6951-51e0-a7b2-b8cb2d9f0a80")
     (
       property
       "Reference"
       "TP5"
-      (at 33.02 125.73 0)
+      (at 33.02 120.65 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7986,7 +7986,7 @@
       property
       "Value"
       "TestPoint"
-      (at 33.02 107.95 0)
+      (at 33.02 102.87 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -7995,7 +7995,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 33.02 116.84 0)
+      (at 33.02 111.76 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8005,7 +8005,7 @@
       property
       "Datasheet"
       "~"
-      (at 33.02 116.84 0)
+      (at 33.02 111.76 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8015,7 +8015,7 @@
       property
       "Description"
       "Test point on NET_SENSOR_IN"
-      (at 33.02 116.84 0)
+      (at 33.02 111.76 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8025,7 +8025,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 33.02 116.84 0)
+      (at 33.02 111.76 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8035,7 +8035,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 33.02 116.84 0)
+      (at 33.02 111.76 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8156,7 +8156,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 95.25 111.76 0)
+    (at 95.25 116.84 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8164,12 +8164,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "51321304-bc5e-52ec-b8ba-bd399dc4d420")
+    (uuid "93721f06-ec47-54c5-a368-5bf1b252ad0c")
     (
       property
       "Reference"
       "TP7"
-      (at 95.25 120.65 0)
+      (at 95.25 125.73 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8178,7 +8178,7 @@
       property
       "Value"
       "TestPoint"
-      (at 95.25 102.87 0)
+      (at 95.25 107.95 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8187,7 +8187,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 95.25 111.76 0)
+      (at 95.25 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8197,7 +8197,7 @@
       property
       "Datasheet"
       "~"
-      (at 95.25 111.76 0)
+      (at 95.25 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8207,7 +8207,7 @@
       property
       "Description"
       "Test point on NET_ADC_CH0"
-      (at 95.25 111.76 0)
+      (at 95.25 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8217,7 +8217,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 95.25 111.76 0)
+      (at 95.25 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8227,7 +8227,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 95.25 111.76 0)
+      (at 95.25 116.84 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8252,7 +8252,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 203.20 91.44 0)
+    (at 203.20 86.36 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8260,12 +8260,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "7746188b-8b9b-5064-83af-7cc7e6697fe1")
+    (uuid "f598c33f-fb95-5b26-86a0-56ce37668fd8")
     (
       property
       "Reference"
       "TP8"
-      (at 203.20 100.33 0)
+      (at 203.20 95.25 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8274,7 +8274,7 @@
       property
       "Value"
       "TestPoint"
-      (at 203.20 82.55 0)
+      (at 203.20 77.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8283,7 +8283,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 203.20 91.44 0)
+      (at 203.20 86.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8293,7 +8293,7 @@
       property
       "Datasheet"
       "~"
-      (at 203.20 91.44 0)
+      (at 203.20 86.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8303,7 +8303,7 @@
       property
       "Description"
       "Test point on NET_MCU_DO1"
-      (at 203.20 91.44 0)
+      (at 203.20 86.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8313,7 +8313,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 203.20 91.44 0)
+      (at 203.20 86.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8323,7 +8323,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 203.20 91.44 0)
+      (at 203.20 86.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8348,7 +8348,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 327.66 82.55 0)
+    (at 327.66 115.57 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8356,12 +8356,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "2dee268a-7dd5-5c51-98b9-d676614845be")
+    (uuid "a81d6889-ae97-5685-9d08-3a41585a9f4a")
     (
       property
       "Reference"
       "TP9"
-      (at 327.66 91.44 0)
+      (at 327.66 124.46 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8370,7 +8370,7 @@
       property
       "Value"
       "TestPoint"
-      (at 327.66 73.66 0)
+      (at 327.66 106.68 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8379,7 +8379,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 327.66 82.55 0)
+      (at 327.66 115.57 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8389,7 +8389,7 @@
       property
       "Datasheet"
       "~"
-      (at 327.66 82.55 0)
+      (at 327.66 115.57 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8399,7 +8399,7 @@
       property
       "Description"
       "Test point on NET_OUT_24V"
-      (at 327.66 82.55 0)
+      (at 327.66 115.57 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8409,7 +8409,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 327.66 82.55 0)
+      (at 327.66 115.57 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8419,7 +8419,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 327.66 82.55 0)
+      (at 327.66 115.57 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8444,7 +8444,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 33.02 213.36 0)
+    (at 33.02 218.44 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8452,12 +8452,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "f1d35950-266d-5e9b-9035-8cb496bd3c85")
+    (uuid "13abe233-b820-59cc-979c-cf456cd2a2c5")
     (
       property
       "Reference"
       "TP10"
-      (at 33.02 222.25 0)
+      (at 33.02 227.33 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8466,7 +8466,7 @@
       property
       "Value"
       "TestPoint"
-      (at 33.02 204.47 0)
+      (at 33.02 209.55 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8475,7 +8475,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8485,7 +8485,7 @@
       property
       "Datasheet"
       "~"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8495,7 +8495,7 @@
       property
       "Description"
       "Test point on GND"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8505,7 +8505,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8515,7 +8515,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 33.02 213.36 0)
+      (at 33.02 218.44 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8540,7 +8540,7 @@
   (
     symbol
     (lib_id "testgen:TP")
-    (at 196.85 214.63 0)
+    (at 196.85 204.47 0)
     (unit 1)
     (body_style 1)
     (exclude_from_sim no)
@@ -8548,12 +8548,12 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (uuid "c67285c0-730e-57cb-8198-1ee297bb11db")
+    (uuid "7d34b13e-4aae-54ab-88ed-2831663245d0")
     (
       property
       "Reference"
       "TP11"
-      (at 196.85 223.52 0)
+      (at 196.85 213.36 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8562,7 +8562,7 @@
       property
       "Value"
       "TestPoint"
-      (at 196.85 205.74 0)
+      (at 196.85 195.58 0)
       (show_name no)
       (do_not_autoplace yes)
       (effects (font (size 1.27 1.27)))
@@ -8571,7 +8571,7 @@
       property
       "Footprint"
       "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 196.85 214.63 0)
+      (at 196.85 204.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8581,7 +8581,7 @@
       property
       "Datasheet"
       "~"
-      (at 196.85 214.63 0)
+      (at 196.85 204.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8591,7 +8591,7 @@
       property
       "Description"
       "Test point on NET_SW"
-      (at 196.85 214.63 0)
+      (at 196.85 204.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8601,7 +8601,7 @@
       property
       "Tolerance"
       "n/a"
-      (at 196.85 214.63 0)
+      (at 196.85 204.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)
@@ -8611,7 +8611,7 @@
       property
       "Manufacturer Part Number"
       "n/a"
-      (at 196.85 214.63 0)
+      (at 196.85 204.47 0)
       (show_name no)
       (do_not_autoplace yes)
       (hide yes)

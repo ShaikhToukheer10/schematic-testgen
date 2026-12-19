@@ -15,5 +15,6 @@ venv/
 Thumbs.db
 ~$*
 *.tmp
+*.kicad_prl
 .idea/
 .vscode/

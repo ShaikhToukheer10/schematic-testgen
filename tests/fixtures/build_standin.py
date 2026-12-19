@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from testgen.kicad.connectivity import extract_pin_nets
+from testgen.kicad.connectivity import extract_pin_nets, schematic_pin_offset
 from testgen.kicad.sexpr import NO, YES, Num, Tok, dump, grid_to_mm
 from testgen.reference.board_spec import Part
 from testgen.reference.library import SYMBOLS, Pin, SymbolDef, symbol_sexpr
@@ -207,18 +207,6 @@ def _parts() -> list[Part]:
     return items + _led_parts()
 
 
-def _rotate(x: int, y: int, angle: int) -> tuple[int, int]:
-    if angle == 0:
-        return x, y
-    if angle == 90:
-        return -y, x
-    if angle == 180:
-        return -x, -y
-    if angle == 270:
-        return y, -x
-    raise ValueError(angle)
-
-
 def _outward(dx: int, dy: int) -> tuple[int, int]:
     if dx == 0 and dy == 0:
         return 0, -1
@@ -252,7 +240,7 @@ def _emit(parts: list[Part]) -> str:
         pins = {pin.number: pin for pin in SYMBOLS_LOCAL[part.symbol].units[part.unit]}
         for number, net in part.pins:
             pin = pins[number]
-            dx, dy = _rotate(pin.x, pin.y, part.angle)
+            dx, dy = schematic_pin_offset(pin.x, pin.y, part.angle)
             start = (part.x + dx, part.y + dy)
             ox, oy = _outward(dx, dy)
             end = (start[0] + ox * 5, start[1] + oy * 5)

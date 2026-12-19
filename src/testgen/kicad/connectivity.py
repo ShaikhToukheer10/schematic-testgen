@@ -40,19 +40,21 @@ def _child(node: list, name: str) -> list | None:
 
 
 def canonical_net_name(name: str) -> str:
-    """Collapse KiCad ground aliases (``GND``, ``GND_1``, …) onto ``GND``."""
+    """Normalize a KiCad net name.
 
-    token = name.strip()
+    ``kicad-cli`` prefixes a root-sheet local label with ``/`` (``/NET_3V3``).
+    Ground aliases ``GND``, ``GND_1``, and ``/GND`` collapse onto ``GND``.
+    """
+
+    token = name.strip().lstrip("/")
     if _GROUND_NAME.fullmatch(token):
         return "GND"
     return token
 
 
-def _xy(node: list) -> Point:
-    return (mm_to_grid(node[1]), mm_to_grid(node[2]))
+def rotate_offset(x: int, y: int, angle: int) -> tuple[int, int]:
+    """Rotate a library offset. Library Y grows upward."""
 
-
-def _rotate(x: int, y: int, angle: int) -> tuple[int, int]:
     if angle == 0:
         return x, y
     if angle == 90:
@@ -62,6 +64,23 @@ def _rotate(x: int, y: int, angle: int) -> tuple[int, int]:
     if angle == 270:
         return y, -x
     raise ValueError(f"Unsupported rotation {angle}")
+
+
+def schematic_pin_offset(x: int, y: int, angle: int) -> tuple[int, int]:
+    """Map a library pin offset onto the schematic sheet.
+
+    KiCad symbol libraries use Y upward. The schematic sheet uses Y downward,
+    so the rotated library Y is negated. Verified against kicad-cli 10.0.9:
+    a connector pin at library (5, 2) lands at sheet offset (5, -2) when the
+    symbol angle is 0.
+    """
+
+    rotated_x, rotated_y = rotate_offset(x, y, angle)
+    return rotated_x, -rotated_y
+
+
+def _xy(node: list) -> Point:
+    return (mm_to_grid(node[1]), mm_to_grid(node[2]))
 
 
 class _UnionFind:
@@ -180,7 +199,7 @@ def extract_pin_nets(schematic_text: str) -> dict[tuple[str, str], str]:
         reference = _property(symbol, "Reference") or ""
         value = _property(symbol, "Value") or ""
         for number, local_x, local_y in pin_geometry.get(lib_id, {}).get(unit, []):
-            dx, dy = _rotate(local_x, local_y, angle)
+            dx, dy = schematic_pin_offset(local_x, local_y, angle)
             world = (origin[0] + dx, origin[1] + dy)
             if lib_id in power_libs and value != "PWR_FLAG":
                 name_island(world, value)

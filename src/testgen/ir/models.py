@@ -97,3 +97,4 @@ class SolverIR(_Frozen):
     power_inputs: tuple[PowerInput, ...] = Field(min_length=1)
     stages: tuple[Stage, ...] = Field(min_length=1)
     nodes: tuple[Node, ...] = Field(min_length=1)
+    warnings: tuple[str, ...] = ()

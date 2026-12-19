@@ -26,7 +26,8 @@ from testgen.power.rules import (
     match_regulator,
 )
 from testgen.solve.limits import fb_divider_limits, percent_span, series_resistance_limits
-from testgen.solve.spice_check import divider_midpoint
+from testgen.parse.schematic import normalize_pin_name
+from testgen.solve.spice_check import divider_midpoint, led_current
 
 _NOTE = 40
 
@@ -131,6 +132,20 @@ def _test_point(graph: BoardGraph, net: str, fallback: str) -> str:
         if component.ref.startswith("TP") and any(pin.net == net for pin in component.pins):
             return component.ref
     return fallback
+
+
+def _ground_probe(graph: BoardGraph, connector_ref: str) -> str:
+    """A physical ground point: a named ground test point, else the connector pin."""
+
+    named = _test_point(graph, "GND", "")
+    if named:
+        return named
+    connector = graph.components.get(connector_ref)
+    if connector is not None:
+        for pin in connector.pins:
+            if pin.net == "GND":
+                return f"{connector_ref}.{pin.number}"
+    return f"{connector_ref}.2"
 
 
 def _series_to_ground(graph: BoardGraph, net: str, merges: dict[str, str]) -> list[Component] | None:
@@ -251,7 +266,7 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
             )
         )
 
-    gnd_tp = _test_point(graph, "GND", "GND")
+    gnd_tp = _ground_probe(graph, primary.connector)
     add(
         Node(
             id="po_gnd",
@@ -474,9 +489,11 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
 
     for component in sorted(graph.components.values(), key=lambda item: item.ref):
         for pin in component.pins:
-            if pin.name.upper() not in MODULE_OUTPUTS:
+            module_key = normalize_pin_name(pin.name)
+            module_rules = {normalize_pin_name(name): spec for name, spec in MODULE_OUTPUTS.items()}
+            if module_key not in module_rules:
                 continue
-            voltage, tol = MODULE_OUTPUTS[pin.name.upper()]
+            voltage, tol = module_rules[module_key]
             low, high = percent_span(voltage, tol)
             vbat = component.pin_net("VBAT")
             upstream = solved.get(vbat or "", solved.get(merges.get(vbat or "", "")))
@@ -597,9 +614,11 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                 )
             )
 
-    led = _first_led(graph, config, solved, primary.nominal_voltage_v)
-    if led is not None:
+    for led in _led_nodes(graph, config, solved, merges, primary.nominal_voltage_v):
         add(led)
+
+    for node in _pmos_nodes(graph, solved, merges, primary.nominal_voltage_v):
+        add(node)
 
     # Re-number sequences in list order. Power-off nodes were inserted before
     # their rails; move resistance checks to the front.
@@ -619,7 +638,7 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
             description="Solver output. Derived limits come from the board config and the rule library.",
             kicad_version="10.0",
             answer_key="solver",
-            schema_version="1.1",
+            schema_version="1.2",
         ),
         power_inputs=tuple(power_inputs),
         stages=(
@@ -628,79 +647,243 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
             Stage(id="signals", name="Signals", order=3, description="Level shifter supplies and LED drive.", output_nets=tuple(node.net_name for node in renumbered if node.stage_id == "signals") or ("GND",)),
         ),
         nodes=tuple(renumbered),
+        warnings=graph.warnings,
     )
 
 
-def _first_led(graph: BoardGraph, config: BoardConfig, solved: dict, vin: float) -> Node | None:
-    for component in sorted(graph.components.values(), key=lambda item: item.ref):
-        if "BC817" not in component.value.upper():
+def _is_led(component: Component) -> bool:
+    text = component.value.upper()
+    return "LED" in text or "2835" in text
+
+
+def _led_pins(led: Component) -> tuple[str, str] | None:
+    anode = led.pin_net("A")
+    cathode = led.pin_net("K")
+    if anode and cathode:
+        return anode, cathode
+    if len(led.pins) >= 2:
+        return led.pins[0].net, led.pins[1].net
+    return None
+
+
+def _series_from(graph: BoardGraph, net: str, avoid: set[str]) -> tuple[Component, str] | None:
+    found: list[tuple[Component, str]] = []
+    for resistor in _resistors_on(graph, net):
+        other = _other_net(resistor, net)
+        if other is None or other in avoid or resistor.parsed.ohms in (None, 0):
             continue
-        collector = component.pin_net("C")
-        if collector is None:
-            continue
-        led = None
-        for other in graph.components_on(collector):
-            if other.ref == component.ref:
+        found.append((resistor, other))
+    if len(found) != 1:
+        return None
+    return found[0]
+
+
+def _npn_on(graph: BoardGraph, net: str) -> Component | None:
+    for component in graph.components_on(net):
+        if component.pin_net("C") == net and component.pin_net("E") == "GND" and component.pin_net("B"):
+            if "PMOS" in component.value.upper() or "NMOS" in component.value.upper():
                 continue
-            if other.parsed.kind == "generic" and "LED" in other.value.upper():
-                led = other
-            if other.value.upper() in {"LED", "PLCC-2835"} or "2835" in other.value.upper():
-                led = other
-        if led is None:
+            return component
+    return None
+
+
+def _solved_rail(solved: dict, merges: dict[str, str], net: str):
+    return solved.get(net) or solved.get(merges.get(net, net))
+
+
+def _spice_current_note(supply: float, ohms: float, vf: float, vce: float, hand: float) -> tuple[str, str]:
+    spice = led_current(supply, ohms, vf, vce)
+    if spice is None:
+        return "block_rule", ""
+    if abs(spice - hand) <= max(5e-5, 0.05 * abs(hand)):
+        return "spice", f" ngspice LED branch current read {spice * 1000:.3f} mA."
+    return "block_rule", f" ngspice LED branch current read {spice * 1000:.3f} mA, outside the hand check."
+
+
+def _led_nodes(
+    graph: BoardGraph,
+    config: BoardConfig,
+    solved: dict,
+    merges: dict[str, str],
+    vin: float,
+) -> list[Node]:
+    nodes: list[Node] = []
+    vf = config.led_forward_voltage_v
+    vce = config.led_vce_sat_v
+    vf_tol = config.led_forward_tolerance_v
+    for led in sorted(graph.components.values(), key=lambda item: item.ref):
+        if led.not_mounted or not _is_led(led):
             continue
-        anode_net = None
-        for pin in led.pins:
-            if pin.net != collector:
-                anode_net = pin.net
-        if anode_net is None:
+        pins = _led_pins(led)
+        if pins is None:
             continue
+        anode, cathode = pins
+        switch = None
         series = None
         supply_net = None
-        for resistor in _resistors_on(graph, anode_net):
-            other = _other_net(resistor, anode_net)
-            if other and other != collector:
-                series = resistor
-                supply_net = other
+        measure_net = anode
+        topology = ""
+        drop = vf + vce
+        # Rail -> R -> LED -> NPN collector.
+        if _npn_on(graph, cathode) is not None:
+            hop = _series_from(graph, anode, {cathode, "GND"})
+            if hop is not None:
+                series, supply_net = hop
+                switch = _npn_on(graph, cathode)
+                topology = "resistor-then-led"
+                measure_net = anode
+                drop = vf + vce
+        # Rail -> LED -> R -> NPN collector.
+        if switch is None:
+            hop = _series_from(graph, cathode, {anode, "GND"})
+            if hop is not None:
+                resistor, other = hop
+                driver = _npn_on(graph, other)
+                if driver is not None and _solved_rail(solved, merges, anode) is not None:
+                    series, supply_net = resistor, anode
+                    switch = driver
+                    topology = "led-then-resistor"
+                    measure_net = cathode
+                    drop = vf
+        # Rail -> R -> LED -> GND.
+        if switch is None and cathode == "GND":
+            hop = _series_from(graph, anode, {cathode})
+            if hop is not None and _solved_rail(solved, merges, hop[1]) is not None:
+                series, supply_net = hop
+                topology = "indicator-resistor-led"
+                measure_net = anode
+                drop = vf
+        # Rail -> LED -> R -> GND.
+        if switch is None and _solved_rail(solved, merges, anode) is not None:
+            hop = _series_from(graph, cathode, {anode})
+            if hop is not None and hop[1] == "GND":
+                series, supply_net = hop[0], anode
+                topology = "indicator-led-resistor"
+                measure_net = cathode
+                drop = vf
         if series is None or supply_net is None or series.parsed.ohms in (None, 0):
             continue
-        supply = solved.get(supply_net) or solved.get(supply_net)
+        supply = _solved_rail(solved, merges, supply_net)
         if supply is None:
             continue
-        _sid, supply_typ, _slow, _shigh = supply
-        vf = config.led_forward_voltage_v
-        vce = config.led_vce_sat_v
-        typ_v = vf + vce
-        min_v = (vf - config.led_forward_tolerance_v) + 0.05
-        max_v = (vf + config.led_forward_tolerance_v) + 0.30
-        current = (supply_typ - typ_v) / series.parsed.ohms
-        return Node(
-            id=f"sig_led_{component.ref.lower()}",
-            stage_id="signals",
-            sequence=1,
-            net_name=anode_net,
-            test_point=_test_point(graph, anode_net, component.ref),
-            measurement_type="dc_voltage",
-            stimulus=_stimulus(True, vin),
-            expected=_expected(min_v, typ_v, max_v, "V"),
-            status="derived",
-            upstream_nodes=(_sid,),
-            derivation_method="block_rule",
-            derivation_note=_pad(
-                f"{component.ref} BC817 is saturated by its base network. "
-                f"LED anode voltage is Vf+Vce(sat) = {vf:.2f}+{vce:.2f} = {typ_v:.2f} V "
-                f"(Vf ±{config.led_forward_tolerance_v:.2f} V, Vce 0.05 to 0.30 V). "
-                f"LED current is (Vsupply-Vanode)/Rled = ({supply_typ:.2f}-{typ_v:.2f})/"
-                f"{series.parsed.ohms:.0f} = {current * 1000:.2f} mA. "
-                "The other BC817 channels use the same resistor values."
-            ),
-            contributing_parts=(
-                _part(component, "NPN switch"),
-                _part(led, "status LED"),
-                _part(series, "LED resistor"),
-            ),
-            fault_signatures=(
-                _fault("high", "signals", [component.ref, series.ref], "Anode is up at the rail. The transistor is not turning on, so the LED current is about zero."),
-                _fault("zero", "signals", [series.ref, led.ref], "Anode is at ground. The LED or the resistor path is shorted."),
-            ),
+        sid, supply_typ, supply_low, supply_high = supply
+        sat = vce if switch is not None else 0.0
+        current = (supply_typ - vf - sat) / series.parsed.ohms
+        if topology == "resistor-then-led":
+            typ_v = vf + vce
+            min_v = (vf - vf_tol) + 0.05
+            max_v = (vf + vf_tol) + 0.30
+            driver = switch.ref if switch is not None else led.ref
+            node_id = f"sig_led_{driver.lower()}"
+            detail = (
+                f"{driver} is saturated. LED anode voltage is Vf+Vce(sat) = {vf:.2f}+{vce:.2f} = {typ_v:.2f} V "
+                f"(Vf ±{vf_tol:.2f} V, Vce 0.05 to 0.30 V). "
+            )
+        elif topology == "led-then-resistor":
+            typ_v = supply_typ - vf
+            min_v = supply_low - (vf + vf_tol)
+            max_v = supply_high - (vf - vf_tol)
+            driver = switch.ref if switch is not None else led.ref
+            node_id = f"sig_led_{led.ref.lower()}"
+            detail = (
+                f"{driver} is saturated and the series resistor is between the LED cathode and the collector. "
+                f"Cathode voltage is Vsupply-Vf = {supply_typ:.2f}-{vf:.2f} = {typ_v:.2f} V. "
+            )
+        elif topology == "indicator-resistor-led":
+            typ_v = vf
+            min_v = vf - vf_tol
+            max_v = vf + vf_tol
+            node_id = f"sig_led_{led.ref.lower()}"
+            detail = f"{led.ref} is a rail indicator. Anode voltage is Vf = {vf:.2f} V ±{vf_tol:.2f} V. "
+        else:
+            typ_v = supply_typ - vf
+            min_v = supply_low - (vf + vf_tol)
+            max_v = supply_high - (vf - vf_tol)
+            node_id = f"sig_led_{led.ref.lower()}"
+            detail = (
+                f"{led.ref} is a rail indicator with the resistor under the cathode. "
+                f"Cathode voltage is Vsupply-Vf = {supply_typ:.2f}-{vf:.2f} = {typ_v:.2f} V. "
+            )
+        method, spice_note = _spice_current_note(supply_typ, series.parsed.ohms, vf, sat, current)
+        parts = [_part(led, "LED"), _part(series, "LED resistor")]
+        suspects = [led.ref, series.ref]
+        if switch is not None:
+            parts.insert(0, _part(switch, "NPN switch"))
+            suspects.insert(0, switch.ref)
+        nodes.append(
+            Node(
+                id=node_id,
+                stage_id="signals",
+                sequence=1,
+                net_name=measure_net,
+                test_point=_test_point(graph, measure_net, led.ref),
+                measurement_type="dc_voltage",
+                stimulus=_stimulus(True, vin),
+                expected=_expected(min_v, typ_v, max_v, "V"),
+                status="derived",
+                upstream_nodes=(sid,),
+                derivation_method=method,  # type: ignore[arg-type]
+                derivation_note=_pad(
+                    detail
+                    + f"LED current is (Vsupply-Vf-Vswitch)/Rled = ({supply_typ:.2f}-{vf:.2f}-{sat:.2f})/"
+                    + f"{series.parsed.ohms:.0f} = {current * 1000:.2f} mA."
+                    + spice_note
+                ),
+                contributing_parts=tuple(parts),
+                fault_signatures=(
+                    _fault("high", "signals", suspects, "The LED node is up at the rail. The switch is off or the LED path is open, so the current is about zero."),
+                    _fault("zero", "signals", suspects, "The LED node is at ground. The LED or the resistor path is shorted."),
+                ),
+            )
         )
-    return None
+    return nodes
+
+
+def _pmos_nodes(graph: BoardGraph, solved: dict, merges: dict[str, str], vin: float) -> list[Node]:
+    nodes: list[Node] = []
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        names = {normalize_pin_name(pin.name) for pin in component.pins}
+        looks_pmos = "PMOS" in component.value.upper() or (
+            component.ref.startswith("Q") and {"G", "D", "S"} <= names and "PMOS" in component.value.upper()
+        )
+        if not looks_pmos:
+            continue
+        source = component.pin_net("S")
+        drain = component.pin_net("D")
+        if source is None or drain is None or drain in {"GND", source}:
+            continue
+        upstream = _solved_rail(solved, merges, source)
+        if upstream is None:
+            continue
+        if _solved_rail(solved, merges, drain) is not None:
+            continue
+        nodes.append(
+            Node(
+                id=f"needs_{component.ref.lower()}",
+                stage_id="power_rails",
+                sequence=1,
+                net_name=drain,
+                test_point=_test_point(graph, drain, f"{component.ref}.D"),
+                measurement_type="dc_voltage",
+                stimulus=_stimulus(True, vin),
+                expected=None,
+                status="needs_rule",
+                upstream_nodes=(upstream[0],),
+                derivation_method="block_rule",
+                derivation_note=_pad(
+                    f"needs rule/datasheet: {component.ref} is a PMOS high-side switch. "
+                    f"Source is on {source} and drain feeds {drain}. "
+                    "No gate-drive rule is known, so the switched rail voltage is not invented."
+                ),
+                contributing_parts=(_part(component, "PMOS high-side switch"),),
+                fault_signatures=(
+                    _fault(
+                        "zero",
+                        "power_rails",
+                        [component.ref],
+                        "Do not treat a missing PMOS rule as a measured failure until the gate drive is known.",
+                    ),
+                ),
+            )
+        )
+    return nodes

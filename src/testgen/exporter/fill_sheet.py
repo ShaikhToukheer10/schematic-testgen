@@ -20,6 +20,7 @@ from testgen.exporter.wording import (
     format_limit,
     instrument_setting,
     instruction,
+    section_notes,
     sheet_section,
     stimulus_text,
 )
@@ -101,16 +102,22 @@ def _unmerge_all(sheet) -> None:
 
 
 def _remerge_layout(sheet) -> None:
-    from testgen.exporter.wording import SECTION_NOTES
-
     sheet.merge_cells("A1:J1")
     sheet.merge_cells("B4:D4")
     sheet.merge_cells("E2:J4")
-    notes = set(SECTION_NOTES.values())
     for row in range(1, sheet.max_row + 1):
         value = sheet.cell(row, 1).value
-        if value in SECTION_ORDER or value in notes:
+        if value in SECTION_ORDER:
             sheet.merge_cells(start_row=row, start_column=1, end_row=row, end_column=10)
+            sheet.merge_cells(start_row=row + 1, start_column=1, end_row=row + 1, end_column=10)
+
+
+def _apply_section_notes(sheet, ir: SolverIR) -> None:
+    notes = section_notes(ir)
+    for row in range(1, sheet.max_row + 1):
+        value = sheet.cell(row, 1).value
+        if value in notes:
+            sheet.cell(row + 1, 1).value = notes[value]
 
 
 def fill_workbook(
@@ -122,6 +129,7 @@ def fill_workbook(
     book = load_workbook(template_path)
     sheet = book["Test Sheet"]
     _unmerge_all(sheet)
+    _apply_section_notes(sheet, ir)
     headers = _section_header_rows(sheet)
     grouped = nodes_by_section(ir)
 

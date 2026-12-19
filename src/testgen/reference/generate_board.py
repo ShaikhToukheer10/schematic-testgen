@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from testgen import __version__
-from testgen.kicad.connectivity import extract_pin_nets
+from testgen.kicad.connectivity import extract_pin_nets, schematic_pin_offset
 from testgen.kicad.sexpr import NO, YES, Num, Tok, dump, grid_to_mm
 from testgen.reference.board_spec import (
     BOARD_REVISION,
@@ -39,18 +39,6 @@ def uid(name: str) -> str:
 
 def repo_root() -> Path:
     return Path(__file__).resolve().parents[3]
-
-
-def _rotate(x: int, y: int, angle: int) -> tuple[int, int]:
-    if angle == 0:
-        return x, y
-    if angle == 90:
-        return -y, x
-    if angle == 180:
-        return -x, -y
-    if angle == 270:
-        return y, -x
-    raise ValueError(f"Unsupported rotation {angle}")
 
 
 def _outward(dx: int, dy: int) -> tuple[int, int]:
@@ -93,7 +81,7 @@ def build_stubs(parts: tuple[Part, ...] | list[Part]) -> list[Stub]:
             continue
         assigned = _assigned(part)
         for pin in _symbol_pins(part):
-            dx, dy = _rotate(pin.x, pin.y, part.angle)
+            dx, dy = schematic_pin_offset(pin.x, pin.y, part.angle)
             start = (part.x + dx, part.y + dy)
             ox, oy = _outward(dx, dy)
             end = (start[0] + ox * STUB, start[1] + oy * STUB)
