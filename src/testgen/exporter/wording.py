@@ -146,6 +146,10 @@ def instruction(node: Node, ir: SolverIR | None = None) -> str:
         )
     if node.measurement_type == "continuity":
         ground = ground_reference(ir) if ir is not None else "the input connector ground pin"
+        # The ground test point is the second probe. Using it for both leads
+        # would tell the technician to measure TP10 against itself.
+        if ir is not None and ground == point:
+            ground = f"{ir.power_inputs[0].connector} ground pin"
         return (
             f"Put one meter lead on {ground} and the other on {point}. "
             "The meter should beep. A reading above 1 ohm is a fail."

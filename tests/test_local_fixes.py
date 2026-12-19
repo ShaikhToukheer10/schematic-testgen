@@ -271,6 +271,19 @@ def test_ground_continuity_uses_a_physical_point(tmp_path: Path):
     assert probe.test_point != "J3.2"
 
 
+def test_ground_continuity_instruction_names_two_different_points():
+    from testgen.exporter.wording import instruction
+
+    graph = build_graph(STANDIN / "standin.kicad_sch", STANDIN / "bom_kicad.csv")
+    ir = derive_ir(graph, load_board_config(STANDIN / "board.yaml"))
+    ground = next(node for node in ir.nodes if node.id == "po_gnd")
+    text = instruction(ground, ir)
+    assert text.count("TP10") == 1
+    assert "J1 ground pin" in text
+    assert "TP10" in text
+    assert "on TP10 and the other on TP10" not in text
+
+
 def test_feedback_divider_ohms_survive_an_indicator_led_resistor(tmp_path: Path):
     graph = _graph(
         _component("J3", "5V", [("1", "1", "NET_VIN"), ("2", "2", "GND")]),
