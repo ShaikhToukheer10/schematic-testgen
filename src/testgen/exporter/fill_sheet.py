@@ -18,6 +18,7 @@ from testgen.exporter.wording import (
     SECTION_ORDER,
     fail_text,
     format_limit,
+    ground_reference,
     instrument_setting,
     instruction,
     section_notes,
@@ -71,13 +72,20 @@ def _section_header_rows(sheet) -> dict[str, int]:
     return found
 
 
-def _write_node(sheet, row: int, step: int, node: Node, instructions: dict[str, str] | None = None) -> None:
-    step_text = (instructions or {}).get(node.id) or instruction(node)
+def _write_node(
+    sheet,
+    row: int,
+    step: int,
+    node: Node,
+    instructions: dict[str, str] | None = None,
+    ir: SolverIR | None = None,
+) -> None:
+    step_text = (instructions or {}).get(node.id) or instruction(node, ir)
     values = [
         step,
         f"{node.test_point} ({node.net_name})",
         instrument_setting(node),
-        stimulus_text(node),
+        stimulus_text(node, ir),
         step_text,
         "needs rule/datasheet" if node.expected is None else format_limit(node.expected.min, node.expected.unit),
         "needs rule/datasheet" if node.expected is None else format_limit(node.expected.max, node.expected.unit),
@@ -157,7 +165,7 @@ def fill_workbook(
         sheet.insert_rows(header_row + 1, count)
         for offset, (step_no, node) in enumerate(pairs):
             row = header_row + 1 + offset
-            _write_node(sheet, row, step_no, node, instructions)
+            _write_node(sheet, row, step_no, node, instructions, ir)
             validation.add(sheet.cell(row, 9))
 
     _remerge_layout(sheet)
@@ -166,6 +174,11 @@ def fill_workbook(
     sheet["B3"] = None
     sheet["D3"] = None
     sheet["B4"] = None
+    sheet["E2"] = (
+        "Yellow cells are for the measured value and the pass or fail mark. "
+        "Do not change the expected numbers. Black meter lead stays on "
+        f"{ground_reference(ir)} (ground) unless a step says otherwise."
+    )
     sheet.auto_filter.ref = None
     # Keep a stable print area after the insert.
     sheet.print_area = f"A1:{get_column_letter(10)}{sheet.max_row}"

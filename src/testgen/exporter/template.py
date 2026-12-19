@@ -70,7 +70,7 @@ def build_template() -> Workbook:
     note = sheet["E2"]
     note.value = (
         "Yellow cells are for the measured value and the pass or fail mark. "
-        "Do not change the expected numbers. Black meter lead stays on TP10 (ground) "
+        "Do not change the expected numbers. Black meter lead stays on the board ground reference "
         "unless a step says otherwise."
     )
     note.alignment = WRAP

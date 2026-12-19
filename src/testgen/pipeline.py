@@ -33,7 +33,7 @@ def run_pipeline(
     instructions = None
     if llm_client is not None or __import__("os").environ.get("LLM_BASE_URL"):
         instructions = {
-            node.id: maybe_reword(instruction(node), ir, client=llm_client) for node in ir.nodes
+            node.id: maybe_reword(instruction(node, ir), ir, client=llm_client) for node in ir.nodes
         }
     out_dir.mkdir(parents=True, exist_ok=True)
     ir_path = out_dir / "solver_ir.json"

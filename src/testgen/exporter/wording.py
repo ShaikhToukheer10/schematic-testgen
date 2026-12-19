@@ -93,9 +93,30 @@ def instrument_setting(node: Node) -> str:
     }[node.measurement_type]
 
 
-def stimulus_text(node: Node) -> str:
+def ground_reference(ir: SolverIR) -> str:
+    """Meter ground named on the sheet: a ground test point, else the input ground pin."""
+
+    for node in ir.nodes:
+        if node.net_name == "GND" and node.test_point.startswith("TP"):
+            return node.test_point
+    primary = ir.power_inputs[0].connector
+    return f"{primary} ground pin"
+
+
+def stimulus_text(node: Node, ir: SolverIR | None = None) -> str:
     if not node.stimulus.power_applied:
         return "Bench supply disconnected. Board unpowered."
+    if ir is not None and node.stage_id == "power_rails":
+        primary = ir.power_inputs[0]
+        for spec in ir.power_inputs[1:]:
+            if any(
+                part.refdes == spec.connector and part.role == "input connector"
+                for part in node.contributing_parts
+            ):
+                return (
+                    f"{spec.connector} supply set to {spec.nominal_voltage_v:.1f} V "
+                    f"(primary {primary.connector} at {primary.nominal_voltage_v:.1f} V)."
+                )
     vin = node.stimulus.input_voltage_v
     if vin is None:
         parts = ["Bench supply on at the voltage in the board config."]
@@ -110,10 +131,12 @@ def stimulus_text(node: Node) -> str:
         parts.append(
             "MCU input on: jumper TP4 to TP8, or set a second supply to 3.3 V on J4 pin 1."
         )
+    if any(part.role == "NPN switch" for part in node.contributing_parts):
+        parts.append("Reading applies when the driver transistor is switched on.")
     return " ".join(parts)
 
 
-def instruction(node: Node) -> str:
+def instruction(node: Node, ir: SolverIR | None = None) -> str:
     point = node.test_point
     net = node.net_name
     if node.status == "needs_rule" or node.expected is None:
@@ -122,8 +145,9 @@ def instruction(node: Node) -> str:
             "This step needs a datasheet rule before it can be tested."
         )
     if node.measurement_type == "continuity":
+        ground = ground_reference(ir) if ir is not None else "the input connector ground pin"
         return (
-            f"Put one meter lead on the input connector ground pin and the other on {point}. "
+            f"Put one meter lead on {ground} and the other on {point}. "
             "The meter should beep. A reading above 1 ohm is a fail."
         )
     if node.measurement_type == "resistance":
@@ -149,9 +173,11 @@ def instruction(node: Node) -> str:
             "Prefer a scope on AC, 20 mV per division. Read peak to peak. "
             "With only a meter, use AC millivolts."
         )
+    switched = any(part.role == "NPN switch" for part in node.contributing_parts)
+    extra = " This reading applies when the driver transistor is switched on." if switched else ""
     return (
         f"Black lead on circuit ground. Red lead on {point} ({net}). "
-        "Meter on DC volts. Write the reading in Measured Value."
+        f"Meter on DC volts. Write the reading in Measured Value.{extra}"
     )
 
 

@@ -106,10 +106,6 @@ def merged_nets(graph: BoardGraph) -> dict[str, str]:
     return {net: find(net) for net in nets}
 
 
-def _same(merges: dict[str, str], left: str, right: str) -> bool:
-    return merges.get(left, left) == merges.get(right, right)
-
-
 def _resistors_on(graph: BoardGraph, net: str) -> list[Component]:
     found = []
     for component in graph.components.values():
@@ -134,44 +130,41 @@ def _test_point(graph: BoardGraph, net: str, fallback: str) -> str:
     return fallback
 
 
+def _connector_ground_pin(graph: BoardGraph, connector_ref: str) -> str | None:
+    connector = graph.components.get(connector_ref)
+    if connector is None:
+        return None
+    for pin in connector.pins:
+        if pin.net == "GND":
+            return f"{connector_ref}.{pin.number}"
+    return None
+
+
 def _ground_probe(graph: BoardGraph, connector_ref: str) -> str:
-    """A physical ground point: a named ground test point, else the connector pin."""
+    """Second continuity probe. Never the primary input connector's own ground pin."""
 
     named = _test_point(graph, "GND", "")
-    if named:
+    primary_pin = _connector_ground_pin(graph, connector_ref)
+    if named and named != primary_pin:
         return named
-    connector = graph.components.get(connector_ref)
-    if connector is not None:
-        for pin in connector.pins:
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        if not component.ref.startswith("J") or component.ref == connector_ref:
+            continue
+        for pin in component.pins:
             if pin.net == "GND":
-                return f"{connector_ref}.{pin.number}"
-    return f"{connector_ref}.2"
-
-
-def _series_to_ground(graph: BoardGraph, net: str, merges: dict[str, str]) -> list[Component] | None:
-    """The single series resistor chain from ``net`` to GND, if there is one."""
-
-    chain: list[Component] = []
-    seen = {net}
-    current = net
-    while current != "GND":
-        resistors = []
-        for component in _resistors_on(graph, current):
-            other = _other_net(component, current)
-            if other is None or other in seen:
+                candidate = f"{component.ref}.{pin.number}"
+                if candidate != primary_pin:
+                    return candidate
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        for pin in component.pins:
+            if pin.net != "GND":
                 continue
-            resistors.append((component, other))
-        if len(resistors) != 1:
-            return chain or None if current != net else None
-        component, other = resistors[0]
-        chain.append(component)
-        if _same(merges, other, "GND") or other == "GND":
-            return chain
-        seen.add(other)
-        current = other
-        if len(chain) > 6:
-            return None
-    return chain or None
+            candidate = f"{component.ref}.{pin.number}"
+            if candidate != primary_pin and not component.ref.startswith("TP"):
+                return candidate
+    if primary_pin is not None:
+        return primary_pin
+    return f"{connector_ref}.2"
 
 
 def _divider_pair(graph: BoardGraph, fb_net: str) -> tuple[Component, Component, str] | None:
@@ -423,7 +416,10 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                     ),
                 )
             )
-            chain = _series_to_ground(graph, vout_net, merges)
+            # Follow the feedback divider the regulator rule already identified.
+            # Another resistor on VOUT, such as an indicator LED resistor, must
+            # not hide Rtop + Rbottom.
+            chain = [top, bottom]
             if chain:
                 values = [item.parsed.ohms or 0.0 for item in chain]
                 r_low, r_typ, r_high = series_resistance_limits(values, r_tol)
@@ -831,7 +827,16 @@ def _led_nodes(
                 ),
                 contributing_parts=tuple(parts),
                 fault_signatures=(
-                    _fault("high", "signals", suspects, "The LED node is up at the rail. The switch is off or the LED path is open, so the current is about zero."),
+                    _fault(
+                        "high",
+                        "signals",
+                        suspects,
+                        (
+                            "The LED node is up at the rail. The switch is off or the LED path is open, so the current is about zero."
+                            if switch is not None
+                            else "LED reversed, open, or series resistor open."
+                        ),
+                    ),
                     _fault("zero", "signals", suspects, "The LED node is at ground. The LED or the resistor path is shorted."),
                 ),
             )
@@ -839,14 +844,21 @@ def _led_nodes(
     return nodes
 
 
+_PMOS_MARKERS = ("PMOS", "AO3401", "SI2301", "BSS84", "DMP", "IRLML640", "FDS", "NTR")
+
+
+def _looks_like_high_side_switch(component: Component) -> bool:
+    value = component.value.upper()
+    if any(marker in value for marker in _PMOS_MARKERS):
+        return True
+    names = {normalize_pin_name(pin.name) for pin in component.pins}
+    return component.ref.startswith("Q") and {"G", "D", "S"} <= names
+
+
 def _pmos_nodes(graph: BoardGraph, solved: dict, merges: dict[str, str], vin: float) -> list[Node]:
     nodes: list[Node] = []
     for component in sorted(graph.components.values(), key=lambda item: item.ref):
-        names = {normalize_pin_name(pin.name) for pin in component.pins}
-        looks_pmos = "PMOS" in component.value.upper() or (
-            component.ref.startswith("Q") and {"G", "D", "S"} <= names and "PMOS" in component.value.upper()
-        )
-        if not looks_pmos:
+        if not _looks_like_high_side_switch(component):
             continue
         source = component.pin_net("S")
         drain = component.pin_net("D")

@@ -264,6 +264,90 @@ def test_ground_continuity_uses_a_physical_point(tmp_path: Path):
     assert ground.test_point == "TP10"
 
     header = _component("J3", "5V", [("1", "1", "NET_VIN"), ("2", "2", "GND")])
-    bare = derive_ir(_graph(header), load_board_config(_config(tmp_path, "J3", 5.0)))
+    other = _component("J2", "GND", [("1", "1", "NET_AUX"), ("2", "2", "GND")])
+    bare = derive_ir(_graph(header, other), load_board_config(_config(tmp_path, "J3", 5.0)))
     probe = next(node for node in bare.nodes if node.id == "po_gnd")
-    assert probe.test_point == "J3.2"
+    assert probe.test_point == "J2.2"
+    assert probe.test_point != "J3.2"
+
+
+def test_feedback_divider_ohms_survive_an_indicator_led_resistor(tmp_path: Path):
+    graph = _graph(
+        _component("J3", "5V", [("1", "1", "NET_VIN"), ("2", "2", "GND")]),
+        _component("U1", "SY21195", [("1", "FB", "NET_FB"), ("4", "IN", "NET_VIN"), ("3", "GND", "GND")]),
+        _component("R1", "160k", [("1", "1", "NET_VOUT"), ("2", "2", "NET_FB")]),
+        _component("R2", "30k", [("1", "1", "NET_FB"), ("2", "2", "GND")]),
+        _component("R9", "1k", [("1", "1", "NET_VOUT"), ("2", "2", "NET_LED")]),
+        _component("D1", "LED", [("1", "A", "NET_LED"), ("2", "K", "GND")]),
+    )
+    ir = derive_ir(graph, load_board_config(_config(tmp_path, "J3", 5.0)))
+    ohms = next(node for node in ir.nodes if node.id == "po_net_vout")
+    assert ohms.expected is not None
+    assert ohms.expected.typ == pytest.approx(190_000)
+    assert {part.refdes for part in ohms.contributing_parts} == {"R1", "R2"}
+
+
+def test_ao3401a_high_side_switch_is_needs_rule(tmp_path: Path):
+    graph = _graph(
+        _component("J3", "3V3", [("1", "1", "NET_3V3"), ("2", "2", "GND")]),
+        _component(
+            "Q1",
+            "AO3401A",
+            [("1", "G", "NET_GATE"), ("2", "S", "NET_3V3"), ("3", "D", "NET_LOAD")],
+        ),
+    )
+    ir = derive_ir(graph, load_board_config(_config(tmp_path, "J3", 3.3)))
+    node = next(item for item in ir.nodes if item.id == "needs_q1")
+    assert node.status == "needs_rule"
+    assert node.net_name == "NET_LOAD"
+    assert "AO3401A" in node.contributing_parts[0].value
+
+
+def test_sheet_without_tp10_does_not_mention_tp10(tmp_path: Path):
+    from openpyxl import load_workbook
+
+    from testgen.exporter.fill_sheet import fill_workbook
+    from testgen.exporter.template import build_template
+
+    graph = _graph(
+        _component("J3", "5V", [("1", "1", "NET_VIN"), ("2", "2", "GND")]),
+        _component("J2", "AUX", [("1", "1", "NET_AUX"), ("4", "4", "GND")]),
+    )
+    ir = derive_ir(graph, load_board_config(_config(tmp_path, "J3", 5.0)))
+    template = tmp_path / "template.xlsx"
+    output = tmp_path / "sheet.xlsx"
+    build_template().save(template)
+    fill_workbook(ir, template, output)
+    sheet = load_workbook(output)["Test Sheet"]
+    text = "\n".join(
+        str(sheet.cell(row, column).value or "")
+        for row in range(1, sheet.max_row + 1)
+        for column in range(1, 11)
+    )
+    assert "TP10" not in text
+    assert "J3 ground pin" in text
+    ground = next(node for node in ir.nodes if node.id == "po_gnd")
+    assert ground.test_point == "J2.4"
+
+
+def test_secondary_input_and_led_wording(tmp_path: Path):
+    from openpyxl import load_workbook
+
+    out = tmp_path / "out"
+    run_pipeline(STANDIN, STANDIN / "bom_kicad.csv", STANDIN / "board.yaml", out)
+    sheet = load_workbook(out / "technician_sheet.xlsx")["Test Sheet"]
+    rows = [
+        [sheet.cell(row, column).value for column in range(1, 11)]
+        for row in range(1, sheet.max_row + 1)
+    ]
+    stimulus = "\n".join(str(row[3] or "") for row in rows)
+    instructions = "\n".join(str(row[4] or "") for row in rows)
+    fails = "\n".join(str(row[9] or "") for row in rows)
+    assert "J3 supply set to 3.3 V (primary J1 at 5.0 V)." in stimulus
+    assert "driver transistor is switched on" in stimulus or "driver transistor is switched on" in instructions
+
+    indicator = derive_ir(_led_graph("indicator-resistor-led"), load_board_config(_config(tmp_path)))
+    led = next(node for node in indicator.nodes if node.id.startswith("sig_led_"))
+    high = next(item for item in led.fault_signatures if item.condition == "high")
+    assert "switch" not in high.note.lower()
+    assert "LED reversed, open, or series resistor open." in high.note
