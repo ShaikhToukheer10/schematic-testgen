@@ -183,7 +183,7 @@ Each node in the answer key has a short worst-case note: Schottky drop for the p
 6. Footprint names point at the KiCad 10 libraries (`Resistor_SMD:R_0805_2012Metric`, `Package_TO_SOT_SMD:TO-263-5_TabPin3`, and so on). Confirm each one in the footprint library before a PCB is started. A missing footprint does not stop the schematic from opening. There is no `.kicad_pcb` in this phase.
 7. Hover `NET_24V_PROT`, `NET_5V_RAIL`, `NET_3V3_RAIL`, `NET_ADC_CH0`, and `NET_OUT_24V` and check that the highlighted pins match the BOM.
 
-The Ubuntu CI job installs ngspice, `libngspice0`, and KiCad 10 from the 10.0 PPA when that PPA is available, then checks that `kicad-cli` netlist export of the stand-in matches the committed `.net`. Opening the sheet in the KiCad 10 GUI is still a local check.
+The Ubuntu CI job installs ngspice, `libngspice0`, and KiCad 10 from the 10.0 PPA, then checks that `kicad-cli` netlist export of the stand-in matches the committed `.net`. On an Ubuntu 26.04 amd64v3 runner the PPA source is pinned to `amd64`, because that PPA publishes the `kicad` binary only in the amd64 index. Opening the sheet in the KiCad 10 GUI is still a local check.
 
 ### Regenerate
 
@@ -237,7 +237,7 @@ That rewrites `templates/technician_test_sheet.xlsx` and `templates/sample_fille
 python -m pytest
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) runs that on Ubuntu and Windows for Python 3.11 and 3.14. The Ubuntu job installs ngspice and `libngspice0`, and KiCad 10 when the 10.0 PPA publishes a package for the runner. Windows jobs use KiCad and ngspice only when those tools are already on the machine.
+GitHub Actions (`.github/workflows/ci.yml`) runs that on Ubuntu and Windows for Python 3.11 and 3.14. The Ubuntu job installs ngspice, `libngspice0`, and KiCad 10 from the 10.0 PPA. Windows jobs use KiCad and ngspice only when those tools are already on the machine.
 
 `.gitattributes` stores text as LF, marks `.xlsx` as binary, and would store `.bat` / `.ps1` as CRLF if one is added later.
 

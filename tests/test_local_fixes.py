@@ -89,6 +89,11 @@ def test_standin_schematic_matches_committed_netlist_and_kicad():
     cli = find_kicad_cli()
     if cli is None:
         pytest.skip("kicad-cli is not installed")
+    import subprocess
+
+    version = subprocess.run([str(cli), "version"], capture_output=True, text=True, check=False)
+    if not version.stdout.strip().startswith("10."):
+        pytest.skip(f"kicad-cli {version.stdout.strip() or version.stderr.strip()} cannot export a KiCad 10 schematic")
     graph = build_graph(STANDIN / "standin.kicad_sch", STANDIN / "bom_kicad.csv")
     assert graph.source == "kicad-cli"
     assert graph.pin_nets == committed
