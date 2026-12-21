@@ -1,0 +1,42 @@
+Reference,Value,Tolerance,Footprint,Manufacturer Part Number,Description
+C1,100uF,20%,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,EEU-FR1H101,Panasonic 100 uF 50 V bulk capacitor on the protected rail
+C2,100nF,10%,Capacitor_SMD:C_0805_2012Metric,CL21B104KBFNNNE,100 nF 50 V X7R bypass on the protected rail
+C5,220uF,20%,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,EEU-FR1E221,Panasonic 220 uF 25 V low-ESR buck output capacitor
+C6,100nF,10%,Capacitor_SMD:C_0805_2012Metric,CL21B104KBFNNNE,100 nF bypass on the 5 V rail
+C7,10uF,20%,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,EEU-FR1H100,10 uF 50 V capacitor on the LDO input
+C8,22uF,20%,Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D,T491D226K016AT,"Kemet 22 uF 16 V tantalum on the LDO output, for stability"
+D1,SMBJ24A,n/a,Diode_SMD:D_SMB,SMBJ24A,"Littelfuse 24 V standoff TVS, cathode on the fused rail"
+D2,SS34,n/a,Diode_SMD:D_SMA,SS34-E3/57T,"Vishay 40 V 3 A Schottky, series reverse-polarity diode"
+D3,1N5822,n/a,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,1N5822G,"ON Semi 40 V 3 A Schottky catch diode, cathode on the switch node"
+D4,12V,5%,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,BZX55C12,"12 V zener from source to gate, clamps Vgs near -12 V"
+F1,2A,n/a,Fuse:Fuseholder_Cylinder-5x20mm,0218002.MXP,Littelfuse 5x20 mm 2 A slow-blow fuse
+J1,24V_IN,n/a,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,"2-pin 24 V input. Pin 1 positive, pin 2 ground."
+J2,OUT_24V,n/a,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,"2-pin switched 24 V output. Pin 1 is NET_OUT_24V, pin 2 ground."
+J3,SENSOR_IN,n/a,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,"2-pin 0 to 10 V sensor input. Pin 1 signal, pin 2 ground."
+J4,MCU_DO,n/a,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,"2-pin MCU logic input. Pin 1 is NET_MCU_DO1, pin 2 ground."
+L1,33uH,20%,Inductor_SMD:L_Bourns_SRR1260,SRR1260-330M,Bourns 33 uH 3 A buck inductor
+Q1,IRF9540,n/a,Package_TO_SOT_THT:TO-220-3_Vertical,IRF9540PBF,"Vishay IRF9540 P-channel MOSFET, high-side switch"
+R4,22k,1%,Resistor_SMD:R_0805_2012Metric,RC0805FR-0722KL,"Divider top resistor, 22 kilohm 1%"
+R5,10k,1%,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710KL,"Divider bottom resistor, 10 kilohm 1%"
+R6,220,1%,Resistor_SMD:R_0805_2012Metric,RC0805FR-07220RL,"220 ohm 1% series resistor for the PC817 LED, about 9 mA at 3.3 V"
+R7,47,5%,Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P25.40mm_Horizontal,RSF200JB-73-47R,"47 ohm 2 W preload on the 5 V rail, about 100 mA"
+R8,330,1%,Resistor_SMD:R_0805_2012Metric,RC0805FR-07330RL,"330 ohm 1% load on the 3.3 V rail, about 10 mA"
+R11,100k,1%,Resistor_SMD:R_0805_2012Metric,RC0805FR-07100KL,"100 kilohm gate-source resistor, holds Q1 off"
+R12,10k,1%,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710KL,10 kilohm between the optocoupler collector and the MOSFET gate
+R13,2.2k,5%,Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P14.48mm_Horizontal,FMP100JR-52-2K2,"2.2 kilohm 1 W load from the switched output to ground, about 10 mA"
+TP1,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_24V_IN
+TP2,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_24V_PROT
+TP3,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_5V_RAIL
+TP4,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_3V3_RAIL
+TP5,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_SENSOR_IN
+TP6,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_DIV_MID
+TP7,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_ADC_CH0
+TP8,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_MCU_DO1
+TP9,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_OUT_24V
+TP10,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on GND
+TP11,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_SW
+TP12,TestPoint,n/a,TestPoint:TestPoint_Pad_D1.5mm,n/a,Test point on NET_24V_FUSED
+U1,LM2596S-5.0,n/a,Package_TO_SOT_SMD:TO-263-5_TabPin3,LM2596S-5.0/NOPB,"TI LM2596S-5.0 150 kHz buck, fixed 5 V"
+U2,AMS1117-3.3,n/a,Package_TO_SOT_SMD:SOT-223-3_TabPin2,AMS1117-3.3,AMS1117-3.3 LDO. Tab is VOUT.
+U3,LM358,n/a,Package_DIP:DIP-8_W7.62mm,LM358N,TI LM358N dual op-amp. Unit A buffers the divider. Unit B is tied as a grounded follower.
+U4,PC817,n/a,Package_DIP:DIP-4_W7.62mm,PC817X1NSZ1B,Sharp PC817 optocoupler between the MCU pin and the MOSFET gate

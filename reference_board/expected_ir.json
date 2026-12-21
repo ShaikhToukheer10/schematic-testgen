@@ -1,0 +1,1607 @@
+{
+  "metadata": {
+    "board_name": "24V Industrial Control Interface",
+    "revision": "A",
+    "project": "reference_board",
+    "description": "Five-stage 24 V industrial control interface. Phase 1 answer key: input protection, LM2596 5 V buck, AMS1117 3.3 V LDO, 0-10 V sensor divider with LM358 buffer, and a PC817 plus IRF9540 switched output.",
+    "kicad_version": "10.0",
+    "answer_key": "hand-written"
+  },
+  "power_inputs": [
+    {
+      "id": "vin_24",
+      "name": "J1 24 V bench input",
+      "nominal_voltage_v": 24.0,
+      "connector": "J1",
+      "notes": "Set the bench supply to 24.0 V DC. Red on J1 pin 1, black on J1 pin 2. Confirm on TP1 before any other powered step."
+    }
+  ],
+  "stages": [
+    {
+      "id": "input_protection",
+      "name": "Input protection",
+      "order": 1,
+      "description": "J1 24 V through fuse F1, TVS D1, and series Schottky D2 to NET_24V_PROT.",
+      "output_nets": [
+        "NET_24V_PROT"
+      ]
+    },
+    {
+      "id": "primary_buck",
+      "name": "Primary buck",
+      "order": 2,
+      "description": "LM2596S-5.0 buck from the protected 24 V rail to NET_5V_RAIL.",
+      "output_nets": [
+        "NET_5V_RAIL"
+      ]
+    },
+    {
+      "id": "logic_ldo",
+      "name": "Logic LDO",
+      "order": 3,
+      "description": "AMS1117-3.3 from the 5 V rail to NET_3V3_RAIL.",
+      "output_nets": [
+        "NET_3V3_RAIL"
+      ]
+    },
+    {
+      "id": "sensor_conditioning",
+      "name": "Sensor conditioning",
+      "order": 4,
+      "description": "0 to 10 V sensor through R4 22k and R5 10k, buffered by LM358 U3A to NET_ADC_CH0.",
+      "output_nets": [
+        "NET_DIV_MID",
+        "NET_ADC_CH0"
+      ]
+    },
+    {
+      "id": "isolated_output",
+      "name": "Isolated output",
+      "order": 5,
+      "description": "NET_MCU_DO1 drives PC817 U4 and IRF9540 Q1. J2 is 0 V off and about 23.4 V on.",
+      "output_nets": [
+        "NET_OUT_24V"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "po_gnd_continuity",
+      "stage_id": "input_protection",
+      "sequence": 1,
+      "net_name": "GND",
+      "test_point": "TP10",
+      "measurement_type": "continuity",
+      "stimulus": {
+        "power_applied": false,
+        "input_voltage_v": null,
+        "sensor_input_v": null,
+        "mcu_output": null
+      },
+      "expected": {
+        "min": 0,
+        "typ": 0.1,
+        "max": 1.0,
+        "unit": "ohm"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "J1 pin 2 and TP10 are the same ground net. A good copper path plus the meter leads reads well under 1 ohm. The 1 ohm ceiling is the fail point for a cracked joint or a missing ground wire. Typical 0.1 ohm is lead and contact resistance.",
+      "contributing_parts": [
+        {
+          "refdes": "J1",
+          "value": "24V_IN",
+          "tolerance": "n/a",
+          "role": "ground pin of the input connector"
+        },
+        {
+          "refdes": "TP10",
+          "value": "TestPoint",
+          "tolerance": "n/a",
+          "role": "ground clip point"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "high",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "J1",
+            "TP10"
+          ],
+          "note": "No beep, or more than 1 ohm. The ground path from J1 pin 2 to TP10 is open."
+        }
+      ]
+    },
+    {
+      "id": "po_24v_prot_resistance",
+      "stage_id": "input_protection",
+      "sequence": 2,
+      "net_name": "NET_24V_PROT",
+      "test_point": "TP2",
+      "measurement_type": "resistance",
+      "stimulus": {
+        "power_applied": false,
+        "input_voltage_v": null,
+        "sensor_input_v": null,
+        "mcu_output": null
+      },
+      "expected": {
+        "min": 10000,
+        "typ": 100000,
+        "max": 100000000,
+        "unit": "ohm"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "Unpowered, NET_24V_PROT has no low-ohm path to ground. D2 is reverse from this rail back to the TVS, and U1's VIN pin is high impedance. C1 (100 uF) charges through the meter and then the reading should climb above 10 kilohms. A steady reading under 10 kilohms is a short. OL, up to the 100 megohm ceiling, is a pass.",
+      "contributing_parts": [
+        {
+          "refdes": "C1",
+          "value": "100uF",
+          "tolerance": "20%",
+          "role": "bulk capacitor that must not be shorted"
+        },
+        {
+          "refdes": "C2",
+          "value": "100nF",
+          "tolerance": "10%",
+          "role": "bypass capacitor"
+        },
+        {
+          "refdes": "D2",
+          "value": "SS34",
+          "tolerance": "n/a",
+          "role": "series Schottky, reverse from this rail"
+        },
+        {
+          "refdes": "U1",
+          "value": "LM2596S-5.0",
+          "tolerance": "n/a",
+          "role": "buck VIN pin"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "C1",
+            "C2",
+            "U1"
+          ],
+          "note": "Hard short from the protected rail to ground."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "C1",
+            "U1"
+          ],
+          "note": "Under 10 kilohms after the capacitor settles. C1 or U1 is leaky or shorted."
+        }
+      ]
+    },
+    {
+      "id": "po_5v_resistance",
+      "stage_id": "primary_buck",
+      "sequence": 3,
+      "net_name": "NET_5V_RAIL",
+      "test_point": "TP3",
+      "measurement_type": "resistance",
+      "stimulus": {
+        "power_applied": false,
+        "input_voltage_v": null,
+        "sensor_input_v": null,
+        "mcu_output": null
+      },
+      "expected": {
+        "min": 40,
+        "typ": 47,
+        "max": 55,
+        "unit": "ohm"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "The meter sees R7, 47 ohm +/-5 percent (44.7 to 49.4 ohm), as the lowest path from NET_5V_RAIL to ground. Limits 40 to 55 ohm leave room for the meter leads. A reading near 0 ohm is a shorted C5, C6, or U1, not the preload. A reading above about 200 ohm means R7 is open or the wrong value.",
+      "contributing_parts": [
+        {
+          "refdes": "R7",
+          "value": "47",
+          "tolerance": "5%",
+          "role": "5 V preload, about 100 mA when powered"
+        },
+        {
+          "refdes": "C5",
+          "value": "220uF",
+          "tolerance": "20%",
+          "role": "buck output capacitor"
+        },
+        {
+          "refdes": "U1",
+          "value": "LM2596S-5.0",
+          "tolerance": "n/a",
+          "role": "buck regulator"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "primary_buck",
+          "suspect_parts": [
+            "C5",
+            "C6",
+            "U1"
+          ],
+          "note": "Near 0 ohm. The 5 V rail is shorted. R7 alone cannot read that low."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "primary_buck",
+          "suspect_parts": [
+            "R7"
+          ],
+          "note": "Well above 55 ohm. R7 is open, missing, or the wrong value."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "primary_buck",
+          "suspect_parts": [
+            "C5",
+            "U1"
+          ],
+          "note": "Below 40 ohm but not a dead short. C5 or U1 is partly shorted across R7."
+        }
+      ]
+    },
+    {
+      "id": "po_3v3_resistance",
+      "stage_id": "logic_ldo",
+      "sequence": 4,
+      "net_name": "NET_3V3_RAIL",
+      "test_point": "TP4",
+      "measurement_type": "resistance",
+      "stimulus": {
+        "power_applied": false,
+        "input_voltage_v": null,
+        "sensor_input_v": null,
+        "mcu_output": null
+      },
+      "expected": {
+        "min": 280,
+        "typ": 330,
+        "max": 400,
+        "unit": "ohm"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "R8 is 330 ohm +/-1 percent, so 327 to 333 ohm. The unpowered LDO and C8 sit in parallel, so the window is widened to 280 to 400 ohm. A reading near 0 ohm is a shorted C8 or U2. A reading well above 400 ohm means R8 is open.",
+      "contributing_parts": [
+        {
+          "refdes": "R8",
+          "value": "330",
+          "tolerance": "1%",
+          "role": "3.3 V load, about 10 mA when powered"
+        },
+        {
+          "refdes": "C8",
+          "value": "22uF",
+          "tolerance": "20%",
+          "role": "LDO output capacitor"
+        },
+        {
+          "refdes": "U2",
+          "value": "AMS1117-3.3",
+          "tolerance": "n/a",
+          "role": "3.3 V regulator"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "logic_ldo",
+          "suspect_parts": [
+            "C8",
+            "U2"
+          ],
+          "note": "Near 0 ohm. C8 or U2 is shorted."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "logic_ldo",
+          "suspect_parts": [
+            "R8"
+          ],
+          "note": "Well above 400 ohm. R8 is open or missing."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "logic_ldo",
+          "suspect_parts": [
+            "C8",
+            "U2"
+          ],
+          "note": "Below 280 ohm. Something is loading the rail harder than R8."
+        }
+      ]
+    },
+    {
+      "id": "po_out_resistance",
+      "stage_id": "isolated_output",
+      "sequence": 5,
+      "net_name": "NET_OUT_24V",
+      "test_point": "TP9",
+      "measurement_type": "resistance",
+      "stimulus": {
+        "power_applied": false,
+        "input_voltage_v": null,
+        "sensor_input_v": null,
+        "mcu_output": null
+      },
+      "expected": {
+        "min": 1900,
+        "typ": 2200,
+        "max": 2500,
+        "unit": "ohm"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "Q1 is off with no gate drive, so the meter sees R13, 2.2 kilohm +/-5 percent (2090 to 2310 ohm). The window 1.9 to 2.5 kilohm covers that tolerance and the leads. Near 0 ohm means the MOSFET drain-source is shorted. Well above 2.5 kilohm means R13 is open.",
+      "contributing_parts": [
+        {
+          "refdes": "R13",
+          "value": "2.2k",
+          "tolerance": "5%",
+          "role": "output load, about 10 mA when the switch is on"
+        },
+        {
+          "refdes": "Q1",
+          "value": "IRF9540",
+          "tolerance": "n/a",
+          "role": "high-side P-channel MOSFET, off during this check"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "Q1"
+          ],
+          "note": "Near 0 ohm. Q1 drain to source is shorted."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "R13"
+          ],
+          "note": "Well above 2.5 kilohm. R13 is open or missing."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "Q1",
+            "R13"
+          ],
+          "note": "Below 1.9 kilohm. Q1 is partly shorted or R13 is the wrong value."
+        }
+      ]
+    },
+    {
+      "id": "rail_24v_in",
+      "stage_id": "input_protection",
+      "sequence": 6,
+      "net_name": "NET_24V_IN",
+      "test_point": "TP1",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 23.9,
+        "typ": 24.0,
+        "max": 24.1,
+        "unit": "V"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "This step checks the bench supply, not the board. The technician sets 24.00 V. The +/-0.10 V window is meter and knob error. Every later limit assumes this reading passed. Do not continue if TP1 is outside 23.90 to 24.10 V.",
+      "contributing_parts": [
+        {
+          "refdes": "J1",
+          "value": "24V_IN",
+          "tolerance": "n/a",
+          "role": "24 V input connector"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "J1"
+          ],
+          "note": "No voltage. Supply is off, current-limited, or the leads are not on J1."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "J1"
+          ],
+          "note": "Supply is set below 24.0 V. Fix the supply before blaming the board."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "J1"
+          ],
+          "note": "Supply is set above 24.1 V. Turn it down. A high input makes every later limit wrong."
+        }
+      ]
+    },
+    {
+      "id": "rail_24v_fused",
+      "stage_id": "input_protection",
+      "sequence": 7,
+      "net_name": "NET_24V_FUSED",
+      "test_point": "TP12",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 23.8,
+        "typ": 23.95,
+        "max": 24.05,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "rail_24v_in"
+      ],
+      "derivation_method": "passive",
+      "derivation_note": "F1 is a 2 A fuse. At the board's few tens of milliamps the drop is well under 50 mV, so TP12 should match TP1 within about 0.1 V. The floor at 23.80 V allows that drop plus the supply window. A reading of 0 V with TP1 still at 24 V means the fuse is open.",
+      "contributing_parts": [
+        {
+          "refdes": "F1",
+          "value": "2A",
+          "tolerance": "n/a",
+          "role": "series fuse"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "F1"
+          ],
+          "note": "TP1 is 24 V and TP12 is 0 V. F1 is open."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "F1",
+            "D1"
+          ],
+          "note": "More than a few tenths below TP1. F1 is damaged, or D1 is clamping and pulling current."
+        }
+      ]
+    },
+    {
+      "id": "rail_24v_prot",
+      "stage_id": "input_protection",
+      "sequence": 8,
+      "net_name": "NET_24V_PROT",
+      "test_point": "TP2",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 23.2,
+        "typ": 23.45,
+        "max": 23.7,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "rail_24v_fused"
+      ],
+      "derivation_method": "spice",
+      "derivation_note": "Bench supply 24.00 V at J1. F1 drops only tens of millivolts. D1 (SMBJ24A) is off at 24 V because its standoff is 24 V and breakdown is higher. D2 is an SS34. At a few tens of milliamps its forward drop is typically about 0.45 to 0.55 V. The datasheet maximum is 0.55 V at 3 A and 25 C; cold parts and higher current drop more, hot light-load parts drop less. The window 23.20 to 23.70 V is 24.00 V minus 0.30 to 0.80 V, covering that spread, the fuse, and a supply within 0.1 V. Typical 23.45 V is the center of the window.",
+      "contributing_parts": [
+        {
+          "refdes": "D2",
+          "value": "SS34",
+          "tolerance": "n/a",
+          "role": "series Schottky drop"
+        },
+        {
+          "refdes": "F1",
+          "value": "2A",
+          "tolerance": "n/a",
+          "role": "small series drop"
+        },
+        {
+          "refdes": "D1",
+          "value": "SMBJ24A",
+          "tolerance": "n/a",
+          "role": "TVS, off at 24 V DC"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "D2",
+            "C1",
+            "F1"
+          ],
+          "note": "Open D2, open F1, or a shorted C1 pulling the rail down."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "D2",
+            "C1",
+            "U1"
+          ],
+          "note": "Drop larger than 0.8 V. D2 is high-Vf or a downstream short is loading the rail."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "input_protection",
+          "suspect_parts": [
+            "D2"
+          ],
+          "note": "Reading near 24 V. D2 is shorted, so there is no Schottky drop."
+        }
+      ]
+    },
+    {
+      "id": "rail_5v",
+      "stage_id": "primary_buck",
+      "sequence": 9,
+      "net_name": "NET_5V_RAIL",
+      "test_point": "TP3",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 4.85,
+        "typ": 5.0,
+        "max": 5.15,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "rail_24v_prot"
+      ],
+      "derivation_method": "block_rule",
+      "derivation_note": "TI LM2596-5.0 is specified 4.800 to 5.200 V (+/-4 percent) from 0.2 A to 3 A. This bench window is tighter: 4.85 to 5.15 V. R7 is 47 ohm and draws about 100 mA, a little under the 0.2 A datasheet floor, so the part may run discontinuous and sit slightly high. 5.15 V is the fail point. Above that, suspect an open feedback pin. Typical is the 5.00 V nominal. The protected 24 V rail is far above the buck's minimum input, so line dropout is not the limit.",
+      "contributing_parts": [
+        {
+          "refdes": "U1",
+          "value": "LM2596S-5.0",
+          "tolerance": "n/a",
+          "role": "fixed 5 V buck"
+        },
+        {
+          "refdes": "L1",
+          "value": "33uH",
+          "tolerance": "20%",
+          "role": "buck inductor"
+        },
+        {
+          "refdes": "D3",
+          "value": "1N5822",
+          "tolerance": "n/a",
+          "role": "catch diode"
+        },
+        {
+          "refdes": "C5",
+          "value": "220uF",
+          "tolerance": "20%",
+          "role": "output capacitor"
+        },
+        {
+          "refdes": "R7",
+          "value": "47",
+          "tolerance": "5%",
+          "role": "preload"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "primary_buck",
+          "suspect_parts": [
+            "U1",
+            "L1",
+            "C5"
+          ],
+          "note": "No 5 V. Also check that TP2 is still about 23.5 V. Then suspect U1, an open L1, or a shorted C5."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "primary_buck",
+          "suspect_parts": [
+            "U1",
+            "U2",
+            "C5"
+          ],
+          "note": "Under 4.85 V. U1 is out of regulation, C5 is leaky, or the LDO is overloading the rail."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "primary_buck",
+          "suspect_parts": [
+            "U1"
+          ],
+          "note": "Above 5.15 V. The feedback pin of U1 is likely open, so the switch runs full on."
+        }
+      ]
+    },
+    {
+      "id": "rail_5v_ripple",
+      "stage_id": "primary_buck",
+      "sequence": 10,
+      "net_name": "NET_5V_RAIL",
+      "test_point": "TP3",
+      "measurement_type": "ripple",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 0,
+        "typ": 30,
+        "max": 50,
+        "unit": "mVpp"
+      },
+      "upstream_nodes": [
+        "rail_5v"
+      ],
+      "derivation_method": "spice",
+      "derivation_note": "The LM2596 switches at 150 kHz. Inductor ripple current is about Vout*(Vin-Vout)/(Vin*f*L). At 23.5 V and 33 uH that is about 0.80 A. L1 is +/-20 percent, so the worst inductance is 26.4 uH and the ripple current approaches 1 A. C5 ESR is taken as 30 milliohm typical and 45 milliohm worst, which gives about 30 mV typical and stays under 50 mV peak to peak including the switching spikes. A smaller reading is a pass. The 50 mV ceiling is the fail.",
+      "contributing_parts": [
+        {
+          "refdes": "L1",
+          "value": "33uH",
+          "tolerance": "20%",
+          "role": "sets the ripple current"
+        },
+        {
+          "refdes": "C5",
+          "value": "220uF",
+          "tolerance": "20%",
+          "role": "ESR sets the ripple voltage"
+        },
+        {
+          "refdes": "U1",
+          "value": "LM2596S-5.0",
+          "tolerance": "n/a",
+          "role": "150 kHz switch"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "high",
+          "suspect_stage": "primary_buck",
+          "suspect_parts": [
+            "C5",
+            "L1",
+            "U1"
+          ],
+          "note": "Ripple above 50 mV peak to peak. C5 has high ESR, L1 is the wrong value, or U1 is unstable."
+        }
+      ]
+    },
+    {
+      "id": "rail_3v3",
+      "stage_id": "logic_ldo",
+      "sequence": 11,
+      "net_name": "NET_3V3_RAIL",
+      "test_point": "TP4",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 3.2,
+        "typ": 3.3,
+        "max": 3.4,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "rail_5v"
+      ],
+      "derivation_method": "block_rule",
+      "derivation_note": "AMS1117-3.3 is typically 3.300 V. Vendor limits are about +/-1 percent at 25 C (roughly 3.267 to 3.333 V) and closer to +/-2 percent over line, load, and temperature (roughly 3.235 to 3.365 V). Dropout is about 1.1 V. The lowest 5 V rail, 4.85 V, still leaves 1.45 V above a 3.40 V reading, so the LDO stays in regulation across the buck window. The technician window 3.20 to 3.40 V adds meter error around that band. R8 draws about 10 mA, the usual test current.",
+      "contributing_parts": [
+        {
+          "refdes": "U2",
+          "value": "AMS1117-3.3",
+          "tolerance": "n/a",
+          "role": "3.3 V LDO"
+        },
+        {
+          "refdes": "C8",
+          "value": "22uF",
+          "tolerance": "20%",
+          "role": "output capacitor required for stability"
+        },
+        {
+          "refdes": "R8",
+          "value": "330",
+          "tolerance": "1%",
+          "role": "10 mA load"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "logic_ldo",
+          "suspect_parts": [
+            "U2",
+            "C8"
+          ],
+          "note": "No 3.3 V. Check TP3 first. If 5 V is good, U2 has failed or C8 is shorted."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "logic_ldo",
+          "suspect_parts": [
+            "U2",
+            "U1"
+          ],
+          "note": "Under 3.20 V. U2 is out of regulation, or the 5 V rail is low and the LDO has dropped out."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "logic_ldo",
+          "suspect_parts": [
+            "U2"
+          ],
+          "note": "Above 3.40 V, often near 5 V. U2 is shorted from input to output."
+        }
+      ]
+    },
+    {
+      "id": "sens_0",
+      "stage_id": "sensor_conditioning",
+      "sequence": 12,
+      "net_name": "NET_SENSOR_IN",
+      "test_point": "TP5",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 0.0,
+        "typ": 0.0,
+        "max": 0.05,
+        "unit": "V"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "The technician sets the sensor supply to 0 V, or leaves J3 open with no source. R5 holds the divider at ground, so TP5 should read about 0 V. The 50 mV ceiling is meter offset and leftover charge, not a board tolerance.",
+      "contributing_parts": [
+        {
+          "refdes": "J3",
+          "value": "SENSOR_IN",
+          "tolerance": "n/a",
+          "role": "0 to 10 V sensor connector"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "J3"
+          ],
+          "note": "TP5 is not near 0 V. The sensor source is still on, or a lead is on the wrong pin."
+        }
+      ]
+    },
+    {
+      "id": "div_0",
+      "stage_id": "sensor_conditioning",
+      "sequence": 13,
+      "net_name": "NET_DIV_MID",
+      "test_point": "TP6",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 0.0,
+        "typ": 0.0,
+        "max": 0.02,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "sens_0"
+      ],
+      "derivation_method": "passive",
+      "derivation_note": "With 0 V at the top of R4, the divider output is 0 V. R4 and R5 are 1 percent but a ratio of zero stays zero. The 20 mV ceiling is meter offset. A high reading means R5 is open and the node is floating, or the sensor input is not actually 0 V.",
+      "contributing_parts": [
+        {
+          "refdes": "R4",
+          "value": "22k",
+          "tolerance": "1%",
+          "role": "divider top"
+        },
+        {
+          "refdes": "R5",
+          "value": "10k",
+          "tolerance": "1%",
+          "role": "divider bottom"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R5",
+            "J3"
+          ],
+          "note": "Divider midpoint is up with the sensor at 0 V. R5 is open, or TP5 is not really 0 V."
+        }
+      ]
+    },
+    {
+      "id": "adc_0",
+      "stage_id": "sensor_conditioning",
+      "sequence": 14,
+      "net_name": "NET_ADC_CH0",
+      "test_point": "TP7",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 0.0,
+        "typ": 0.01,
+        "max": 0.05,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "div_0"
+      ],
+      "derivation_method": "spice",
+      "derivation_note": "The divider is at 0 V. U3A is a follower. An LM358 cannot swing all the way to the negative rail; the low output is typically a few millivolts to about 20 mV. The window 0.00 to 0.05 V covers that VOL and the meter. Typical 0.01 V is a healthy part. The 5 V rail must be up or the op-amp has no supply.",
+      "contributing_parts": [
+        {
+          "refdes": "U3",
+          "value": "LM358",
+          "tolerance": "n/a",
+          "role": "follower, output low is a few tens of millivolts"
+        },
+        {
+          "refdes": "R4",
+          "value": "22k",
+          "tolerance": "1%",
+          "role": "divider top"
+        },
+        {
+          "refdes": "R5",
+          "value": "10k",
+          "tolerance": "1%",
+          "role": "divider bottom"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "U3",
+            "R5"
+          ],
+          "note": "Well above 50 mV with the sensor at 0 V. U3A is not following, or the divider is not at ground."
+        }
+      ]
+    },
+    {
+      "id": "sens_5",
+      "stage_id": "sensor_conditioning",
+      "sequence": 15,
+      "net_name": "NET_SENSOR_IN",
+      "test_point": "TP5",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 5.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 4.95,
+        "typ": 5.0,
+        "max": 5.05,
+        "unit": "V"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "The technician sets the sensor source to 5.00 V and confirms it on TP5 before reading the divider. The +/-0.05 V window is the source and the meter. The 1.53 to 1.60 V ADC limit below assumes this reading passed.",
+      "contributing_parts": [
+        {
+          "refdes": "J3",
+          "value": "SENSOR_IN",
+          "tolerance": "n/a",
+          "role": "sensor input set to 5 V"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "low",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "J3"
+          ],
+          "note": "Sensor source is below 4.95 V. Fix it before reading TP6 or TP7."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "J3"
+          ],
+          "note": "Sensor source is above 5.05 V. Fix it before reading TP6 or TP7."
+        },
+        {
+          "condition": "zero",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "J3"
+          ],
+          "note": "No sensor voltage. The source is off or the lead is not on J3 pin 1."
+        }
+      ]
+    },
+    {
+      "id": "div_5",
+      "stage_id": "sensor_conditioning",
+      "sequence": 16,
+      "net_name": "NET_DIV_MID",
+      "test_point": "TP6",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 5.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 1.54,
+        "typ": 1.56,
+        "max": 1.59,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "sens_5"
+      ],
+      "derivation_method": "passive",
+      "derivation_note": "k = R5/(R4+R5) = 10/32 = 0.3125, so 5.000 V gives 1.5625 V. R4 and R5 are 1 percent. Worst case k_max = 10.10/(21.78+10.10) = 0.31681 (1.584 V) and k_min = 9.90/(22.22+9.90) = 0.30822 (1.541 V). Rounded technician limits for the divider alone, before op-amp offset, are 1.54 to 1.59 V. Typical 1.56 V.",
+      "contributing_parts": [
+        {
+          "refdes": "R4",
+          "value": "22k",
+          "tolerance": "1%",
+          "role": "divider top, 1 percent"
+        },
+        {
+          "refdes": "R5",
+          "value": "10k",
+          "tolerance": "1%",
+          "role": "divider bottom, 1 percent"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R4",
+            "R5"
+          ],
+          "note": "Divider is 0 V while TP5 is 5 V. R4 is open or R5 is shorted."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R4",
+            "R5"
+          ],
+          "note": "Below 1.54 V. The ratio is low: R4 high, R5 low, or TP5 was not really 5 V."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R5",
+            "R4"
+          ],
+          "note": "Above 1.59 V. R5 may be open, which lets the midpoint rise toward the sensor."
+        }
+      ]
+    },
+    {
+      "id": "adc_5",
+      "stage_id": "sensor_conditioning",
+      "sequence": 17,
+      "net_name": "NET_ADC_CH0",
+      "test_point": "TP7",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 5.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 1.53,
+        "typ": 1.56,
+        "max": 1.6,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "div_5"
+      ],
+      "derivation_method": "spice",
+      "derivation_note": "Ideal follower output is the divider voltage, 1.5625 V at 5.000 V in. The 1 percent resistor stack is 1.541 to 1.584 V. LM358 offset is 7 mV maximum, so the buffered node stacks to about 1.534 to 1.591 V. The test window 1.53 to 1.60 V is the +/-2.5 percent band around 1.5625 V (1.523 to 1.602) and contains that stack plus a few tens of millivolts of meter error. U3A is inside its swing on a 5 V supply.",
+      "contributing_parts": [
+        {
+          "refdes": "U3",
+          "value": "LM358",
+          "tolerance": "n/a",
+          "role": "voltage follower, 7 mV max offset"
+        },
+        {
+          "refdes": "R4",
+          "value": "22k",
+          "tolerance": "1%",
+          "role": "divider top"
+        },
+        {
+          "refdes": "R5",
+          "value": "10k",
+          "tolerance": "1%",
+          "role": "divider bottom"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "U3",
+            "R4"
+          ],
+          "note": "TP6 has the divider voltage but TP7 is 0 V. U3A is dead or has no 5 V supply."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R4",
+            "R5",
+            "U3"
+          ],
+          "note": "Below 1.53 V. Check TP6. If TP6 is also low, the divider ratio is wrong. If TP6 is good, U3A is not following."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R5",
+            "U3"
+          ],
+          "note": "Above 1.60 V. Check TP6. A high divider points at R5. A good divider and a high output points at U3A."
+        }
+      ]
+    },
+    {
+      "id": "sens_10",
+      "stage_id": "sensor_conditioning",
+      "sequence": 18,
+      "net_name": "NET_SENSOR_IN",
+      "test_point": "TP5",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 10.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 9.9,
+        "typ": 10.0,
+        "max": 10.1,
+        "unit": "V"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "Full-scale sensor check. The technician sets 10.00 V. The +/-0.10 V window is the source and the meter. The nominal ADC full scale of 3.13 V assumes this reading passed.",
+      "contributing_parts": [
+        {
+          "refdes": "J3",
+          "value": "SENSOR_IN",
+          "tolerance": "n/a",
+          "role": "sensor input set to 10 V"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "low",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "J3"
+          ],
+          "note": "Sensor source is below 9.90 V."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "J3"
+          ],
+          "note": "Sensor source is above 10.10 V. The op-amp output swing gets tight above 10 V."
+        },
+        {
+          "condition": "zero",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "J3"
+          ],
+          "note": "No sensor voltage on J3."
+        }
+      ]
+    },
+    {
+      "id": "div_10",
+      "stage_id": "sensor_conditioning",
+      "sequence": 19,
+      "net_name": "NET_DIV_MID",
+      "test_point": "TP6",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 10.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 3.08,
+        "typ": 3.13,
+        "max": 3.17,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "sens_10"
+      ],
+      "derivation_method": "passive",
+      "derivation_note": "At 10.000 V the ideal divider is 3.125 V. The 1 percent extremes are k_min*10 = 3.082 V and k_max*10 = 3.168 V. Rounded limits 3.08 to 3.17 V, typical 3.13 V. This is the resistor stack only, before LM358 offset.",
+      "contributing_parts": [
+        {
+          "refdes": "R4",
+          "value": "22k",
+          "tolerance": "1%",
+          "role": "divider top"
+        },
+        {
+          "refdes": "R5",
+          "value": "10k",
+          "tolerance": "1%",
+          "role": "divider bottom"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R4",
+            "R5"
+          ],
+          "note": "Midpoint is 0 V while TP5 is 10 V. R4 is open or R5 is shorted."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R4",
+            "R5"
+          ],
+          "note": "Below 3.08 V. Ratio is low."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R5"
+          ],
+          "note": "Above 3.17 V. R5 is high or open."
+        }
+      ]
+    },
+    {
+      "id": "adc_10",
+      "stage_id": "sensor_conditioning",
+      "sequence": 20,
+      "net_name": "NET_ADC_CH0",
+      "test_point": "TP7",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 10.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 3.05,
+        "typ": 3.13,
+        "max": 3.2,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "div_10"
+      ],
+      "derivation_method": "spice",
+      "derivation_note": "Nominal full scale is 3.125 V, called 3.13 V on the sheet. +/-2.5 percent is 3.047 to 3.203 V, recorded as 3.05 to 3.20 V. The 1 percent resistor stack alone is 3.082 to 3.168 V, and 7 mV of LM358 offset still sits inside that band. LM358 high output is about VCC-1.5 V. At the minimum 4.85 V rail that is about 3.35 V, so 3.20 V is still inside the swing. If the 5 V rail is low and TP7 clips, fix the buck before blaming the divider.",
+      "contributing_parts": [
+        {
+          "refdes": "U3",
+          "value": "LM358",
+          "tolerance": "n/a",
+          "role": "follower, must still be inside its output swing"
+        },
+        {
+          "refdes": "R4",
+          "value": "22k",
+          "tolerance": "1%",
+          "role": "divider top"
+        },
+        {
+          "refdes": "R5",
+          "value": "10k",
+          "tolerance": "1%",
+          "role": "divider bottom"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "U3",
+            "R4"
+          ],
+          "note": "TP7 is 0 V while the sensor is 10 V. U3A or R4 has failed."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R4",
+            "U3",
+            "U1"
+          ],
+          "note": "Below 3.05 V. Check TP6 and the 5 V rail. A low rail makes the LM358 clip."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "sensor_conditioning",
+          "suspect_parts": [
+            "R5",
+            "U3"
+          ],
+          "note": "Above 3.20 V. Divider ratio high, or U3A is not following."
+        }
+      ]
+    },
+    {
+      "id": "mcu_low",
+      "stage_id": "isolated_output",
+      "sequence": 21,
+      "net_name": "NET_MCU_DO1",
+      "test_point": "TP8",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 0.0,
+        "typ": 0.0,
+        "max": 0.4,
+        "unit": "V"
+      },
+      "upstream_nodes": [],
+      "derivation_method": "passive",
+      "derivation_note": "The output-off test needs the MCU pin low. With no jumper and no second supply, R6 and the LED do not pull TP8 up by themselves because the LED has no source. TP8 should sit near 0 V. The 0.40 V ceiling is a logic-low level, so a floating or half-driven pin fails before the MOSFET is blamed.",
+      "contributing_parts": [
+        {
+          "refdes": "J4",
+          "value": "MCU_DO",
+          "tolerance": "n/a",
+          "role": "MCU logic input, held low"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "high",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "J4"
+          ],
+          "note": "TP8 is above 0.40 V while it should be off. Remove the jumper or turn the second supply off."
+        }
+      ]
+    },
+    {
+      "id": "out_off",
+      "stage_id": "isolated_output",
+      "sequence": 22,
+      "net_name": "NET_OUT_24V",
+      "test_point": "TP9",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "low"
+      },
+      "expected": {
+        "min": 0.0,
+        "typ": 0.0,
+        "max": 0.1,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "mcu_low",
+        "rail_24v_prot"
+      ],
+      "derivation_method": "block_rule",
+      "derivation_note": "MCU low, so the PC817 LED is off and the phototransistor is off. R11 pulls the IRF9540 gate up to the source, Vgs is 0 V, and the MOSFET is off. R13 pulls the output to ground. MOSFET leakage of a few microamps in 2.2 kilohm is only millivolts. The limit is 0.00 to 0.10 V.",
+      "contributing_parts": [
+        {
+          "refdes": "Q1",
+          "value": "IRF9540",
+          "tolerance": "n/a",
+          "role": "P-channel switch, held off by R11"
+        },
+        {
+          "refdes": "U4",
+          "value": "PC817",
+          "tolerance": "n/a",
+          "role": "optocoupler, LED off"
+        },
+        {
+          "refdes": "R11",
+          "value": "100k",
+          "tolerance": "1%",
+          "role": "gate-source pull-up"
+        },
+        {
+          "refdes": "R13",
+          "value": "2.2k",
+          "tolerance": "5%",
+          "role": "pulls the output to ground"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "high",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "Q1",
+            "U4",
+            "R11"
+          ],
+          "note": "Output is up while the MCU pin is low. Q1 is shorted, U4 is shorted, or R11 is open and the gate is floating on."
+        }
+      ]
+    },
+    {
+      "id": "mcu_high",
+      "stage_id": "isolated_output",
+      "sequence": 23,
+      "net_name": "NET_MCU_DO1",
+      "test_point": "TP8",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "high"
+      },
+      "expected": {
+        "min": 3.0,
+        "typ": 3.3,
+        "max": 3.5,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "rail_3v3"
+      ],
+      "derivation_method": "passive",
+      "derivation_note": "Drive the pin from the 3.3 V rail with a jumper from TP4 to TP8, or from a second bench channel set to 3.30 V. A jumper follows the LDO window, about 3.20 to 3.40 V. The recorded window 3.00 to 3.50 V accepts either method. R6 then puts about (3.3-1.2)/220 = 9.5 mA through the PC817 LED. Below 3.00 V the LED current falls off and the MOSFET may not turn fully on.",
+      "contributing_parts": [
+        {
+          "refdes": "J4",
+          "value": "MCU_DO",
+          "tolerance": "n/a",
+          "role": "logic input"
+        },
+        {
+          "refdes": "R6",
+          "value": "220",
+          "tolerance": "1%",
+          "role": "LED series resistor, about 9 mA at 3.3 V"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "J4"
+          ],
+          "note": "TP8 is still 0 V. The jumper is missing or the second supply is off."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "J4",
+            "U2"
+          ],
+          "note": "Under 3.00 V. The jumper is not on TP4, or the 3.3 V rail itself is low."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "J4"
+          ],
+          "note": "Above 3.50 V. The second supply is set too high for a 3.3 V logic input."
+        }
+      ]
+    },
+    {
+      "id": "out_on",
+      "stage_id": "isolated_output",
+      "sequence": 24,
+      "net_name": "NET_OUT_24V",
+      "test_point": "TP9",
+      "measurement_type": "dc_voltage",
+      "stimulus": {
+        "power_applied": true,
+        "input_voltage_v": 24.0,
+        "sensor_input_v": 0.0,
+        "mcu_output": "high"
+      },
+      "expected": {
+        "min": 23.1,
+        "typ": 23.4,
+        "max": 23.7,
+        "unit": "V"
+      },
+      "upstream_nodes": [
+        "mcu_high",
+        "rail_24v_prot"
+      ],
+      "derivation_method": "block_rule",
+      "derivation_note": "With the LED on at about 9 mA, even the minimum 50 percent CTR of a PC817 sinks enough current through R12 (10 kilohm) to bias D4. The 12 V zener holds Vgs near -12 V, inside the IRF9540 +/-20 V gate limit and well past threshold. Rds(on) is 0.20 ohm max. R13 is 2.2 kilohm, so the load is about 10 mA and the MOSFET drop is a few millivolts. The output follows NET_24V_PROT. Typical 23.40 V is 24.00 V minus about 0.55 V of Schottky drop and a small connector drop. The window 23.10 to 23.70 V tracks the protected rail with 0.10 V of extra low-side margin. A reading near 24.0 V means D2 is shorted.",
+      "contributing_parts": [
+        {
+          "refdes": "U4",
+          "value": "PC817",
+          "tolerance": "n/a",
+          "role": "optocoupler"
+        },
+        {
+          "refdes": "Q1",
+          "value": "IRF9540",
+          "tolerance": "n/a",
+          "role": "high-side MOSFET, on"
+        },
+        {
+          "refdes": "R6",
+          "value": "220",
+          "tolerance": "1%",
+          "role": "LED current"
+        },
+        {
+          "refdes": "R12",
+          "value": "10k",
+          "tolerance": "1%",
+          "role": "gate pull-down"
+        },
+        {
+          "refdes": "D4",
+          "value": "12V",
+          "tolerance": "5%",
+          "role": "Vgs clamp, about -12 V"
+        },
+        {
+          "refdes": "R13",
+          "value": "2.2k",
+          "tolerance": "5%",
+          "role": "10 mA load"
+        }
+      ],
+      "fault_signatures": [
+        {
+          "condition": "zero",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "U4",
+            "R6",
+            "Q1",
+            "J4"
+          ],
+          "note": "Output stays at 0 V while TP8 is high. LED resistor, optocoupler, or MOSFET is open, or the gate is not being pulled down."
+        },
+        {
+          "condition": "low",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "Q1",
+            "D2",
+            "U4"
+          ],
+          "note": "On, but below 23.10 V. The protected rail may be low, or Q1 is not fully enhanced."
+        },
+        {
+          "condition": "high",
+          "suspect_stage": "isolated_output",
+          "suspect_parts": [
+            "D2"
+          ],
+          "note": "Above 23.70 V, near 24 V. The series Schottky D2 is shorted, so the output sits on the raw input."
+        }
+      ]
+    }
+  ]
+}

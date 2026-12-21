@@ -1,0 +1,8975 @@
+(
+  kicad_sch
+  (version 20260306)
+  (generator "testgen-standin")
+  (generator_version "0.1.0")
+  (uuid "79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e")
+  (paper "A2")
+  (
+    lib_symbols
+    (
+      symbol
+      "testgen:R"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "R"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "R"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "R"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "R_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "R_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:C"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "C_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "C_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:CP"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "C"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "CP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "CP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "CP_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "CP_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "+" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "-" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:L"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "L"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "L"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "L"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "L_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 1.27)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "L_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:D"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "D_0_1"
+        (
+          rectangle
+          (start -2.54 -2.54)
+          (end 2.54 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "D_1_1"
+        (
+          pin
+          passive
+          line
+          (at -5.08 0.00 0)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 5.08 0.00 180)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:J"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "J"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "J"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "J"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "J_0_1"
+        (
+          rectangle
+          (start -3.81 -5.08)
+          (end 3.81 5.08)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "J_1_1"
+        (
+          pin
+          passive
+          line
+          (at 6.35 2.54 180)
+          (length 2.54)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 6.35 -2.54 180)
+          (length 2.54)
+          (name "2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:TP"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "TP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "TP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "TP"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "TP_0_1"
+        (
+          rectangle
+          (start -2.54 -2.54)
+          (end 2.54 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "TP_1_1"
+        (
+          pin
+          passive
+          line
+          (at 0.00 0.00 0)
+          (length 0.00)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:GND"
+      (power)
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254) (hide yes))
+      (exclude_from_sim no)
+      (in_bom no)
+      (on_board no)
+      (in_pos_files no)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "#PWR"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "GND"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "GND"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "GND_0_1"
+        (
+          rectangle
+          (start -2.54 -1.27)
+          (end 2.54 0.00)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "GND_1_1"
+        (
+          pin
+          power_in
+          line
+          (at 0.00 0.00 270)
+          (length 0.00)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:Q_PMOS"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "Q"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "Q_PMOS"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "Q_PMOS"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "Q_PMOS_0_1"
+        (
+          rectangle
+          (start -3.81 -6.35)
+          (end 3.81 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "Q_PMOS_1_1"
+        (
+          pin
+          input
+          line
+          (at -10.16 0.00 0)
+          (length 2.54)
+          (name "G" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 10.16 270)
+          (length 2.54)
+          (name "D" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 -10.16 90)
+          (length 2.54)
+          (name "S" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:SY21195"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "SY21195"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "SY21195"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "SY21195_0_1"
+        (
+          rectangle
+          (start -10.16 -10.16)
+          (end 10.16 10.16)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "SY21195_1_1"
+        (
+          pin
+          input
+          line
+          (at -15.24 5.08 0)
+          (length 2.54)
+          (name "FB" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at -15.24 -2.54 0)
+          (length 2.54)
+          (name "EN" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 0.00 -12.70 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 15.24 7.62 180)
+          (length 2.54)
+          (name "IN" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 15.24 0.00 180)
+          (length 2.54)
+          (name "LX" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 15.24 -7.62 180)
+          (length 2.54)
+          (name "BS" (effects (font (size 1.27 1.27))))
+          (number "6" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:EG800K"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "EG800K"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "EG800K"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "EG800K_0_1"
+        (
+          rectangle
+          (start -15.24 -27.94)
+          (end 15.24 25.40)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "EG800K_1_1"
+        (
+          pin
+          power_in
+          line
+          (at -17.78 12.70 0)
+          (length 2.54)
+          (name "VBAT" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at -17.78 7.62 0)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_out
+          line
+          (at 17.78 12.70 180)
+          (length 2.54)
+          (name "VDD_EXT" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at -17.78 2.54 0)
+          (length 2.54)
+          (name "RESET" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at -17.78 -2.54 0)
+          (length 2.54)
+          (name "MAIN_TXD" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at -17.78 -7.62 0)
+          (length 2.54)
+          (name "MAIN_RXD" (effects (font (size 1.27 1.27))))
+          (number "6" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 17.78 7.62 180)
+          (length 2.54)
+          (name "MAIN_RTS" (effects (font (size 1.27 1.27))))
+          (number "7" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 17.78 2.54 180)
+          (length 2.54)
+          (name "MAIN_CTS" (effects (font (size 1.27 1.27))))
+          (number "8" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 17.78 -2.54 180)
+          (length 2.54)
+          (name "I2C_SDA" (effects (font (size 1.27 1.27))))
+          (number "9" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 17.78 -7.62 180)
+          (length 2.54)
+          (name "I2C_SCL" (effects (font (size 1.27 1.27))))
+          (number "10" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at 17.78 -12.70 180)
+          (length 2.54)
+          (name "ADC0" (effects (font (size 1.27 1.27))))
+          (number "11" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          output
+          line
+          (at -17.78 -12.70 0)
+          (length 2.54)
+          (name "NET_STATUS" (effects (font (size 1.27 1.27))))
+          (number "12" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at -17.78 -17.78 0)
+          (length 2.54)
+          (name "USB_BOOT" (effects (font (size 1.27 1.27))))
+          (number "13" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at -17.78 17.78 0)
+          (length 2.54)
+          (name "MAIN_DTR" (effects (font (size 1.27 1.27))))
+          (number "14" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 17.78 17.78 180)
+          (length 2.54)
+          (name "MAIN_RI" (effects (font (size 1.27 1.27))))
+          (number "15" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at -17.78 22.86 0)
+          (length 2.54)
+          (name "MAIN_DCD" (effects (font (size 1.27 1.27))))
+          (number "16" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 17.78 22.86 180)
+          (length 2.54)
+          (name "AUX_TXD" (effects (font (size 1.27 1.27))))
+          (number "17" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at -17.78 -22.86 0)
+          (length 2.54)
+          (name "AUX_RXD" (effects (font (size 1.27 1.27))))
+          (number "18" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 17.78 -22.86 180)
+          (length 2.54)
+          (name "DBG_TXD" (effects (font (size 1.27 1.27))))
+          (number "19" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 20.32 270)
+          (length 2.54)
+          (name "DBG_RXD" (effects (font (size 1.27 1.27))))
+          (number "20" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 -25.40 90)
+          (length 2.54)
+          (name "ADC1" (effects (font (size 1.27 1.27))))
+          (number "21" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:BC817"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "Q"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "BC817"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "BC817"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "BC817_0_1"
+        (
+          rectangle
+          (start -3.81 -6.35)
+          (end 3.81 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "BC817_1_1"
+        (
+          pin
+          input
+          line
+          (at -10.16 0.00 0)
+          (length 2.54)
+          (name "B" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 10.16 270)
+          (length 2.54)
+          (name "C" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 0.00 -10.16 90)
+          (length 2.54)
+          (name "E" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:LED"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "D"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "LED"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "LED"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "LED_0_1"
+        (
+          rectangle
+          (start -3.81 -2.54)
+          (end 3.81 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "LED_1_1"
+        (
+          pin
+          passive
+          line
+          (at -7.62 0.00 0)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          passive
+          line
+          (at 7.62 0.00 180)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:LDO3"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "LDO3"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "LDO3"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "LDO3_0_1"
+        (
+          rectangle
+          (start -6.35 -6.35)
+          (end 6.35 6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "LDO3_1_1"
+        (
+          pin
+          power_in
+          line
+          (at -10.16 0.00 0)
+          (length 2.54)
+          (name "IN" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_out
+          line
+          (at 10.16 0.00 180)
+          (length 2.54)
+          (name "OUT" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 0.00 -10.16 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+    (
+      symbol
+      "testgen:TXB0108"
+      (pin_numbers (hide no))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (
+        property
+        "Reference"
+        "U"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Value"
+        "TXB0108"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        property
+        "Description"
+        "TXB0108"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27)))
+      )
+      (
+        symbol
+        "TXB0108_0_1"
+        (
+          rectangle
+          (start -7.62 -7.62)
+          (end 7.62 7.62)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (
+        symbol
+        "TXB0108_1_1"
+        (
+          pin
+          power_in
+          line
+          (at -12.70 5.08 0)
+          (length 2.54)
+          (name "VCCA" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 12.70 5.08 180)
+          (length 2.54)
+          (name "VCCB" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          power_in
+          line
+          (at 0.00 -10.16 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+        (
+          pin
+          input
+          line
+          (at -12.70 -5.08 0)
+          (length 2.54)
+          (name "OE" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (embedded_fonts no)
+    )
+  )
+  (
+    wire
+    (pts (xy 31.75 200.66) (xy 38.10 200.66))
+    (stroke (width 0) (type default))
+    (uuid "953e2462-25fb-5044-858c-c96a449eb040")
+  )
+  (
+    label
+    "NET_VIN"
+    (at 38.10 200.66 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1842545a-a432-594d-a37c-c615e71aeeca")
+  )
+  (
+    wire
+    (pts (xy 31.75 205.74) (xy 38.10 205.74))
+    (stroke (width 0) (type default))
+    (uuid "c9fc1714-30b7-5628-918c-4676d7de4935")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 38.10 205.74 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "79e1b304-e47e-5599-ab00-d53482743cb1")
+    (
+      property
+      "Reference"
+      "#PWR02"
+      (at 38.10 213.36 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND_1"
+      (at 38.10 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 38.10 205.74 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 38.10 205.74 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 38.10 205.74 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 38.10 205.74 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "bd5f6ac9-2d41-50c1-aaa5-963a5af611b4"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR02") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 88.90 185.42) (xy 88.90 179.07))
+    (stroke (width 0) (type default))
+    (uuid "f392514f-9639-5b42-acad-774b7de1949c")
+  )
+  (
+    label
+    "NET_VIN"
+    (at 88.90 179.07 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "eea5fb26-bbf4-5f99-b058-62b6072f7b2b")
+  )
+  (
+    wire
+    (pts (xy 88.90 195.58) (xy 88.90 201.93))
+    (stroke (width 0) (type default))
+    (uuid "e7bb8b95-af0d-5eab-a7c1-9652720a6b2e")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 88.90 201.93 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "03d0b717-81fd-5989-bf2a-e9b00592b5dd")
+    (
+      property
+      "Reference"
+      "#PWR04"
+      (at 88.90 209.55 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 88.90 194.31 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 88.90 201.93 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 88.90 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 88.90 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 88.90 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "d439a012-c11e-5f9d-9fec-dfb1aa2f7029"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR04") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 114.30 185.42) (xy 114.30 179.07))
+    (stroke (width 0) (type default))
+    (uuid "72b2de46-ad1d-51f4-8ecc-7dbd0a387601")
+  )
+  (
+    label
+    "NET_VIN"
+    (at 114.30 179.07 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "03fed9d9-6e0d-56b4-b329-6c204b978e31")
+  )
+  (
+    wire
+    (pts (xy 114.30 195.58) (xy 114.30 201.93))
+    (stroke (width 0) (type default))
+    (uuid "a80bf734-8057-5a29-bf80-61827b56a66b")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 114.30 201.93 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "2a4949d5-2052-59ed-ba3d-fc3ac1803f7e")
+    (
+      property
+      "Reference"
+      "#PWR06"
+      (at 114.30 209.55 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 114.30 194.31 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 114.30 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 114.30 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 114.30 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 114.30 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "74d6f422-249b-5f76-86bd-a2fcc8a72e5c"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR06") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 139.70 172.72) (xy 139.70 166.37))
+    (stroke (width 0) (type default))
+    (uuid "95c6fc90-56c6-584d-b1e7-834922130834")
+  )
+  (
+    label
+    "NET_VIN"
+    (at 139.70 166.37 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "45d2160a-ef42-5cc0-876d-a3490104ba4d")
+  )
+  (
+    wire
+    (pts (xy 139.70 182.88) (xy 139.70 189.23))
+    (stroke (width 0) (type default))
+    (uuid "1dcfe8fb-823c-5c27-9435-51fec0b31a30")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 139.70 189.23 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "f224f729-0758-5428-82c1-0a57201568ca")
+    (
+      property
+      "Reference"
+      "#PWR08"
+      (at 139.70 196.85 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 139.70 181.61 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 139.70 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 139.70 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 139.70 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 139.70 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "cbdb6ff0-0798-5d61-afc6-ad66bb8b23dd"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR08") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 165.10 172.72) (xy 165.10 166.37))
+    (stroke (width 0) (type default))
+    (uuid "0ac4e378-78d4-595f-bc82-77c51d27e658")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 165.10 166.37 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "2fe062c9-31f1-556c-aeaa-18949072b372")
+  )
+  (
+    wire
+    (pts (xy 165.10 182.88) (xy 165.10 189.23))
+    (stroke (width 0) (type default))
+    (uuid "28936d30-34e6-5ea1-922f-c198924b9ed5")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 165.10 189.23 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "1756d3df-2d1f-59b6-8fbb-75aa0f5bbc0f")
+    (
+      property
+      "Reference"
+      "#PWR10"
+      (at 165.10 196.85 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 165.10 181.61 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 165.10 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 165.10 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 165.10 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 165.10 189.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "b5b91980-9596-5f7f-bb4b-e471510741b7"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR10") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 213.36 198.12) (xy 207.01 198.12))
+    (stroke (width 0) (type default))
+    (uuid "a8588947-7b55-57ef-ac3d-6d4bf24689ae")
+  )
+  (
+    label
+    "NET_FB"
+    (at 207.01 198.12 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1ad31648-0a95-5e55-8ade-042b51a4a0cf")
+  )
+  (
+    wire
+    (pts (xy 213.36 205.74) (xy 207.01 205.74))
+    (stroke (width 0) (type default))
+    (uuid "7b6ac147-9d84-5ad4-bcf9-13a6b6eeef6e")
+  )
+  (
+    label
+    "NET_VIN"
+    (at 207.01 205.74 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1b49f8f5-c6cf-5813-96af-17d6992db262")
+  )
+  (
+    wire
+    (pts (xy 228.60 215.90) (xy 228.60 222.25))
+    (stroke (width 0) (type default))
+    (uuid "be8f0461-1677-569a-8d85-ff54c96ba164")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 228.60 222.25 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "014a09a5-d63d-5edb-8c58-64b732901b6c")
+    (
+      property
+      "Reference"
+      "#PWR13"
+      (at 228.60 229.87 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 228.60 214.63 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 228.60 222.25 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 228.60 222.25 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 228.60 222.25 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 228.60 222.25 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a36ce778-662b-5517-adca-9bc0f219016a"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR13") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 243.84 195.58) (xy 250.19 195.58))
+    (stroke (width 0) (type default))
+    (uuid "3754f4cf-d40e-5f63-ab89-8f439ebe9f2c")
+  )
+  (
+    label
+    "NET_VIN"
+    (at 250.19 195.58 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "49680d03-c9f2-5e85-8dbb-cf4d2605e2f5")
+  )
+  (
+    wire
+    (pts (xy 243.84 203.20) (xy 250.19 203.20))
+    (stroke (width 0) (type default))
+    (uuid "337b2bd4-5322-58e5-b8d8-49970c55a7c0")
+  )
+  (
+    label
+    "NET_LX"
+    (at 250.19 203.20 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "0a6f4266-df2a-5f9a-bee7-7aeadbb8c67e")
+  )
+  (
+    wire
+    (pts (xy 243.84 210.82) (xy 250.19 210.82))
+    (stroke (width 0) (type default))
+    (uuid "26d2e653-a885-5246-88ca-561f43c5f703")
+  )
+  (
+    label
+    "NET_BS"
+    (at 250.19 210.82 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1db7d4d4-4a37-5cf6-80a7-8c80d53fe7a6")
+  )
+  (
+    wire
+    (pts (xy 299.72 215.90) (xy 293.37 215.90))
+    (stroke (width 0) (type default))
+    (uuid "0ededba7-e8dd-5c82-a38b-356e8df35079")
+  )
+  (
+    label
+    "NET_LX"
+    (at 293.37 215.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1366624d-e61e-5f55-8cf6-91e8e1b13866")
+  )
+  (
+    wire
+    (pts (xy 309.88 215.90) (xy 316.23 215.90))
+    (stroke (width 0) (type default))
+    (uuid "9cdad5f2-546c-560a-b0fc-19b2b384a420")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 316.23 215.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "9347379f-91ef-568b-bd97-e9c218a23242")
+  )
+  (
+    wire
+    (pts (xy 355.60 185.42) (xy 355.60 179.07))
+    (stroke (width 0) (type default))
+    (uuid "9b316896-debb-5b43-8b44-0d98608d8c5a")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 355.60 179.07 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b7775112-5cc7-50ed-865d-7f2872ea15c2")
+  )
+  (
+    wire
+    (pts (xy 355.60 195.58) (xy 355.60 201.93))
+    (stroke (width 0) (type default))
+    (uuid "8c39325b-9f2d-5291-a5b1-7f9c306a3fa0")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 355.60 201.93 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "66e4fcfc-f3fa-5a24-bf2a-1918991c2a61")
+    (
+      property
+      "Reference"
+      "#PWR20"
+      (at 355.60 209.55 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 355.60 194.31 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 355.60 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 355.60 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 355.60 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 355.60 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "6e1da81f-71e2-58f7-8c71-4f3f8cd14cdb"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR20") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 381.00 185.42) (xy 381.00 179.07))
+    (stroke (width 0) (type default))
+    (uuid "4251269e-ecf5-546f-9639-1921b8586ce1")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 381.00 179.07 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "2a93874f-44cf-5f8e-94c5-8f2efdfb5a5e")
+  )
+  (
+    wire
+    (pts (xy 381.00 195.58) (xy 381.00 201.93))
+    (stroke (width 0) (type default))
+    (uuid "f6b87255-6c3c-56a8-823b-6a2afde4fc96")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 381.00 201.93 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "59d12a77-5b69-5f8e-932f-521b0fe49da9")
+    (
+      property
+      "Reference"
+      "#PWR22"
+      (at 381.00 209.55 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 381.00 194.31 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 381.00 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 381.00 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 381.00 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 381.00 201.93 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "7ce619d3-b306-5c98-b892-27728bce6617"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR22") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 274.32 177.80) (xy 267.97 177.80))
+    (stroke (width 0) (type default))
+    (uuid "c0324b5e-3fb4-5906-b350-43707d59af17")
+  )
+  (
+    label
+    "NET_BS"
+    (at 267.97 177.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "ff79520a-bc01-5451-b136-5d8ede85820c")
+  )
+  (
+    wire
+    (pts (xy 284.48 177.80) (xy 290.83 177.80))
+    (stroke (width 0) (type default))
+    (uuid "cbe846aa-72ec-54da-bae5-5c2ded1fb683")
+  )
+  (
+    label
+    "NET_LX"
+    (at 290.83 177.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "cf046e10-e535-5cc7-8fdd-45aad458278f")
+  )
+  (
+    wire
+    (pts (xy 248.92 152.40) (xy 242.57 152.40))
+    (stroke (width 0) (type default))
+    (uuid "a17d5fef-7f04-5d8b-86d6-5cb2ba5285ca")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 242.57 152.40 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "5db41a7c-0e87-5e6f-ad76-689670292746")
+  )
+  (
+    wire
+    (pts (xy 259.08 152.40) (xy 265.43 152.40))
+    (stroke (width 0) (type default))
+    (uuid "037e2d5f-0066-5d0b-8fb9-f2bea06eccbe")
+  )
+  (
+    label
+    "NET_FB"
+    (at 265.43 152.40 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "5dc8b967-4a73-5c4c-990f-c9aaadf97cdc")
+  )
+  (
+    wire
+    (pts (xy 203.20 121.92) (xy 203.20 115.57))
+    (stroke (width 0) (type default))
+    (uuid "9af20145-8c1c-545b-8dd0-b6bb3713688c")
+  )
+  (
+    label
+    "NET_FB"
+    (at 203.20 115.57 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "2e9ef1f2-48ce-5d2b-9d26-4dc41f60aea3")
+  )
+  (
+    wire
+    (pts (xy 203.20 132.08) (xy 203.20 138.43))
+    (stroke (width 0) (type default))
+    (uuid "47dd0c92-12a4-507e-8d3c-c81665188e6b")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 203.20 138.43 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "8c2eaa0f-f8cc-5c83-a191-bb7234382aef")
+    (
+      property
+      "Reference"
+      "#PWR28"
+      (at 203.20 146.05 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 203.20 130.81 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 203.20 138.43 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 203.20 138.43 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 203.20 138.43 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 203.20 138.43 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "9196c5f0-219c-5613-b24b-d1e99b70c789"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR28") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 414.02 215.90) (xy 407.67 215.90))
+    (stroke (width 0) (type default))
+    (uuid "859a4533-7430-5875-bc98-08f9711f81b8")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 407.67 215.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "4a5ab53e-bbf7-5ff2-9598-640f44a4a1b0")
+  )
+  (
+    wire
+    (pts (xy 424.18 215.90) (xy 430.53 215.90))
+    (stroke (width 0) (type default))
+    (uuid "345e4bcb-d8c2-5279-a961-96c3beb15c57")
+  )
+  (
+    label
+    "NET_VBAT_LINK"
+    (at 430.53 215.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "77466a94-f7d2-50af-8f22-cae58fd7c650")
+  )
+  (
+    wire
+    (pts (xy 490.22 177.80) (xy 483.87 177.80))
+    (stroke (width 0) (type default))
+    (uuid "f0f2cf88-d88a-515a-8fef-1188cf5e880a")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 483.87 177.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "ffcc079c-7d73-5613-8fe9-7c1189f81780")
+  )
+  (
+    wire
+    (pts (xy 490.22 182.88) (xy 483.87 182.88))
+    (stroke (width 0) (type default))
+    (uuid "b1f7a8c4-159f-5a00-a902-3508e1d30245")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 483.87 182.88 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "4755e98c-7ef1-5b2e-badf-c653150f3c41")
+    (
+      property
+      "Reference"
+      "#PWR32"
+      (at 483.87 190.50 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 483.87 175.26 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 483.87 182.88 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 483.87 182.88 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 483.87 182.88 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 483.87 182.88 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "340d8639-dcb9-5479-bfaa-2d5fb0c3f2e5"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR32") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 525.78 177.80) (xy 532.13 177.80))
+    (stroke (width 0) (type default))
+    (uuid "2d9d66d8-0d66-59ef-a6bd-87b101be1161")
+  )
+  (
+    label
+    "NET_VDD_EXT"
+    (at 532.13 177.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "6b95a146-c236-5d01-a2f0-dc9a8d6010b3")
+  )
+  (
+    wire
+    (pts (xy 490.22 187.96) (xy 483.87 187.96))
+    (stroke (width 0) (type default))
+    (uuid "0d4ae975-e05b-5292-b146-2cf78b52a644")
+  )
+  (
+    global_label
+    "~{RESET}"
+    (shape input)
+    (at 483.87 187.96 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "42c9bcd0-b789-50a8-99d2-2ab3c958c088")
+  )
+  (
+    wire
+    (pts (xy 490.22 193.04) (xy 483.87 193.04))
+    (stroke (width 0) (type default))
+    (uuid "b05db989-5e7b-540b-8e9f-1ec2435eff4c")
+  )
+  (
+    label
+    "NET_MAIN_TXD"
+    (at 483.87 193.04 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "cff0e6f3-efe9-5183-9856-4cbfbfe83e5e")
+  )
+  (
+    wire
+    (pts (xy 490.22 198.12) (xy 483.87 198.12))
+    (stroke (width 0) (type default))
+    (uuid "c35d70a1-8b6c-578d-979e-b9e4654775e6")
+  )
+  (
+    label
+    "NET_MAIN_RXD"
+    (at 483.87 198.12 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "3179b38f-f441-5cbd-a5c5-b6de92adfd82")
+  )
+  (
+    wire
+    (pts (xy 525.78 182.88) (xy 532.13 182.88))
+    (stroke (width 0) (type default))
+    (uuid "005b32b4-b5b0-5080-bdc4-1d869552a3b9")
+  )
+  (
+    label
+    "NET_MAIN_RTS"
+    (at 532.13 182.88 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "96881214-951c-55ca-889c-7e06103cfb1a")
+  )
+  (
+    wire
+    (pts (xy 525.78 187.96) (xy 532.13 187.96))
+    (stroke (width 0) (type default))
+    (uuid "5ff49112-d546-5942-818c-1ba8fce2d10a")
+  )
+  (
+    label
+    "NET_MAIN_CTS"
+    (at 532.13 187.96 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "59030bd9-b3c1-514a-8827-1c93031be7b5")
+  )
+  (
+    wire
+    (pts (xy 525.78 193.04) (xy 532.13 193.04))
+    (stroke (width 0) (type default))
+    (uuid "1e9b3ab3-23d3-511a-976c-26962cbfc0e9")
+  )
+  (
+    label
+    "NET_I2C_SDA"
+    (at 532.13 193.04 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1717146f-7ec3-53f5-a289-311e579a787d")
+  )
+  (
+    wire
+    (pts (xy 525.78 198.12) (xy 532.13 198.12))
+    (stroke (width 0) (type default))
+    (uuid "89a6768f-e51f-5aca-990b-278cf5a05206")
+  )
+  (
+    label
+    "NET_I2C_SCL"
+    (at 532.13 198.12 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "78b5dcfa-5da0-5b0d-8fad-960496367ada")
+  )
+  (
+    wire
+    (pts (xy 525.78 203.20) (xy 532.13 203.20))
+    (stroke (width 0) (type default))
+    (uuid "a236c2e7-486b-5906-a273-1451da41c473")
+  )
+  (
+    label
+    "NET_ADC0"
+    (at 532.13 203.20 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "74d5c3c4-370b-5382-b8a4-931a18f017ed")
+  )
+  (
+    wire
+    (pts (xy 490.22 203.20) (xy 483.87 203.20))
+    (stroke (width 0) (type default))
+    (uuid "05b5c5be-7ee2-5c0e-b1d1-6c0913f5a580")
+  )
+  (
+    label
+    "NET_STATUS"
+    (at 483.87 203.20 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "327af264-c7ff-5afd-93d9-4c3a8fcf619b")
+  )
+  (
+    wire
+    (pts (xy 490.22 208.28) (xy 483.87 208.28))
+    (stroke (width 0) (type default))
+    (uuid "40ffe4f0-a8f2-5d87-9407-a1f7d5fb6112")
+  )
+  (
+    label
+    "NET_USB_BOOT"
+    (at 483.87 208.28 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "bc07d4ed-6055-5012-8822-97bca64de06a")
+  )
+  (
+    wire
+    (pts (xy 490.22 172.72) (xy 483.87 172.72))
+    (stroke (width 0) (type default))
+    (uuid "8d58ae05-7acf-5b8b-95e0-d007fc10d966")
+  )
+  (
+    label
+    "NET_MAIN_DTR"
+    (at 483.87 172.72 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "045b8089-df44-5f98-a893-e1b770f92253")
+  )
+  (
+    wire
+    (pts (xy 525.78 172.72) (xy 532.13 172.72))
+    (stroke (width 0) (type default))
+    (uuid "b0b9da34-3f57-5588-9427-4ef2d245ce7c")
+  )
+  (
+    label
+    "NET_MAIN_RI"
+    (at 532.13 172.72 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "23b30998-8410-5948-a162-01ecf6d6ed7c")
+  )
+  (
+    wire
+    (pts (xy 490.22 167.64) (xy 490.22 161.29))
+    (stroke (width 0) (type default))
+    (uuid "b6b682f1-7e6b-5488-81f5-d69d169fd4b4")
+  )
+  (
+    label
+    "NET_MAIN_DCD"
+    (at 490.22 161.29 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "6c69fb6f-896e-5fab-b70c-d2f5a63ed98d")
+  )
+  (
+    wire
+    (pts (xy 525.78 167.64) (xy 525.78 161.29))
+    (stroke (width 0) (type default))
+    (uuid "b7cd4d3a-be92-5228-8d20-30ad238e4701")
+  )
+  (
+    label
+    "NET_AUX_TXD"
+    (at 525.78 161.29 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "577de5c1-3e52-5d1f-92f5-8b58239014b8")
+  )
+  (
+    wire
+    (pts (xy 490.22 213.36) (xy 490.22 219.71))
+    (stroke (width 0) (type default))
+    (uuid "4817d9f3-0128-5d00-b235-d14d876df767")
+  )
+  (
+    label
+    "NET_AUX_RXD"
+    (at 490.22 219.71 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "d589ce18-2775-5ab7-947b-13980008e28c")
+  )
+  (
+    wire
+    (pts (xy 525.78 213.36) (xy 525.78 219.71))
+    (stroke (width 0) (type default))
+    (uuid "345e284c-909a-5f4b-b945-24e86f74e18c")
+  )
+  (
+    label
+    "NET_DBG_TXD"
+    (at 525.78 219.71 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "93206e97-d4cb-5dd7-94f9-370cda8160da")
+  )
+  (
+    wire
+    (pts (xy 508.00 170.18) (xy 508.00 163.83))
+    (stroke (width 0) (type default))
+    (uuid "1010bcca-f3d4-5ba5-917e-5f8b9fb52385")
+  )
+  (
+    label
+    "NET_DBG_RXD"
+    (at 508.00 163.83 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "8f4b5f5c-a001-5505-9268-3b6cf4108c33")
+  )
+  (
+    wire
+    (pts (xy 508.00 215.90) (xy 508.00 222.25))
+    (stroke (width 0) (type default))
+    (uuid "c2b5b76d-eb2a-5d2a-988a-9b3f39d0404e")
+  )
+  (
+    label
+    "NET_ADC1"
+    (at 508.00 222.25 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "36f4f2e0-9282-5841-b70c-8fdde0090df9")
+  )
+  (
+    wire
+    (pts (xy 971.55 99.06) (xy 977.90 99.06))
+    (stroke (width 0) (type default))
+    (uuid "659e848a-57dc-5522-9b64-2a3081380484")
+  )
+  (
+    label
+    "NET_AUX_TXD"
+    (at 977.90 99.06 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "a7afc94d-5961-54db-878a-7072c046dfd5")
+  )
+  (
+    wire
+    (pts (xy 971.55 104.14) (xy 977.90 104.14))
+    (stroke (width 0) (type default))
+    (uuid "9ac78276-ef71-5844-b723-0760e0be7358")
+  )
+  (
+    label
+    "NET_AUX_RXD"
+    (at 977.90 104.14 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "ccfbfb2a-8ad9-5294-819a-55c576889444")
+  )
+  (
+    wire
+    (pts (xy 1022.35 99.06) (xy 1028.70 99.06))
+    (stroke (width 0) (type default))
+    (uuid "ac173605-8379-53e5-9fe8-98242a01cdc3")
+  )
+  (
+    label
+    "NET_DBG_TXD"
+    (at 1028.70 99.06 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "6d0147d0-0334-565b-8e88-2860575837be")
+  )
+  (
+    wire
+    (pts (xy 1022.35 104.14) (xy 1028.70 104.14))
+    (stroke (width 0) (type default))
+    (uuid "8881bacb-bbcd-56c9-845f-16f019246872")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 1028.70 104.14 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "7d7fc355-20aa-508e-a351-5239a5777de9")
+    (
+      property
+      "Reference"
+      "#PWR55"
+      (at 1028.70 111.76 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 1028.70 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 1028.70 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 1028.70 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 1028.70 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 1028.70 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "7e7f4007-d5e3-5bbe-95ab-1523ec39e4a6"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR55") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 31.75 99.06) (xy 38.10 99.06))
+    (stroke (width 0) (type default))
+    (uuid "06d5e602-de48-5619-b293-3c3b4c0d92eb")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 38.10 99.06 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "906f79e5-82b9-5508-a814-c694b8bcba89")
+  )
+  (
+    wire
+    (pts (xy 31.75 104.14) (xy 38.10 104.14))
+    (stroke (width 0) (type default))
+    (uuid "3b7b083d-9109-5c93-9667-24c653e4d480")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 38.10 104.14 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "569ee1d4-3e94-5d37-b915-d2d250502206")
+    (
+      property
+      "Reference"
+      "#PWR57"
+      (at 38.10 111.76 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 38.10 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 38.10 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 38.10 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 38.10 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 38.10 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "fbe5cbe6-3663-519e-9055-8ac306bda470"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR57") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 88.90 96.52) (xy 82.55 96.52))
+    (stroke (width 0) (type default))
+    (uuid "03908bc8-b4dc-56c5-b426-1d9c8b3ace22")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 82.55 96.52 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "9094046e-efef-5765-ac90-23ab3882c99b")
+  )
+  (
+    wire
+    (pts (xy 114.30 96.52) (xy 120.65 96.52))
+    (stroke (width 0) (type default))
+    (uuid "0c80aec2-1064-5d3c-a56e-d0c8e953e12c")
+  )
+  (
+    label
+    "NET_VDD_EXT"
+    (at 120.65 96.52 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "a039757c-754d-5ccf-8b56-4cd41f2240eb")
+  )
+  (
+    wire
+    (pts (xy 101.60 111.76) (xy 101.60 118.11))
+    (stroke (width 0) (type default))
+    (uuid "24afce98-f7f0-58ce-a8c9-ec1125c19bba")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 101.60 118.11 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "d02437cf-d2b0-5e74-b05a-035de63fda25")
+    (
+      property
+      "Reference"
+      "#PWR60"
+      (at 101.60 125.73 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 101.60 110.49 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 101.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 101.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 101.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 101.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "aab57341-a703-549b-af0b-767a026addb7"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR60") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 88.90 106.68) (xy 82.55 106.68))
+    (stroke (width 0) (type default))
+    (uuid "2c06f073-ed78-5224-9c4e-32786964f264")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 82.55 106.68 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "cdb8c279-1c79-515d-960d-905ebad06d0e")
+  )
+  (
+    wire
+    (pts (xy 184.15 99.06) (xy 190.50 99.06))
+    (stroke (width 0) (type default))
+    (uuid "95c53041-fe10-5c22-bd7f-3d2bc27335d5")
+  )
+  (
+    label
+    "NET_MAIN_TXD"
+    (at 190.50 99.06 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "d4ff78b7-0608-5dfb-9175-7a2690229959")
+  )
+  (
+    wire
+    (pts (xy 184.15 104.14) (xy 190.50 104.14))
+    (stroke (width 0) (type default))
+    (uuid "59607cd4-3d79-5e43-bf58-23d6a5d4c3bf")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 190.50 104.14 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "8d2f300f-3fb8-5884-9fcb-847a80439309")
+    (
+      property
+      "Reference"
+      "#PWR63"
+      (at 190.50 111.76 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 190.50 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 190.50 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 190.50 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 190.50 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 190.50 104.14 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ff6b16bf-9272-5c07-a921-f4ebb9f523bc"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR63") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 615.95 187.96) (xy 622.30 187.96))
+    (stroke (width 0) (type default))
+    (uuid "06e28619-7267-599f-bbbd-85ba58cb9800")
+  )
+  (
+    label
+    "NET_SIM"
+    (at 622.30 187.96 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "00d96a0c-7092-5166-a44b-5b03fbac7653")
+  )
+  (
+    wire
+    (pts (xy 615.95 193.04) (xy 622.30 193.04))
+    (stroke (width 0) (type default))
+    (uuid "fcd91464-fd4f-5528-a4cf-08cb1631be52")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 622.30 193.04 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "4160db97-0ee0-5c5c-b0ed-d6899c82eca4")
+    (
+      property
+      "Reference"
+      "#PWR65"
+      (at 622.30 200.66 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 622.30 185.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 622.30 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 622.30 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 622.30 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 622.30 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ecab535c-381a-5402-ba63-2cb2f4eb5a60"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR65") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 666.75 187.96) (xy 673.10 187.96))
+    (stroke (width 0) (type default))
+    (uuid "df78aa21-5f16-50ca-8cdc-435ebb74d926")
+  )
+  (
+    label
+    "NET_ANT"
+    (at 673.10 187.96 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "3e515c1b-ed9f-5479-8996-e2a7c5bf9e82")
+  )
+  (
+    wire
+    (pts (xy 666.75 193.04) (xy 673.10 193.04))
+    (stroke (width 0) (type default))
+    (uuid "6e74222e-462c-5257-accb-eca14e530b2f")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 673.10 193.04 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "7e3ed739-62a5-53a4-a36b-dec351e32e28")
+    (
+      property
+      "Reference"
+      "#PWR67"
+      (at 673.10 200.66 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 673.10 185.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 673.10 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 673.10 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 673.10 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 673.10 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "790431fa-a240-58ed-8e22-de511cddecdf"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR67") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 717.55 187.96) (xy 723.90 187.96))
+    (stroke (width 0) (type default))
+    (uuid "525c7cda-4439-504d-b80d-dafd51a2b1b8")
+  )
+  (
+    label
+    "NET_VBAT_LINK"
+    (at 723.90 187.96 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b1d4bbcd-8365-5db5-80f7-a50810b50713")
+  )
+  (
+    wire
+    (pts (xy 717.55 193.04) (xy 723.90 193.04))
+    (stroke (width 0) (type default))
+    (uuid "38dddf02-9d39-5ad6-af74-4dfdf7efbf4c")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 723.90 193.04 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "de909014-5b3c-52ca-ae6e-b2cced59ab7a")
+    (
+      property
+      "Reference"
+      "#PWR69"
+      (at 723.90 200.66 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 723.90 185.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 723.90 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 723.90 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 723.90 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 723.90 193.04 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "9d169e2c-69c6-59a1-a2c3-b95dac09c646"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR69") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 599.44 101.60) (xy 593.09 101.60))
+    (stroke (width 0) (type default))
+    (uuid "2b20e29d-2e00-5162-b0b8-c7f0a8a68476")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 593.09 101.60 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "c5cef8a5-077f-55c2-8b71-bdb0b281a4ae")
+  )
+  (
+    wire
+    (pts (xy 619.76 101.60) (xy 626.11 101.60))
+    (stroke (width 0) (type default))
+    (uuid "29defb80-e244-55b0-81a9-13fb4923eed1")
+  )
+  (
+    label
+    "NET_MYSTERY"
+    (at 626.11 101.60 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "ce0a7c05-32ff-59bb-8cb0-5919d179623d")
+  )
+  (
+    wire
+    (pts (xy 609.60 111.76) (xy 609.60 118.11))
+    (stroke (width 0) (type default))
+    (uuid "6cb3774e-3408-56c5-8056-3749bbf9d501")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 609.60 118.11 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "d376b463-3646-59f2-b671-a59bfb491cea")
+    (
+      property
+      "Reference"
+      "#PWR72"
+      (at 609.60 125.73 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 609.60 110.49 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 609.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 609.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 609.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 609.60 118.11 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "afd8d286-ed39-53bc-b107-87f6137b6596"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR72") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 751.84 190.50) (xy 745.49 190.50))
+    (stroke (width 0) (type default))
+    (uuid "0993cfb4-75be-5baf-8519-d30e7e7a904d")
+  )
+  (
+    label
+    "NET_Q2_G"
+    (at 745.49 190.50 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "0de79af7-84d1-5692-906b-d296f99bc611")
+  )
+  (
+    wire
+    (pts (xy 762.00 180.34) (xy 762.00 173.99))
+    (stroke (width 0) (type default))
+    (uuid "5b18e721-3e86-53a0-ba8f-d5f2e861a42a")
+  )
+  (
+    label
+    "NET_Q2_D"
+    (at 762.00 173.99 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "000770a5-8d30-51db-8cc8-eb3a30bb0942")
+  )
+  (
+    wire
+    (pts (xy 762.00 200.66) (xy 762.00 207.01))
+    (stroke (width 0) (type default))
+    (uuid "40d62162-82c8-5abc-a577-442fa1f0fff5")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 762.00 207.01 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "8c243033-c3d6-59f1-b267-7a0dda8bb39b")
+  )
+  (
+    wire
+    (pts (xy 807.72 190.50) (xy 801.37 190.50))
+    (stroke (width 0) (type default))
+    (uuid "0d089eed-a874-5ab1-962c-fa43592b4c05")
+  )
+  (
+    label
+    "NET_ANT"
+    (at 801.37 190.50 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "a531538c-aa00-50d8-9a3a-b9e1fdbae9bf")
+  )
+  (
+    wire
+    (pts (xy 817.88 190.50) (xy 824.23 190.50))
+    (stroke (width 0) (type default))
+    (uuid "65ad09c8-2d0b-5b48-8403-a54e04321bcc")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 824.23 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "489062db-5ffe-5a83-9f43-e10089cb2766")
+    (
+      property
+      "Reference"
+      "#PWR77"
+      (at 824.23 198.12 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 824.23 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 824.23 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 824.23 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 824.23 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 824.23 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "0990ba27-ae8e-53b3-a3d4-82fa27a21ff5"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR77") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 858.52 190.50) (xy 852.17 190.50))
+    (stroke (width 0) (type default))
+    (uuid "d5f30526-2ab5-5f61-873a-1c283e5cd0c7")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 852.17 190.50 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "16178420-3355-5632-9b90-2bf5ab396f69")
+  )
+  (
+    wire
+    (pts (xy 868.68 190.50) (xy 875.03 190.50))
+    (stroke (width 0) (type default))
+    (uuid "3f913abb-4d2b-5658-b1dc-2f9c47f6b6cf")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 875.03 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "81754e80-f272-5167-af48-902a06442ab5")
+    (
+      property
+      "Reference"
+      "#PWR79"
+      (at 875.03 198.12 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 875.03 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 875.03 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 875.03 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 875.03 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 875.03 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "723bd573-7e03-5922-b6b4-892e36532593"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR79") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 909.32 190.50) (xy 902.97 190.50))
+    (stroke (width 0) (type default))
+    (uuid "1520c1ae-3c28-57e9-afa9-e08c23b3a577")
+  )
+  (
+    label
+    "NET_VBAT"
+    (at 902.97 190.50 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "78dc44d1-7d4f-54e0-98d4-fb7004072b95")
+  )
+  (
+    wire
+    (pts (xy 919.48 190.50) (xy 925.83 190.50))
+    (stroke (width 0) (type default))
+    (uuid "15dddfbf-5210-5e74-8e8c-89734bccaf67")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 925.83 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "0cd6ee3d-eaf6-5e68-937d-b9f6c0cea8a3")
+    (
+      property
+      "Reference"
+      "#PWR81"
+      (at 925.83 198.12 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 925.83 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      ""
+      (at 925.83 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 925.83 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 925.83 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 925.83 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "99651fd9-4c21-5978-9230-cafe375a883f"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR81") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 243.84 50.80) (xy 237.49 50.80))
+    (stroke (width 0) (type default))
+    (uuid "2a2024e7-b52f-5dc5-8e4c-fc49737504aa")
+  )
+  (
+    label
+    "NET_Q1_B"
+    (at 237.49 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "5b184bce-e1ec-5cf8-9840-0aef3826560b")
+  )
+  (
+    wire
+    (pts (xy 254.00 40.64) (xy 254.00 34.29))
+    (stroke (width 0) (type default))
+    (uuid "b65e6859-f86e-573b-bfc0-dbafc2f145d8")
+  )
+  (
+    label
+    "NET_LED0_K"
+    (at 254.00 34.29 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "0623fe81-4243-5703-bad1-6fe9fb47055d")
+  )
+  (
+    wire
+    (pts (xy 254.00 60.96) (xy 254.00 67.31))
+    (stroke (width 0) (type default))
+    (uuid "f2e81c3d-f3f2-55c9-8bc6-fc63572ff65d")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 254.00 67.31 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "7524e366-4c23-5ccd-87fb-f144a13d3b4a")
+    (
+      property
+      "Reference"
+      "#PWR84"
+      (at 254.00 74.93 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 254.00 59.69 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 254.00 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 254.00 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 254.00 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 254.00 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "0beb128e-ac66-5729-8214-c6f17427bdc5"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR84") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 248.92 88.90) (xy 242.57 88.90))
+    (stroke (width 0) (type default))
+    (uuid "32e29080-f8d0-547b-bfe8-73dad0abe5b7")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 242.57 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "346a7666-1a4e-565b-b457-dd91762a99c3")
+  )
+  (
+    wire
+    (pts (xy 259.08 88.90) (xy 265.43 88.90))
+    (stroke (width 0) (type default))
+    (uuid "aaaa278f-1584-5512-9e5e-28ed5f15b2a1")
+  )
+  (
+    label
+    "NET_Q1_B"
+    (at 265.43 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "9924fc07-ce7a-50fb-b884-2d502e765525")
+  )
+  (
+    wire
+    (pts (xy 234.95 45.72) (xy 234.95 39.37))
+    (stroke (width 0) (type default))
+    (uuid "9b18f8ff-f28d-56c5-b5cc-f852ac28b493")
+  )
+  (
+    label
+    "NET_Q1_B"
+    (at 234.95 39.37 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b6966e6e-ae0e-5a06-bf50-08ae74e4747b")
+  )
+  (
+    wire
+    (pts (xy 234.95 55.88) (xy 234.95 62.23))
+    (stroke (width 0) (type default))
+    (uuid "1efbd817-564f-5d37-88aa-7566222616a4")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 234.95 62.23 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "a9401da9-8e84-55c3-b5ce-cb703fcdef8e")
+    (
+      property
+      "Reference"
+      "#PWR88"
+      (at 234.95 69.85 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 234.95 54.61 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 234.95 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 234.95 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 234.95 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 234.95 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "44f422cb-b6d3-50bc-8d88-3bafd03711b1"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR88") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 274.32 88.90) (xy 267.97 88.90))
+    (stroke (width 0) (type default))
+    (uuid "2a35ab23-0e4b-5de9-ab1c-787680259397")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 267.97 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "3b48d078-979b-5f11-9227-3e9a1643b9db")
+  )
+  (
+    wire
+    (pts (xy 284.48 88.90) (xy 290.83 88.90))
+    (stroke (width 0) (type default))
+    (uuid "4e270660-38fc-58bd-8a45-da698fb2dbd8")
+  )
+  (
+    label
+    "NET_LED0_A"
+    (at 290.83 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "86edcc02-7a96-5494-a13b-ec6bffaf828c")
+  )
+  (
+    wire
+    (pts (xy 271.78 50.80) (xy 265.43 50.80))
+    (stroke (width 0) (type default))
+    (uuid "0600cd93-04dc-540a-a8df-057e69e4ae36")
+  )
+  (
+    label
+    "NET_LED0_A"
+    (at 265.43 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "876abe41-9e0d-552c-a287-e1e5b089e0c0")
+  )
+  (
+    wire
+    (pts (xy 287.02 50.80) (xy 293.37 50.80))
+    (stroke (width 0) (type default))
+    (uuid "04258155-b346-5421-beca-b546504aa56a")
+  )
+  (
+    label
+    "NET_LED0_K"
+    (at 293.37 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "571a8547-3a3f-5cdc-a7fc-819f8198f24a")
+  )
+  (
+    wire
+    (pts (xy 345.44 50.80) (xy 339.09 50.80))
+    (stroke (width 0) (type default))
+    (uuid "260cfcdc-6c8f-5fd1-98b6-dda8bccbed2b")
+  )
+  (
+    label
+    "NET_Q3_B"
+    (at 339.09 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "3d8ab2e1-9e8f-5d6f-bf85-22c6a0b0765b")
+  )
+  (
+    wire
+    (pts (xy 355.60 40.64) (xy 355.60 34.29))
+    (stroke (width 0) (type default))
+    (uuid "23d1b3e9-4e78-5e15-816f-8ff09c1edb6b")
+  )
+  (
+    label
+    "NET_LED1_K"
+    (at 355.60 34.29 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "a416e38b-2230-504d-9777-03bfe973bffc")
+  )
+  (
+    wire
+    (pts (xy 355.60 60.96) (xy 355.60 67.31))
+    (stroke (width 0) (type default))
+    (uuid "2a462f71-4f26-59d6-9cf7-eb5bba8324d9")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 355.60 67.31 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "59c3680b-4a40-5da9-a6f2-2b2756eaebe3")
+    (
+      property
+      "Reference"
+      "#PWR95"
+      (at 355.60 74.93 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 355.60 59.69 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 355.60 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 355.60 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 355.60 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 355.60 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "6e702331-76da-550d-b587-54030180e730"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR95") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 350.52 88.90) (xy 344.17 88.90))
+    (stroke (width 0) (type default))
+    (uuid "8d5d8eff-5fcb-588f-9ab5-ff13e719e123")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 344.17 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "11746bd5-b25d-5174-bdf9-f6cef56974ee")
+  )
+  (
+    wire
+    (pts (xy 360.68 88.90) (xy 367.03 88.90))
+    (stroke (width 0) (type default))
+    (uuid "4319f008-0244-59ea-946c-6afceb5b8c4f")
+  )
+  (
+    label
+    "NET_Q3_B"
+    (at 367.03 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "8840a831-cf22-5e1c-b065-174452fbe2ed")
+  )
+  (
+    wire
+    (pts (xy 336.55 45.72) (xy 336.55 39.37))
+    (stroke (width 0) (type default))
+    (uuid "b2a6a801-5065-599c-8df0-2e131426f734")
+  )
+  (
+    label
+    "NET_Q3_B"
+    (at 336.55 39.37 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "a43b56a6-10bf-59c2-947f-1a6c0e7b25e2")
+  )
+  (
+    wire
+    (pts (xy 336.55 55.88) (xy 336.55 62.23))
+    (stroke (width 0) (type default))
+    (uuid "a9a997e2-db11-578f-bfd6-43df45c8bd9d")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 336.55 62.23 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "3c56dc0a-2c5a-567a-8d0e-40da9f86cb64")
+    (
+      property
+      "Reference"
+      "#PWR99"
+      (at 336.55 69.85 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 336.55 54.61 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 336.55 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 336.55 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 336.55 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 336.55 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "6cc3db2e-4546-5de3-89bb-35eb25a2a8ba"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR99") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 375.92 88.90) (xy 369.57 88.90))
+    (stroke (width 0) (type default))
+    (uuid "588fc738-cab5-5a14-9a28-638be2944525")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 369.57 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b4d7150a-87e5-585c-a62e-acd288ef7e73")
+  )
+  (
+    wire
+    (pts (xy 386.08 88.90) (xy 392.43 88.90))
+    (stroke (width 0) (type default))
+    (uuid "9dc18f08-7179-5093-af27-25872662ad5f")
+  )
+  (
+    label
+    "NET_LED1_A"
+    (at 392.43 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "6eedeb77-7345-5f97-a4b2-3cf7cdf96c3c")
+  )
+  (
+    wire
+    (pts (xy 373.38 50.80) (xy 367.03 50.80))
+    (stroke (width 0) (type default))
+    (uuid "88e7101b-eaae-5a8b-988c-e6184116bc59")
+  )
+  (
+    label
+    "NET_LED1_A"
+    (at 367.03 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "41d8a7ef-570e-5dd6-a171-92996cda3758")
+  )
+  (
+    wire
+    (pts (xy 388.62 50.80) (xy 394.97 50.80))
+    (stroke (width 0) (type default))
+    (uuid "bd763406-232a-563b-9455-11994acef46c")
+  )
+  (
+    label
+    "NET_LED1_K"
+    (at 394.97 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "cf6c0742-ef6e-5eea-88e6-daa8483f63da")
+  )
+  (
+    wire
+    (pts (xy 447.04 50.80) (xy 440.69 50.80))
+    (stroke (width 0) (type default))
+    (uuid "77f06bba-3172-5bd7-a9f1-33a1c358020e")
+  )
+  (
+    label
+    "NET_Q4_B"
+    (at 440.69 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "0e4d4649-4a4d-5426-b631-d78e96e11d33")
+  )
+  (
+    wire
+    (pts (xy 457.20 40.64) (xy 457.20 34.29))
+    (stroke (width 0) (type default))
+    (uuid "49bd9fc2-218a-5272-8d0b-f1bc77882500")
+  )
+  (
+    label
+    "NET_LED2_K"
+    (at 457.20 34.29 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "f27324a3-38de-5644-8068-8b9fd43f31b8")
+  )
+  (
+    wire
+    (pts (xy 457.20 60.96) (xy 457.20 67.31))
+    (stroke (width 0) (type default))
+    (uuid "c21c0d85-d083-587d-8359-0759e08098d5")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 457.20 67.31 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "bcfd546a-a231-5970-b609-d109c5c93180")
+    (
+      property
+      "Reference"
+      "#PWR106"
+      (at 457.20 74.93 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 457.20 59.69 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 457.20 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 457.20 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 457.20 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 457.20 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "3ddd841e-2f1d-5e67-a7d5-88aebcdc870a"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR106") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 452.12 88.90) (xy 445.77 88.90))
+    (stroke (width 0) (type default))
+    (uuid "f6fb104d-5e8e-5cb7-9ad4-4c0c5cbfebcf")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 445.77 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "c6b3a5f4-3588-5c4b-aad7-b9c5a8a5b8d2")
+  )
+  (
+    wire
+    (pts (xy 462.28 88.90) (xy 468.63 88.90))
+    (stroke (width 0) (type default))
+    (uuid "56ea46d7-c3c0-54cd-a693-78f01f5597a3")
+  )
+  (
+    label
+    "NET_Q4_B"
+    (at 468.63 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "d8480b3c-b8ea-5e91-8a65-a70fed4e9acf")
+  )
+  (
+    wire
+    (pts (xy 438.15 45.72) (xy 438.15 39.37))
+    (stroke (width 0) (type default))
+    (uuid "5facd79c-0bf5-590e-9104-b8f179d627cb")
+  )
+  (
+    label
+    "NET_Q4_B"
+    (at 438.15 39.37 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "e052fb1c-7048-539e-94ad-aaea0c74c3dc")
+  )
+  (
+    wire
+    (pts (xy 438.15 55.88) (xy 438.15 62.23))
+    (stroke (width 0) (type default))
+    (uuid "dc0e261f-352f-56af-8bad-4b0613c8aa87")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 438.15 62.23 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "9fdea855-61db-5a40-8546-ff16dbcf3b7b")
+    (
+      property
+      "Reference"
+      "#PWR110"
+      (at 438.15 69.85 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 438.15 54.61 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 438.15 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 438.15 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 438.15 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 438.15 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "36c85d2d-dbe3-51d4-a86c-3682ca9c840f"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR110") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 477.52 88.90) (xy 471.17 88.90))
+    (stroke (width 0) (type default))
+    (uuid "90534649-0565-5f3d-98e7-f2ca48451a5d")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 471.17 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "90de46fc-cf55-5739-b864-37c63b9b38de")
+  )
+  (
+    wire
+    (pts (xy 487.68 88.90) (xy 494.03 88.90))
+    (stroke (width 0) (type default))
+    (uuid "d8ac9b03-5b23-5110-b55e-f621d9486ab7")
+  )
+  (
+    label
+    "NET_LED2_A"
+    (at 494.03 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "dbd3a524-8183-5bae-a4a9-fce2344a9be6")
+  )
+  (
+    wire
+    (pts (xy 474.98 50.80) (xy 468.63 50.80))
+    (stroke (width 0) (type default))
+    (uuid "6bcaef4b-7a2a-54d5-b904-1cb62af72558")
+  )
+  (
+    label
+    "NET_LED2_A"
+    (at 468.63 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "3a1eed42-5b96-519c-8b17-523abb08836c")
+  )
+  (
+    wire
+    (pts (xy 490.22 50.80) (xy 496.57 50.80))
+    (stroke (width 0) (type default))
+    (uuid "820ae59a-5e74-585d-836d-384d07cc036d")
+  )
+  (
+    label
+    "NET_LED2_K"
+    (at 496.57 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "637b6ecb-fb4f-5547-bd33-b16709677893")
+  )
+  (
+    wire
+    (pts (xy 548.64 50.80) (xy 542.29 50.80))
+    (stroke (width 0) (type default))
+    (uuid "81153344-c21b-5ca0-846f-cfba4171865f")
+  )
+  (
+    label
+    "NET_Q5_B"
+    (at 542.29 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "1f425170-8f3c-5c0b-ad85-96ceeffc6506")
+  )
+  (
+    wire
+    (pts (xy 558.80 40.64) (xy 558.80 34.29))
+    (stroke (width 0) (type default))
+    (uuid "7812cdee-e430-5721-841f-c02c32b807df")
+  )
+  (
+    label
+    "NET_LED3_K"
+    (at 558.80 34.29 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "d66604ae-4b4c-511c-bc30-41382ebabc0b")
+  )
+  (
+    wire
+    (pts (xy 558.80 60.96) (xy 558.80 67.31))
+    (stroke (width 0) (type default))
+    (uuid "b4a0253a-6ea4-5f75-b95f-ff9614b40749")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 558.80 67.31 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "798390bf-f3a3-57fe-93ab-bf163ecab2ae")
+    (
+      property
+      "Reference"
+      "#PWR117"
+      (at 558.80 74.93 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 558.80 59.69 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 558.80 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 558.80 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 558.80 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 558.80 67.31 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "275eaada-d95e-56ee-95df-e46da2a0c990"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR117") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 553.72 88.90) (xy 547.37 88.90))
+    (stroke (width 0) (type default))
+    (uuid "11a0176a-73ed-5513-8560-f09370683b61")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 547.37 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "12816900-deee-5781-bc32-4065fb318e74")
+  )
+  (
+    wire
+    (pts (xy 563.88 88.90) (xy 570.23 88.90))
+    (stroke (width 0) (type default))
+    (uuid "3423d0bd-7b41-5a9f-93ac-c65b9b2de844")
+  )
+  (
+    label
+    "NET_Q5_B"
+    (at 570.23 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b3083146-c371-5c93-8f98-08b9a1ae0572")
+  )
+  (
+    wire
+    (pts (xy 539.75 45.72) (xy 539.75 39.37))
+    (stroke (width 0) (type default))
+    (uuid "c635ff72-80ee-57e0-80cb-2b9b40c5279e")
+  )
+  (
+    label
+    "NET_Q5_B"
+    (at 539.75 39.37 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "8754f633-2de8-5780-bc5e-8b8a7bc5c0a5")
+  )
+  (
+    wire
+    (pts (xy 539.75 55.88) (xy 539.75 62.23))
+    (stroke (width 0) (type default))
+    (uuid "415d21a6-f3f2-5b0d-a5ae-6d7d9367a40c")
+  )
+  (
+    symbol
+    (lib_id "testgen:GND")
+    (at 539.75 62.23 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "b4d2239f-1dd6-56a8-902d-6bda1b5688bf")
+    (
+      property
+      "Reference"
+      "#PWR121"
+      (at 539.75 69.85 0)
+      (show_name no)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "GND"
+      (at 539.75 54.61 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 539.75 62.23 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 539.75 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "ground"
+      (at 539.75 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 539.75 62.23 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "c7a94e2f-dba3-518e-b953-a58495805712"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "#PWR121") (unit 1))
+      )
+    )
+  )
+  (
+    wire
+    (pts (xy 579.12 88.90) (xy 572.77 88.90))
+    (stroke (width 0) (type default))
+    (uuid "e95087f6-55cc-585e-afd3-371c4f4d9b7f")
+  )
+  (
+    label
+    "NET_3V3"
+    (at 572.77 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "c0c75cbe-048c-5e11-b605-cde36b76256e")
+  )
+  (
+    wire
+    (pts (xy 589.28 88.90) (xy 595.63 88.90))
+    (stroke (width 0) (type default))
+    (uuid "6b268b55-18cf-5c23-a182-ccb345234530")
+  )
+  (
+    label
+    "NET_LED3_A"
+    (at 595.63 88.90 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "f7c0ea2d-6e34-525f-8528-de403bf2ebc2")
+  )
+  (
+    wire
+    (pts (xy 576.58 50.80) (xy 570.23 50.80))
+    (stroke (width 0) (type default))
+    (uuid "0ed7d936-0750-5333-83a1-ec5583043d9b")
+  )
+  (
+    label
+    "NET_LED3_A"
+    (at 570.23 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "b4a417cb-dc19-5106-baf9-2aa392b5f738")
+  )
+  (
+    wire
+    (pts (xy 591.82 50.80) (xy 598.17 50.80))
+    (stroke (width 0) (type default))
+    (uuid "9808ee42-3cf4-576c-82d6-9c47c7d73fd5")
+  )
+  (
+    label
+    "NET_LED3_K"
+    (at 598.17 50.80 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "f693f6f5-74a7-5eba-a722-18afc90db3a2")
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 25.40 203.20 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "48ba223c-fb40-515b-a0af-6ede75539316")
+    (
+      property
+      "Reference"
+      "J1"
+      (at 25.40 210.82 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "5V_IN"
+      (at 25.40 195.58 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 25.40 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 25.40 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "2-pin screw terminal"
+      (at 25.40 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 25.40 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "dba12cb6-f047-5e59-b0ae-c53fed10a18b"))
+    (pin "2" (uuid "85fade35-94d2-5862-985e-cf33ce7e62fa"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:D")
+    (at 88.90 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "075c4691-e277-5a1d-aa43-bc2bc059da3d")
+    (
+      property
+      "Reference"
+      "D1"
+      (at 88.90 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "SMAJ5.0CA"
+      (at 88.90 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 88.90 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 88.90 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "TVS"
+      (at 88.90 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 88.90 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "553fe70b-29a2-5dbf-ad03-539f7974b244"))
+    (pin "2" (uuid "fdb5e0e7-e20c-52b8-8a75-38484d126a63"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "D1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:D")
+    (at 114.30 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "0b8a6cc2-6f45-52a1-98b6-4b408f3a7169")
+    (
+      property
+      "Reference"
+      "D2"
+      (at 114.30 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "SMAJ5.0CA"
+      (at 114.30 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 114.30 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 114.30 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "TVS"
+      (at 114.30 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 114.30 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "1a0dbb4b-648d-5be1-8c99-a3646d440b4b"))
+    (pin "2" (uuid "ab69495e-e7ef-5973-b541-20736da47851"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "D2") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 139.70 177.80 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "1cec9bac-c662-564b-bff1-a223712bf840")
+    (
+      property
+      "Reference"
+      "C1"
+      (at 139.70 185.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "100nf"
+      (at 139.70 170.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 139.70 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 139.70 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "100nf"
+      (at 139.70 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 139.70 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "4a87c6a3-c62c-54a2-a306-4f7d1e34e0de"))
+    (pin "2" (uuid "7e1a0c9d-33c7-564b-86e6-fba8d9d492e9"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 165.10 177.80 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "d3280e85-1609-5eef-a51e-0fe794ad4fc7")
+    (
+      property
+      "Reference"
+      "C9"
+      (at 165.10 185.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "100nf"
+      (at 165.10 170.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 165.10 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 165.10 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "100nf"
+      (at 165.10 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 165.10 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "74ee488f-3a84-501a-8846-7b30c14f2eb6"))
+    (pin "2" (uuid "31e92f5d-a146-5db2-9878-fd325d748551"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C9") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:SY21195")
+    (at 228.60 203.20 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "f9ba2aab-5b95-59ca-8f3d-c836ec981fe2")
+    (
+      property
+      "Reference"
+      "U1"
+      (at 228.60 210.82 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "SY21195IADC"
+      (at 228.60 195.58 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 228.60 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 228.60 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "synchronous buck"
+      (at 228.60 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 228.60 203.20 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "0d67e4b8-2e45-59e1-aa9e-a86f4c84f0fc"))
+    (pin "2" (uuid "31f29239-5fd6-5e26-89f4-6c82e7fc2aa5"))
+    (pin "3" (uuid "f3d2d571-ff25-5cb9-bfba-cc64f8303d58"))
+    (pin "4" (uuid "6aa0ae06-8e74-5f83-994b-e5713e831d29"))
+    (pin "5" (uuid "2fdd2ea2-e8a9-5a6d-a6b3-d9147bc16e0f"))
+    (pin "6" (uuid "643917b6-f68b-5f6e-b3e0-ce793caabe4d"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "U1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:L")
+    (at 304.80 215.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "74a01121-6ac9-5148-bda7-390aa10ec2e8")
+    (
+      property
+      "Reference"
+      "L1"
+      (at 304.80 223.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "3.3uh"
+      (at 304.80 208.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 304.80 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 304.80 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "3.3uh"
+      (at 304.80 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 304.80 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "33d02479-0f00-579b-8ed0-e79f9c947260"))
+    (pin "2" (uuid "343dcea3-0d24-5bc4-beb1-e9af2f121dba"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "L1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 355.60 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "4450ff4e-4e3c-5724-a7cf-b50dfa22277b")
+    (
+      property
+      "Reference"
+      "C2"
+      (at 355.60 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "22uf/10v"
+      (at 355.60 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 355.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 355.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "22uf/10v"
+      (at 355.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 355.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "e34ce30c-cd9d-59e5-84e4-32bdcff73406"))
+    (pin "2" (uuid "1e32df57-1404-5290-81f3-9403576a5386"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C2") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:CP")
+    (at 381.00 190.50 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "6aaa3b67-2801-52de-8c09-5f5d161160e1")
+    (
+      property
+      "Reference"
+      "C3"
+      (at 381.00 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "100uF"
+      (at 381.00 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 381.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 381.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "100uF"
+      (at 381.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 381.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "8a1efe63-11a9-5235-8dac-0f6db64b021c"))
+    (pin "2" (uuid "0381bbb8-f358-5316-bf57-11b16d92604c"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C3") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 279.40 177.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "319d04d5-b25d-5399-8ce6-47df56a3ae50")
+    (
+      property
+      "Reference"
+      "C4"
+      (at 279.40 185.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "0.1uf"
+      (at 279.40 170.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 279.40 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 279.40 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "0.1uf"
+      (at 279.40 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 279.40 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "4a00a30b-5306-5c90-9057-0e2398b89b32"))
+    (pin "2" (uuid "33012c7b-8a4e-5995-9b61-c0fead898751"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C4") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 254.00 152.40 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "985b527b-6cb3-5c9c-9950-ed45afe55b26")
+    (
+      property
+      "Reference"
+      "R1"
+      (at 254.00 160.02 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "160k"
+      (at 254.00 144.78 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 254.00 152.40 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 254.00 152.40 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "160k"
+      (at 254.00 152.40 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 254.00 152.40 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "c8f51b75-7ff8-5b25-b38d-47c8cc336bef"))
+    (pin "2" (uuid "5da5d2c7-91b5-5e51-a068-910871ab8641"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 203.20 127.00 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "2bd01c9f-3224-5db9-9179-905c768bfeb7")
+    (
+      property
+      "Reference"
+      "R2"
+      (at 203.20 134.62 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "30k"
+      (at 203.20 119.38 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 203.20 127.00 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 203.20 127.00 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "30k"
+      (at 203.20 127.00 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 203.20 127.00 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "5535ad6f-cc6b-5b6b-a944-c42a4fb516cb"))
+    (pin "2" (uuid "9f5aea14-eb08-5543-95c4-15eb257d340a"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R2") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 419.10 215.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "e44b21ba-19fe-5784-bcdc-47bb2c3a51b0")
+    (
+      property
+      "Reference"
+      "R30"
+      (at 419.10 223.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "0r"
+      (at 419.10 208.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 419.10 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 419.10 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "0r"
+      (at 419.10 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 419.10 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "8080dcfd-f870-57f0-afb2-efa8810805f8"))
+    (pin "2" (uuid "24fee81a-ce90-520d-895b-d128ff8fcb42"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R30") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:EG800K")
+    (at 508.00 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "8c5c22d0-e787-5c67-8920-449bb599ef74")
+    (
+      property
+      "Reference"
+      "U2"
+      (at 508.00 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "EG800K"
+      (at 508.00 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 508.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 508.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "EG800K"
+      (at 508.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 508.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ba082231-79cc-5038-98e7-213d65a85df3"))
+    (pin "2" (uuid "d57dca1a-ae50-5ddc-87b8-2761f829ef2f"))
+    (pin "3" (uuid "391f7405-1765-5c42-a614-a5dfd289b753"))
+    (pin "4" (uuid "a169a1fa-8501-5798-9a2e-302b66b151dd"))
+    (pin "5" (uuid "acdb1e03-9cb7-5081-8c49-fcbb359bfee6"))
+    (pin "6" (uuid "b4db7d38-d1da-5048-ac12-b3fb0d076173"))
+    (pin "7" (uuid "e6e98405-ef5c-5a1a-9c85-ddaa7040ea77"))
+    (pin "8" (uuid "a6defe1d-497b-5873-a632-9c6671a5c089"))
+    (pin "9" (uuid "db29a226-be46-597f-83f0-63fb58b28c0e"))
+    (pin "10" (uuid "c1cb8f37-9ff0-5a92-a1e2-f451a58c44d7"))
+    (pin "11" (uuid "ba39253a-6a7d-5c36-830f-b4529ee83611"))
+    (pin "12" (uuid "a902798b-c7f7-5655-bad5-427381a30a7c"))
+    (pin "13" (uuid "8f18ceff-af9f-54ef-aa7b-95a7ea8e60be"))
+    (pin "14" (uuid "41ef528b-f907-5e96-a018-33ed1b4515d5"))
+    (pin "15" (uuid "d38f5704-e65a-531e-91e5-98e6da922712"))
+    (pin "16" (uuid "a92a2ce5-1d27-590b-a4f7-592f6254b1e8"))
+    (pin "17" (uuid "644d5b1e-c5fa-5f86-b874-0a626ab22d11"))
+    (pin "18" (uuid "b2d185a8-0d88-5f11-b1a0-dcd6c922caa0"))
+    (pin "19" (uuid "8c94ee1a-d467-524a-8178-7baf7820b655"))
+    (pin "20" (uuid "b935858a-910b-5ec9-81cf-20743b617299"))
+    (pin "21" (uuid "b46d92b1-733d-5660-96ac-c36650bced82"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "U2") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 965.20 101.60 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "1a690679-e375-57c1-85fb-da8512d269da")
+    (
+      property
+      "Reference"
+      "J8"
+      (at 965.20 109.22 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "AUX"
+      (at 965.20 93.98 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 965.20 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 965.20 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "AUX"
+      (at 965.20 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 965.20 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "96de4640-430c-5cb6-a7dd-47d87c5772f2"))
+    (pin "2" (uuid "aff7924c-3c99-58b3-8bdd-7a8e511cbbe3"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J8") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 1016.00 101.60 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "2af07f8a-4665-569f-969f-c23ff28d99d0")
+    (
+      property
+      "Reference"
+      "J9"
+      (at 1016.00 109.22 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "DBG"
+      (at 1016.00 93.98 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 1016.00 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 1016.00 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "DBG"
+      (at 1016.00 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 1016.00 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "79aca1ef-09f1-586a-b4b1-10e506a2f917"))
+    (pin "2" (uuid "18097998-99f5-5e14-87a3-ff933ce8d402"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J9") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 25.40 101.60 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "c7bb5576-7439-5862-ba21-aec5191d9374")
+    (
+      property
+      "Reference"
+      "J3"
+      (at 25.40 109.22 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "3V3"
+      (at 25.40 93.98 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 25.40 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 25.40 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "3.3 V header"
+      (at 25.40 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 25.40 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "e16a8a4e-df9e-5512-a9be-12c277af282a"))
+    (pin "2" (uuid "0b061d42-b5ff-5c0f-a2b1-7e743bc47edc"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J3") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TXB0108")
+    (at 101.60 101.60 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "6caa706d-3f61-536e-9e45-50d8b7cdd029")
+    (
+      property
+      "Reference"
+      "U3"
+      (at 101.60 109.22 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TXB0108PW"
+      (at 101.60 93.98 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 101.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 101.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "TXB0108PW"
+      (at 101.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 101.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "dfdad1bc-9728-5bc2-a56b-41707e9d5dc6"))
+    (pin "2" (uuid "15fbb475-0ecb-5d8f-a70f-154223ceaf90"))
+    (pin "3" (uuid "9d0a50e0-1f16-5d3a-a064-574d86348578"))
+    (pin "4" (uuid "322fefba-bd34-50fc-88fe-941f0373004b"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "U3") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 177.80 101.60 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "3c19e91e-52c8-5d88-bdb3-df41ab7018c2")
+    (
+      property
+      "Reference"
+      "J4"
+      (at 177.80 109.22 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "UART"
+      (at 177.80 93.98 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 177.80 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 177.80 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "UART"
+      (at 177.80 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 177.80 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "baf63296-bcf3-559b-84a4-f480052d00f4"))
+    (pin "2" (uuid "c5df8661-5fc3-5525-94a4-407ac0c230c4"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J4") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 609.60 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "c89270fc-c00f-5bc1-86b6-6bddc770726d")
+    (
+      property
+      "Reference"
+      "J5"
+      (at 609.60 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "SIM"
+      (at 609.60 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 609.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 609.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "SIM"
+      (at 609.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 609.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "6c119767-8e72-53cd-b3fc-9b951e097d01"))
+    (pin "2" (uuid "b853bad8-1543-50e9-a6bd-3989303369e6"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J5") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 660.40 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "3f51c1b2-b50c-5b7a-943f-849ad031afe8")
+    (
+      property
+      "Reference"
+      "J6"
+      (at 660.40 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "U.FL"
+      (at 660.40 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 660.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 660.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "U.FL"
+      (at 660.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 660.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "0fe8c954-b90b-58d1-8a32-cfa2923cbbbf"))
+    (pin "2" (uuid "3929e0bb-895d-5ffd-9778-6106c9fc0f75"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J6") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:J")
+    (at 711.20 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "71f18b63-c2f9-54cb-aec4-78239fcdc407")
+    (
+      property
+      "Reference"
+      "J7"
+      (at 711.20 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TP2P"
+      (at 711.20 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 711.20 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 711.20 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "2-pole test point"
+      (at 711.20 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 711.20 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "9e5d094b-98d4-5b8b-9841-41417862e5c2"))
+    (pin "2" (uuid "3db5cedd-46d5-503a-bb6b-0ef421e920b0"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "J7") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LDO3")
+    (at 609.60 101.60 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "3489e9e7-bef1-5f59-83c9-5909da2c7a21")
+    (
+      property
+      "Reference"
+      "U9"
+      (at 609.60 109.22 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "MYSTERY_LDO"
+      (at 609.60 93.98 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 609.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 609.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "MYSTERY_LDO"
+      (at 609.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 609.60 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "dae42ed6-711a-563f-95bc-15b8aff42929"))
+    (pin "2" (uuid "d452b50e-b7bf-54c5-b173-fef8843b992f"))
+    (pin "3" (uuid "f247335c-aff4-5a40-ac4e-6ba2976468e1"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "U9") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:Q_PMOS")
+    (at 762.00 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "44475d1f-a097-5102-8af6-e9c0924a3a23")
+    (
+      property
+      "Reference"
+      "Q2"
+      (at 762.00 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PMOS"
+      (at 762.00 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 762.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 762.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "PMOS"
+      (at 762.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 762.00 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "34dc0ed7-279a-5230-9f51-0f808e62e7cc"))
+    (pin "2" (uuid "dc1ab784-1374-5b9d-a386-241341e7a669"))
+    (pin "3" (uuid "87fb0cb6-5501-598c-b3ba-c82993065616"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "Q2") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 812.80 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "0725f2f2-e1d0-5978-afc9-ea09690d982b")
+    (
+      property
+      "Reference"
+      "C5"
+      (at 812.80 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "1.8pf"
+      (at 812.80 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 812.80 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 812.80 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "1.8pf"
+      (at 812.80 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 812.80 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "b00af025-1ffc-52e6-b556-7c02a6c31784"))
+    (pin "2" (uuid "830e7c65-48f1-5733-b054-d8ec9ad2c67b"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C5") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 863.60 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "f2532ee2-d663-511a-a0fa-d5fe85490495")
+    (
+      property
+      "Reference"
+      "C6"
+      (at 863.60 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "NM"
+      (at 863.60 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 863.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 863.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "NM"
+      (at 863.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 863.60 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "27da1499-2fb3-56e9-8c77-1aad43551315"))
+    (pin "2" (uuid "45c7d303-c163-5a4f-a18c-448f07459802"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C6") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:C")
+    (at 914.40 190.50 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "add69d4e-afc1-5521-b956-9b9a2767a71f")
+    (
+      property
+      "Reference"
+      "C8"
+      (at 914.40 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      ""
+      (at 914.40 182.88 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 914.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 914.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "empty value"
+      (at 914.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 914.40 190.50 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "c7cb073f-ec57-5552-865b-3b081353e322"))
+    (pin "2" (uuid "4554f51e-afb6-5071-a119-cf3996ea9889"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "C8") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:BC817")
+    (at 254.00 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "40d43c01-2924-5170-912c-1f0729b6a26d")
+    (
+      property
+      "Reference"
+      "Q1"
+      (at 254.00 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "BC817"
+      (at 254.00 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 254.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 254.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "BC817"
+      (at 254.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 254.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "3d47278a-3b42-549a-9482-af009ba90f74"))
+    (pin "2" (uuid "78aecf14-b87c-5b5b-b060-4e14e5221c37"))
+    (pin "3" (uuid "f79c01b9-d623-5831-90a0-49ff3d09c551"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "Q1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 254.00 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "06beb59b-0990-5b0f-9026-ff988be77519")
+    (
+      property
+      "Reference"
+      "R40"
+      (at 254.00 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "4.7k"
+      (at 254.00 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 254.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 254.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "4.7k"
+      (at 254.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 254.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "06e81189-2070-5aa7-9e7a-c31592a5a1de"))
+    (pin "2" (uuid "bd126539-5379-5c2b-aab2-4ae9448f5fba"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R40") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 234.95 50.80 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "a8b00051-6bae-5f25-911d-f1e2f6d3290f")
+    (
+      property
+      "Reference"
+      "R44"
+      (at 234.95 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "47k"
+      (at 234.95 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 234.95 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 234.95 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "47k"
+      (at 234.95 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 234.95 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "96133ba7-d712-5bee-a931-2cdb164403fd"))
+    (pin "2" (uuid "fecf2c68-3774-5eb0-99fe-fcb5fadabd76"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R44") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 279.40 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "de3d650b-7a96-5d66-b5b5-78e1008c87e7")
+    (
+      property
+      "Reference"
+      "R48"
+      (at 279.40 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "1k"
+      (at 279.40 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 279.40 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 279.40 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "1k"
+      (at 279.40 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 279.40 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a9f638d0-0260-550b-9bc6-184a56d80dcc"))
+    (pin "2" (uuid "874d3226-8c2b-558b-b26f-e201587b8845"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R48") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LED")
+    (at 279.40 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "4c991d38-577b-5352-b120-2fb289471805")
+    (
+      property
+      "Reference"
+      "D10"
+      (at 279.40 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PLCC-2835"
+      (at 279.40 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 279.40 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 279.40 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "PLCC-2835"
+      (at 279.40 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 279.40 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a1695d5e-c8ee-5730-8075-3018064a9e43"))
+    (pin "2" (uuid "8002ce27-25d3-5f84-a7a9-866f8edb437c"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "D10") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:BC817")
+    (at 355.60 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "db178cba-d40f-5685-8f09-b3b0d89c91d5")
+    (
+      property
+      "Reference"
+      "Q3"
+      (at 355.60 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "BC817"
+      (at 355.60 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 355.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 355.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "BC817"
+      (at 355.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 355.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "424aec73-8e01-59bc-bf8a-790b24483e39"))
+    (pin "2" (uuid "474a6b57-edc6-538c-8fe8-95bc79d32b75"))
+    (pin "3" (uuid "e15e0473-fc54-5970-8b8d-74ffb9949477"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "Q3") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 355.60 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "5539f76f-d4bb-54ec-8640-34f5c396910c")
+    (
+      property
+      "Reference"
+      "R41"
+      (at 355.60 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "4.7k"
+      (at 355.60 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 355.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 355.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "4.7k"
+      (at 355.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 355.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "5e17ef72-e23c-54e5-9cb1-d4e4fc2d36fc"))
+    (pin "2" (uuid "bf22bcdd-410e-529f-bce7-6a5cac734f33"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R41") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 336.55 50.80 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "f1e2039a-e5f5-57c0-8ee9-62e39bce93f5")
+    (
+      property
+      "Reference"
+      "R45"
+      (at 336.55 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "47k"
+      (at 336.55 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 336.55 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 336.55 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "47k"
+      (at 336.55 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 336.55 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a1d10ef3-9ba2-5198-9b7e-d1763a920fda"))
+    (pin "2" (uuid "7fd382e3-eb6e-5a63-8426-13f476fef4b6"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R45") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 381.00 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "a58d0dde-1a52-5e3e-8a8d-fd7667adece2")
+    (
+      property
+      "Reference"
+      "R49"
+      (at 381.00 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "1k"
+      (at 381.00 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 381.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 381.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "1k"
+      (at 381.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 381.00 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "37ae2bd0-0e68-514f-9a30-7e935d52b217"))
+    (pin "2" (uuid "caaf4533-6191-597e-9109-344d2d4c0576"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R49") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LED")
+    (at 381.00 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "576b47eb-8d70-53bc-bb42-202734597c72")
+    (
+      property
+      "Reference"
+      "D11"
+      (at 381.00 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PLCC-2835"
+      (at 381.00 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 381.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 381.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "PLCC-2835"
+      (at 381.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 381.00 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "22a27c2f-b02c-58db-859d-b95e8c0987b7"))
+    (pin "2" (uuid "fefdc6f8-0341-5a75-8d17-19c9a7258a6c"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "D11") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:BC817")
+    (at 457.20 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "d0b1da55-cd17-5efe-84d8-4678a5101617")
+    (
+      property
+      "Reference"
+      "Q4"
+      (at 457.20 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "BC817"
+      (at 457.20 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 457.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 457.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "BC817"
+      (at 457.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 457.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "48ee86b5-668a-5c95-8333-20b421978522"))
+    (pin "2" (uuid "dcd24097-ef46-592f-afc8-cea0abf623a7"))
+    (pin "3" (uuid "1c517745-9b75-5034-b870-98eb4b4c79fb"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "Q4") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 457.20 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "16530fdb-e6dd-51dc-acea-fd23cc4f9417")
+    (
+      property
+      "Reference"
+      "R42"
+      (at 457.20 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "4.7k"
+      (at 457.20 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 457.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 457.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "4.7k"
+      (at 457.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 457.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "e1dda55c-e123-56ea-a77b-26c048f5e149"))
+    (pin "2" (uuid "ea1f3f3b-4cf8-573e-8ad2-05b406955cb6"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R42") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 438.15 50.80 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "5129e89f-87a6-55a0-b3fd-f3bbef4395ec")
+    (
+      property
+      "Reference"
+      "R46"
+      (at 438.15 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "47k"
+      (at 438.15 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 438.15 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 438.15 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "47k"
+      (at 438.15 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 438.15 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "d7e303a1-795f-5943-94ce-e4f022d7bf78"))
+    (pin "2" (uuid "7a4aa44e-2d5f-5e4c-b4cb-fc0fcb1c6e55"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R46") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 482.60 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "62992e92-4ed3-53c8-935c-b096c0d7af94")
+    (
+      property
+      "Reference"
+      "R50"
+      (at 482.60 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "1k"
+      (at 482.60 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 482.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 482.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "1k"
+      (at 482.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 482.60 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "957c239e-7756-5115-b2d9-b89c9c8d352d"))
+    (pin "2" (uuid "31197dc4-7b7f-5783-b896-4dba26c3bbbc"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R50") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LED")
+    (at 482.60 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "a7739053-7c51-53ef-8a64-580421e605d8")
+    (
+      property
+      "Reference"
+      "D12"
+      (at 482.60 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PLCC-2835"
+      (at 482.60 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 482.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 482.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "PLCC-2835"
+      (at 482.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 482.60 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "535c601a-b4b4-5a21-b332-819b26e896c6"))
+    (pin "2" (uuid "5c641413-bd44-542f-99ec-634d5c12c441"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "D12") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:BC817")
+    (at 558.80 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "99dc9648-c358-5fac-b322-826e148c7aab")
+    (
+      property
+      "Reference"
+      "Q5"
+      (at 558.80 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "BC817"
+      (at 558.80 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 558.80 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 558.80 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "BC817"
+      (at 558.80 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 558.80 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "7e2e26b8-c4b8-5a02-bd13-fac128ee2522"))
+    (pin "2" (uuid "88100fe5-38cf-5195-b163-6b465d9ec636"))
+    (pin "3" (uuid "ed93c8fb-dfb8-5e29-ad90-0d7525c0867b"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "Q5") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 558.80 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "35bb5adb-8e57-53b8-a6b5-24fa725ddaa8")
+    (
+      property
+      "Reference"
+      "R43"
+      (at 558.80 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "4.7k"
+      (at 558.80 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 558.80 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 558.80 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "4.7k"
+      (at 558.80 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 558.80 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "984cb1d6-d18d-58e1-90a1-93a183da2cda"))
+    (pin "2" (uuid "caefb4b8-6cc2-58de-8902-02a44e07b510"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R43") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 539.75 50.80 270)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "1b6887b7-3a22-53e8-84f8-2e468423d918")
+    (
+      property
+      "Reference"
+      "R47"
+      (at 539.75 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "47k"
+      (at 539.75 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 539.75 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 539.75 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "47k"
+      (at 539.75 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 539.75 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "f4a1e02c-8f6b-5b5e-a93c-2d267c1b6ac4"))
+    (pin "2" (uuid "99f27901-1dd8-5c9b-94da-9db9a85042c2"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R47") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:R")
+    (at 584.20 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "02f24913-57bb-5b90-afd1-a6dcae8091a1")
+    (
+      property
+      "Reference"
+      "R51"
+      (at 584.20 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "1k"
+      (at 584.20 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 584.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 584.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "1k"
+      (at 584.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "1%"
+      (at 584.20 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "e0140e8a-83d0-5d46-a303-724a4edbdfa8"))
+    (pin "2" (uuid "d3339801-1348-5857-9fc5-ee3ceff2db8e"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "R51") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:LED")
+    (at 584.20 50.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "477e9124-02a8-54f4-b6b6-cc03e371f5aa")
+    (
+      property
+      "Reference"
+      "D13"
+      (at 584.20 58.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "PLCC-2835"
+      (at 584.20 43.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 584.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 584.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "PLCC-2835"
+      (at 584.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 584.20 50.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "454f2582-f35d-5ae1-a141-c22f177a84e7"))
+    (pin "2" (uuid "447484ca-3d15-5985-a3e8-d565c9bc33f5"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "D13") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 38.10 200.66 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "68fef422-e00b-5a83-81b6-1bf0d4272787")
+    (
+      property
+      "Reference"
+      "TP1"
+      (at 38.10 208.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 38.10 193.04 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 38.10 200.66 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 38.10 200.66 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_VIN"
+      (at 38.10 200.66 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 38.10 200.66 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ee3b9290-67c2-5b99-8167-ee1d07a7afaa"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP1") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 316.23 215.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "40d06082-e378-5461-a11c-a8ba4988f5fc")
+    (
+      property
+      "Reference"
+      "TP2"
+      (at 316.23 223.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 316.23 208.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 316.23 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 316.23 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_VBAT"
+      (at 316.23 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 316.23 215.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "5fc8d798-5461-5bd5-b099-d9ab95df8c5c"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP2") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 207.01 198.12 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "ec416fff-168f-5d60-8b04-0346348ca009")
+    (
+      property
+      "Reference"
+      "TP3"
+      (at 207.01 205.74 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 207.01 190.50 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 207.01 198.12 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 207.01 198.12 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_FB"
+      (at 207.01 198.12 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 207.01 198.12 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "53ae32b0-bc6f-5f9b-9449-c5800a84fe82"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP3") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 532.13 177.80 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "90705a6d-7ee0-535b-b266-a0e2bd779a92")
+    (
+      property
+      "Reference"
+      "TP4"
+      (at 532.13 185.42 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 532.13 170.18 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 532.13 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 532.13 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_VDD_EXT"
+      (at 532.13 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 532.13 177.80 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "927009d7-7baf-5949-a573-b1b7d85a31af"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP4") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 165.10 166.37 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "e6bfcfbd-e20c-5d92-bee7-81d7c6ba4896")
+    (
+      property
+      "Reference"
+      "TP5"
+      (at 165.10 173.99 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 165.10 158.75 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 165.10 166.37 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 165.10 166.37 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_3V3"
+      (at 165.10 166.37 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 165.10 166.37 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "67b652dd-3a17-5b62-998f-f2c226a55c6e"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP5") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 290.83 88.90 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "d449f4cf-9741-51a6-8dd0-d863749226ec")
+    (
+      property
+      "Reference"
+      "TP8"
+      (at 290.83 96.52 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 290.83 81.28 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 290.83 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 290.83 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_LED0_A"
+      (at 290.83 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 290.83 88.90 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ea863f09-1e86-511b-8738-56baf0d36100"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP8") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 626.11 101.60 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "e2ebef85-908d-549b-9ffa-acd2b661fbed")
+    (
+      property
+      "Reference"
+      "TP9"
+      (at 626.11 109.22 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 626.11 93.98 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 626.11 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 626.11 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on NET_MYSTERY"
+      (at 626.11 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 626.11 101.60 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "a95a1f68-ee81-5cf6-9fcf-5e2d85552862"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP9") (unit 1))
+      )
+    )
+  )
+  (
+    symbol
+    (lib_id "testgen:TP")
+    (at 38.10 205.74 0)
+    (unit 1)
+    (body_style 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files no)
+    (dnp no)
+    (uuid "0282a88c-8a4b-57dd-a224-e6e8c4a25af5")
+    (
+      property
+      "Reference"
+      "TP10"
+      (at 38.10 213.36 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Value"
+      "TestPoint"
+      (at 38.10 198.12 0)
+      (show_name no)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Footprint"
+      "standin:ref"
+      (at 38.10 205.74 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Datasheet"
+      "~"
+      (at 38.10 205.74 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Description"
+      "Test point on GND"
+      (at 38.10 205.74 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (
+      property
+      "Tolerance"
+      "n/a"
+      (at 38.10 205.74 0)
+      (hide yes)
+      (effects (font (size 1.27 1.27)))
+    )
+    (pin "1" (uuid "ef8f2cfe-7ffb-50e3-ab02-1ca1f1479d91"))
+    (
+      instances
+      (
+        project
+        "standin_lte_breakout"
+        (path "/79fa9b34-40bc-5dc7-a7f7-1eceedf2ea3e" (reference "TP10") (unit 1))
+      )
+    )
+  )
+  (sheet_instances (path "/" (page "1")))
+)

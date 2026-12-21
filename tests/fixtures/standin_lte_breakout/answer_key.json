@@ -1,0 +1,20 @@
+{
+  "math": {
+    "vbat": "Vout = 0.6 * (1 + 160/30) = 0.6 * 190/30 = 3.8 V exactly. Worst case, 1% resistors and 1% Vref: Rtop 158400..161600, Rbot 29700..30300, Vref 0.594..0.606. min = 0.594 * (158400+30300)/30300 = 0.594 * 188700/30300. max = 0.606 * (161600+29700)/29700 = 0.606 * 191300/29700.",
+    "fb": "The regulator holds FB at Vref. 0.6 V ±1% is 0.594 to 0.606 V.",
+    "vin": "Board config 5.0 V ±2% is 4.90 to 5.10 V. The SMAJ5.0CA is a shunt TVS and does not drop DC.",
+    "v3v3": "Header input 3.3 V ±2% is 3.234 to 3.366 V.",
+    "vdd_ext": "Module pin rule VDD_EXT = 1.8 V ±5% is 1.71 to 1.89 V. Not computed from the buck.",
+    "vbat_ohms": "Feedback divider R1+R2 = 190000 ohm. ±1% on each resistor is 188100 to 191900 ohm.",
+    "led": "Anode voltage = Vf + Vce(sat) = 2.0 + 0.2 = 2.2 V, with Vf ±0.2 V and Vce 0.05 to 0.30 V, so 1.85 to 2.50 V. Current = (3.3 - 2.2) / 1000 = 1.10 mA."
+  },
+  "nodes": {
+    "NET_VIN": {"min": 4.9, "typ": 5.0, "max": 5.1, "unit": "V"},
+    "NET_VBAT": {"min": 3.6992673267, "typ": 3.8, "max": 3.9032929293, "unit": "V"},
+    "NET_FB": {"min": 0.594, "typ": 0.6, "max": 0.606, "unit": "V"},
+    "NET_VDD_EXT": {"min": 1.71, "typ": 1.8, "max": 1.89, "unit": "V"},
+    "NET_3V3": {"min": 3.234, "typ": 3.3, "max": 3.366, "unit": "V"},
+    "NET_VBAT_OHMS": {"min": 188100, "typ": 190000, "max": 191900, "unit": "ohm"},
+    "NET_LED0_A": {"min": 1.85, "typ": 2.2, "max": 2.5, "unit": "V"}
+  }
+}

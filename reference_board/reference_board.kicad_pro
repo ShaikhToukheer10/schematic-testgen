@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "filename": "reference_board.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "4af60e44-5611-5980-804c-5075e058c3cf",
+      ""
+    ]
+  ],
+  "text_variables": {},
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "libraries": {
+    "pinned_symbol_libs": [],
+    "pinned_footprint_libs": []
+  },
+  "board": {},
+  "pcbnew": {},
+  "erc": {},
+  "net_settings": {}
+}
