@@ -1,0 +1,32 @@
+Designator,Name,Footprint,Quantity,Manufacturer Part,Supplier Part,Tolerance
+J1,5V_IN,standin:ref,1,STANDIN,C0000,n/a
+"D1, D2",SMAJ5.0CA,standin:ref,2,STANDIN,C0000,n/a
+"C1, C9",100nf,standin:ref,2,STANDIN,C0000,n/a
+U1,SY21195IADC,standin:ref,1,STANDIN,C0000,n/a
+L1,3.3uh,standin:ref,1,STANDIN,C0000,n/a
+C2,22uf/10v,standin:ref,1,STANDIN,C0000,n/a
+C3,100uF,standin:ref,1,STANDIN,C0000,n/a
+C4,0.1uf,standin:ref,1,STANDIN,C0000,n/a
+R1,160k,standin:ref,1,STANDIN,C0000,1%
+R2,30k,standin:ref,1,STANDIN,C0000,1%
+R30,0r,standin:ref,1,STANDIN,C0000,n/a
+U2,EG800K,standin:ref,1,STANDIN,C0000,n/a
+J8,AUX,standin:ref,1,STANDIN,C0000,n/a
+J9,DBG,standin:ref,1,STANDIN,C0000,n/a
+J3,3V3,standin:ref,1,STANDIN,C0000,n/a
+U3,TXB0108PW,standin:ref,1,STANDIN,C0000,n/a
+J4,UART,standin:ref,1,STANDIN,C0000,n/a
+J5,SIM,standin:ref,1,STANDIN,C0000,n/a
+J6,U.FL,standin:ref,1,STANDIN,C0000,n/a
+J7,TP2P,standin:ref,1,STANDIN,C0000,n/a
+U9,MYSTERY_LDO,standin:ref,1,STANDIN,C0000,n/a
+Q2,PMOS,standin:ref,1,STANDIN,C0000,n/a
+C5,1.8pf,standin:ref,1,STANDIN,C0000,n/a
+C6,NM,standin:ref,1,STANDIN,C0000,n/a
+C8,,standin:ref,1,STANDIN,C0000,n/a
+"Q1, Q3, Q4, Q5",BC817,standin:ref,4,STANDIN,C0000,n/a
+"R40, R41, R42, R43",4.7k,standin:ref,4,STANDIN,C0000,1%
+"R44, R45, R46, R47",47k,standin:ref,4,STANDIN,C0000,1%
+"R48, R49, R50, R51",1k,standin:ref,4,STANDIN,C0000,1%
+"D10, D11, D12, D13",PLCC-2835,standin:ref,4,STANDIN,C0000,n/a
+"TP1, TP2, TP3, TP4, TP5, TP8, TP9, TP10",TestPoint,standin:ref,8,STANDIN,C0000,n/a

@@ -43,8 +43,22 @@ def _header_map(fieldnames: list[str]) -> dict[str, str]:
     return {name.strip().lower(): name for name in fieldnames if name}
 
 
+def _read_bom_text(path: Path) -> str:
+    data = Path(path).read_bytes()
+    if data.startswith(b"\xff\xfe") or data.startswith(b"\xfe\xff"):
+        return data.decode("utf-16")
+    if data.startswith(b"\xef\xbb\xbf"):
+        return data.decode("utf-8-sig")
+    for encoding in ("utf-8-sig", "utf-8", "utf-16"):
+        try:
+            return data.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return data.decode("utf-8", errors="replace")
+
+
 def load_bom_parts(path: Path) -> list[BomPart]:
-    raw = Path(path).read_text(encoding="utf-8-sig")
+    raw = _read_bom_text(Path(path))
     sample = raw[:2000]
     reader = csv.DictReader(raw.splitlines(), dialect=_detect_dialect(sample))
     if not reader.fieldnames:
@@ -61,15 +75,26 @@ def load_bom_parts(path: Path) -> list[BomPart]:
         raise ValueError(f"BOM {path} has no Reference, Refs, or Designator column")
     value_key = (
         headers.get("value")
+        or headers.get("comment")
+        or headers.get("name")
         or headers.get("designation")
         or headers.get("description")
     )
-    footprint_key = headers.get("footprint")
+    footprint_key = headers.get("footprint") or headers.get("package")
     tolerance_key = headers.get("tolerance")
-    description_key = headers.get("description") or headers.get("designation")
+    description_key = (
+        headers.get("description")
+        or headers.get("designation")
+        or headers.get("comment")
+        or headers.get("name")
+    )
     mpn_key = (
         headers.get("manufacturer part number")
+        or headers.get("manufacturer part")
         or headers.get("mpn")
+        or headers.get("supplier part")
+        or headers.get("lcsc part")
+        or headers.get("lcsc part #")
         or headers.get("supplier and ref")
         or headers.get("supplier and reference")
     )

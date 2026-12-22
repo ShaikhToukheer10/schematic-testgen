@@ -2,7 +2,7 @@
 
 Six stages, wired up as this package grows:
 
-1. parser — KiCad schematic, netlist, and CSV BOM
+1. parser — KiCad, EasyEDA, or Altium schematic/netlist, and CSV BOM
 2. graph builder — directed net/part graph
 3. node solver — ngspice/PySpice plus block rules, with tolerances
 4. LLM writer — plain-English steps from an OpenAI-compatible API
