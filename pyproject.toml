@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "schematic-testgen"
 version = "0.1.0"
-description = "Generate technician test steps from a KiCad schematic, netlist, and BOM."
+description = "Generate technician test steps from a KiCad, EasyEDA, or Altium schematic and BOM."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -20,6 +20,7 @@ dependencies = [
     "fpdf2>=2.7.9",
     "jsonschema>=4.23",
     "PyYAML>=6.0",
+    "olefile>=0.47",
 ]
 
 [project.optional-dependencies]

@@ -13,8 +13,8 @@ from testgen.exporter.pdf_sheet import write_technician_pdf
 from testgen.exporter.template import build_template
 from testgen.exporter.wording import instruction
 from testgen.grounding import maybe_reword
+from testgen.adapters.registry import EDA_CHOICES, load_graph
 from testgen.parse.board_config import BoardConfigError, load_board_config
-from testgen.parse.schematic import build_graph, find_schematic
 from testgen.solve.engine import derive_ir
 
 
@@ -25,10 +25,10 @@ def run_pipeline(
     out_dir: Path,
     *,
     llm_client=None,
+    eda: str = "auto",
 ) -> Path:
-    schematic = find_schematic(source)
     config = load_board_config(board_config)
-    graph = build_graph(schematic, bom)
+    graph = load_graph(source, bom, eda=eda)
     ir = derive_ir(graph, config)
     instructions = None
     if llm_client is not None or __import__("os").environ.get("LLM_BASE_URL"):
@@ -52,13 +52,18 @@ def run_pipeline(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="testgen run")
-    parser.add_argument("schematic", type=Path, help="KiCad project directory or .kicad_sch")
+    parser.add_argument(
+        "schematic",
+        type=Path,
+        help="Project directory or schematic file (KiCad, EasyEDA, or Altium)",
+    )
     parser.add_argument("--bom", type=Path, required=True)
     parser.add_argument("--board-config", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--eda", choices=EDA_CHOICES, default="auto")
     args = parser.parse_args(argv)
     try:
-        path = run_pipeline(args.schematic, args.bom, args.board_config, args.out)
+        path = run_pipeline(args.schematic, args.bom, args.board_config, args.out, eda=args.eda)
     except BoardConfigError as exc:
         print(str(exc), file=sys.stderr)
         return 2

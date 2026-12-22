@@ -1,0 +1,1732 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "gge1": {
+      "props": {
+        "Designator": "J1",
+        "Value": "5V_IN",
+        "Name": "5V_IN",
+        "FootprintName": "standin:ref",
+        "Description": "2-pin screw terminal",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_VIN",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge2": {
+      "props": {
+        "Designator": "D1",
+        "Value": "SMAJ5.0CA",
+        "Name": "SMAJ5.0CA",
+        "FootprintName": "standin:ref",
+        "Description": "TVS",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "K",
+          "number": "1",
+          "net": "NET_VIN",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "A",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge3": {
+      "props": {
+        "Designator": "D2",
+        "Value": "SMAJ5.0CA",
+        "Name": "SMAJ5.0CA",
+        "FootprintName": "standin:ref",
+        "Description": "TVS",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "K",
+          "number": "1",
+          "net": "NET_VIN",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "A",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge4": {
+      "props": {
+        "Designator": "C1",
+        "Value": "100nf",
+        "Name": "100nf",
+        "FootprintName": "standin:ref",
+        "Description": "100nf",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_VIN",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge5": {
+      "props": {
+        "Designator": "C9",
+        "Value": "100nf",
+        "Name": "100nf",
+        "FootprintName": "standin:ref",
+        "Description": "100nf",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge6": {
+      "props": {
+        "Designator": "U1",
+        "Value": "SY21195IADC",
+        "Name": "SY21195IADC",
+        "FootprintName": "standin:ref",
+        "Description": "synchronous buck",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "FB",
+          "number": "1",
+          "net": "NET_FB",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "EN",
+          "number": "2",
+          "net": "NET_VIN",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "GND",
+          "number": "3",
+          "net": "GND",
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        "4": {
+          "name": "IN",
+          "number": "4",
+          "net": "NET_VIN",
+          "props": {
+            "Pin Number": "4"
+          }
+        },
+        "5": {
+          "name": "LX",
+          "number": "5",
+          "net": "NET_LX",
+          "props": {
+            "Pin Number": "5"
+          }
+        },
+        "6": {
+          "name": "BS",
+          "number": "6",
+          "net": "NET_BS",
+          "props": {
+            "Pin Number": "6"
+          }
+        }
+      }
+    },
+    "gge7": {
+      "props": {
+        "Designator": "L1",
+        "Value": "3.3uh",
+        "Name": "3.3uh",
+        "FootprintName": "standin:ref",
+        "Description": "3.3uh",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_LX",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge8": {
+      "props": {
+        "Designator": "C2",
+        "Value": "22uf/10v",
+        "Name": "22uf/10v",
+        "FootprintName": "standin:ref",
+        "Description": "22uf/10v",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge9": {
+      "props": {
+        "Designator": "C3",
+        "Value": "100uF",
+        "Name": "100uF",
+        "FootprintName": "standin:ref",
+        "Description": "100uF",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "+",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "-",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge10": {
+      "props": {
+        "Designator": "C4",
+        "Value": "0.1uf",
+        "Name": "0.1uf",
+        "FootprintName": "standin:ref",
+        "Description": "0.1uf",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_BS",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_LX",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge11": {
+      "props": {
+        "Designator": "R1",
+        "Value": "160k",
+        "Name": "160k",
+        "FootprintName": "standin:ref",
+        "Description": "160k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_FB",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge12": {
+      "props": {
+        "Designator": "R2",
+        "Value": "30k",
+        "Name": "30k",
+        "FootprintName": "standin:ref",
+        "Description": "30k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_FB",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge13": {
+      "props": {
+        "Designator": "R30",
+        "Value": "0r",
+        "Name": "0r",
+        "FootprintName": "standin:ref",
+        "Description": "0r",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_VBAT_LINK",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge14": {
+      "props": {
+        "Designator": "U2",
+        "Value": "EG800K",
+        "Name": "EG800K",
+        "FootprintName": "standin:ref",
+        "Description": "EG800K",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VBAT",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "GND",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "VDD_EXT",
+          "number": "3",
+          "net": "NET_VDD_EXT",
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        "4": {
+          "name": "RESET",
+          "number": "4",
+          "net": "~{RESET}",
+          "props": {
+            "Pin Number": "4"
+          }
+        },
+        "5": {
+          "name": "MAIN_TXD",
+          "number": "5",
+          "net": "NET_MAIN_TXD",
+          "props": {
+            "Pin Number": "5"
+          }
+        },
+        "6": {
+          "name": "MAIN_RXD",
+          "number": "6",
+          "net": "NET_MAIN_RXD",
+          "props": {
+            "Pin Number": "6"
+          }
+        },
+        "7": {
+          "name": "MAIN_RTS",
+          "number": "7",
+          "net": "NET_MAIN_RTS",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "8": {
+          "name": "MAIN_CTS",
+          "number": "8",
+          "net": "NET_MAIN_CTS",
+          "props": {
+            "Pin Number": "8"
+          }
+        },
+        "9": {
+          "name": "I2C_SDA",
+          "number": "9",
+          "net": "NET_I2C_SDA",
+          "props": {
+            "Pin Number": "9"
+          }
+        },
+        "10": {
+          "name": "I2C_SCL",
+          "number": "10",
+          "net": "NET_I2C_SCL",
+          "props": {
+            "Pin Number": "10"
+          }
+        },
+        "11": {
+          "name": "ADC0",
+          "number": "11",
+          "net": "NET_ADC0",
+          "props": {
+            "Pin Number": "11"
+          }
+        },
+        "12": {
+          "name": "NET_STATUS",
+          "number": "12",
+          "net": "NET_STATUS",
+          "props": {
+            "Pin Number": "12"
+          }
+        },
+        "13": {
+          "name": "USB_BOOT",
+          "number": "13",
+          "net": "NET_USB_BOOT",
+          "props": {
+            "Pin Number": "13"
+          }
+        },
+        "14": {
+          "name": "MAIN_DTR",
+          "number": "14",
+          "net": "NET_MAIN_DTR",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "15": {
+          "name": "MAIN_RI",
+          "number": "15",
+          "net": "NET_MAIN_RI",
+          "props": {
+            "Pin Number": "15"
+          }
+        },
+        "16": {
+          "name": "MAIN_DCD",
+          "number": "16",
+          "net": "NET_MAIN_DCD",
+          "props": {
+            "Pin Number": "16"
+          }
+        },
+        "17": {
+          "name": "AUX_TXD",
+          "number": "17",
+          "net": "NET_AUX_TXD",
+          "props": {
+            "Pin Number": "17"
+          }
+        },
+        "18": {
+          "name": "AUX_RXD",
+          "number": "18",
+          "net": "NET_AUX_RXD",
+          "props": {
+            "Pin Number": "18"
+          }
+        },
+        "19": {
+          "name": "DBG_TXD",
+          "number": "19",
+          "net": "NET_DBG_TXD",
+          "props": {
+            "Pin Number": "19"
+          }
+        },
+        "20": {
+          "name": "DBG_RXD",
+          "number": "20",
+          "net": "NET_DBG_RXD",
+          "props": {
+            "Pin Number": "20"
+          }
+        },
+        "21": {
+          "name": "ADC1",
+          "number": "21",
+          "net": "NET_ADC1",
+          "props": {
+            "Pin Number": "21"
+          }
+        }
+      }
+    },
+    "gge15": {
+      "props": {
+        "Designator": "J8",
+        "Value": "AUX",
+        "Name": "AUX",
+        "FootprintName": "standin:ref",
+        "Description": "AUX",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_AUX_TXD",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "NET_AUX_RXD",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge16": {
+      "props": {
+        "Designator": "J9",
+        "Value": "DBG",
+        "Name": "DBG",
+        "FootprintName": "standin:ref",
+        "Description": "DBG",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_DBG_TXD",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge17": {
+      "props": {
+        "Designator": "J3",
+        "Value": "3V3",
+        "Name": "3V3",
+        "FootprintName": "standin:ref",
+        "Description": "3.3 V header",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge18": {
+      "props": {
+        "Designator": "U3",
+        "Value": "TXB0108PW",
+        "Name": "TXB0108PW",
+        "FootprintName": "standin:ref",
+        "Description": "TXB0108PW",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VCCA",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "VCCB",
+          "number": "2",
+          "net": "NET_VDD_EXT",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "GND",
+          "number": "3",
+          "net": "GND",
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        "4": {
+          "name": "OE",
+          "number": "4",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "4"
+          }
+        }
+      }
+    },
+    "gge19": {
+      "props": {
+        "Designator": "J4",
+        "Value": "UART",
+        "Name": "UART",
+        "FootprintName": "standin:ref",
+        "Description": "UART",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_MAIN_TXD",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge20": {
+      "props": {
+        "Designator": "J5",
+        "Value": "SIM",
+        "Name": "SIM",
+        "FootprintName": "standin:ref",
+        "Description": "SIM",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_SIM",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge21": {
+      "props": {
+        "Designator": "J6",
+        "Value": "U.FL",
+        "Name": "U.FL",
+        "FootprintName": "standin:ref",
+        "Description": "U.FL",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_ANT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge22": {
+      "props": {
+        "Designator": "J7",
+        "Value": "TP2P",
+        "Name": "TP2P",
+        "FootprintName": "standin:ref",
+        "Description": "2-pole test point",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_VBAT_LINK",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge23": {
+      "props": {
+        "Designator": "U9",
+        "Value": "MYSTERY_LDO",
+        "Name": "MYSTERY_LDO",
+        "FootprintName": "standin:ref",
+        "Description": "MYSTERY_LDO",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IN",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "OUT",
+          "number": "2",
+          "net": "NET_MYSTERY",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "GND",
+          "number": "3",
+          "net": "GND",
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      }
+    },
+    "gge24": {
+      "props": {
+        "Designator": "Q2",
+        "Value": "PMOS",
+        "Name": "PMOS",
+        "FootprintName": "standin:ref",
+        "Description": "PMOS",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "G",
+          "number": "1",
+          "net": "NET_Q2_G",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "D",
+          "number": "2",
+          "net": "NET_Q2_D",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "S",
+          "number": "3",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      }
+    },
+    "gge25": {
+      "props": {
+        "Designator": "C5",
+        "Value": "1.8pf",
+        "Name": "1.8pf",
+        "FootprintName": "standin:ref",
+        "Description": "1.8pf",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_ANT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge26": {
+      "props": {
+        "Designator": "C6",
+        "Value": "NM",
+        "Name": "NM",
+        "FootprintName": "standin:ref",
+        "Description": "NM",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge27": {
+      "props": {
+        "Designator": "C8",
+        "Value": "",
+        "Name": "",
+        "FootprintName": "standin:ref",
+        "Description": "empty value",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge28": {
+      "props": {
+        "Designator": "Q1",
+        "Value": "BC817",
+        "Name": "BC817",
+        "FootprintName": "standin:ref",
+        "Description": "BC817",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "B",
+          "number": "1",
+          "net": "NET_Q1_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "C",
+          "number": "2",
+          "net": "NET_LED0_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "E",
+          "number": "3",
+          "net": "GND",
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      }
+    },
+    "gge29": {
+      "props": {
+        "Designator": "R40",
+        "Value": "4.7k",
+        "Name": "4.7k",
+        "FootprintName": "standin:ref",
+        "Description": "4.7k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_Q1_B",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge30": {
+      "props": {
+        "Designator": "R44",
+        "Value": "47k",
+        "Name": "47k",
+        "FootprintName": "standin:ref",
+        "Description": "47k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_Q1_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge31": {
+      "props": {
+        "Designator": "R48",
+        "Value": "1k",
+        "Name": "1k",
+        "FootprintName": "standin:ref",
+        "Description": "1k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_LED0_A",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge32": {
+      "props": {
+        "Designator": "D10",
+        "Value": "PLCC-2835",
+        "Name": "PLCC-2835",
+        "FootprintName": "standin:ref",
+        "Description": "PLCC-2835",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "number": "1",
+          "net": "NET_LED0_A",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "K",
+          "number": "2",
+          "net": "NET_LED0_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge33": {
+      "props": {
+        "Designator": "Q3",
+        "Value": "BC817",
+        "Name": "BC817",
+        "FootprintName": "standin:ref",
+        "Description": "BC817",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "B",
+          "number": "1",
+          "net": "NET_Q3_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "C",
+          "number": "2",
+          "net": "NET_LED1_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "E",
+          "number": "3",
+          "net": "GND",
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      }
+    },
+    "gge34": {
+      "props": {
+        "Designator": "R41",
+        "Value": "4.7k",
+        "Name": "4.7k",
+        "FootprintName": "standin:ref",
+        "Description": "4.7k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_Q3_B",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge35": {
+      "props": {
+        "Designator": "R45",
+        "Value": "47k",
+        "Name": "47k",
+        "FootprintName": "standin:ref",
+        "Description": "47k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_Q3_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge36": {
+      "props": {
+        "Designator": "R49",
+        "Value": "1k",
+        "Name": "1k",
+        "FootprintName": "standin:ref",
+        "Description": "1k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_LED1_A",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge37": {
+      "props": {
+        "Designator": "D11",
+        "Value": "PLCC-2835",
+        "Name": "PLCC-2835",
+        "FootprintName": "standin:ref",
+        "Description": "PLCC-2835",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "number": "1",
+          "net": "NET_LED1_A",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "K",
+          "number": "2",
+          "net": "NET_LED1_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge38": {
+      "props": {
+        "Designator": "Q4",
+        "Value": "BC817",
+        "Name": "BC817",
+        "FootprintName": "standin:ref",
+        "Description": "BC817",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "B",
+          "number": "1",
+          "net": "NET_Q4_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "C",
+          "number": "2",
+          "net": "NET_LED2_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "E",
+          "number": "3",
+          "net": "GND",
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      }
+    },
+    "gge39": {
+      "props": {
+        "Designator": "R42",
+        "Value": "4.7k",
+        "Name": "4.7k",
+        "FootprintName": "standin:ref",
+        "Description": "4.7k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_Q4_B",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge40": {
+      "props": {
+        "Designator": "R46",
+        "Value": "47k",
+        "Name": "47k",
+        "FootprintName": "standin:ref",
+        "Description": "47k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_Q4_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge41": {
+      "props": {
+        "Designator": "R50",
+        "Value": "1k",
+        "Name": "1k",
+        "FootprintName": "standin:ref",
+        "Description": "1k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_LED2_A",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge42": {
+      "props": {
+        "Designator": "D12",
+        "Value": "PLCC-2835",
+        "Name": "PLCC-2835",
+        "FootprintName": "standin:ref",
+        "Description": "PLCC-2835",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "number": "1",
+          "net": "NET_LED2_A",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "K",
+          "number": "2",
+          "net": "NET_LED2_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge43": {
+      "props": {
+        "Designator": "Q5",
+        "Value": "BC817",
+        "Name": "BC817",
+        "FootprintName": "standin:ref",
+        "Description": "BC817",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "B",
+          "number": "1",
+          "net": "NET_Q5_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "C",
+          "number": "2",
+          "net": "NET_LED3_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "E",
+          "number": "3",
+          "net": "GND",
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      }
+    },
+    "gge44": {
+      "props": {
+        "Designator": "R43",
+        "Value": "4.7k",
+        "Name": "4.7k",
+        "FootprintName": "standin:ref",
+        "Description": "4.7k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_Q5_B",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge45": {
+      "props": {
+        "Designator": "R47",
+        "Value": "47k",
+        "Name": "47k",
+        "FootprintName": "standin:ref",
+        "Description": "47k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_Q5_B",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge46": {
+      "props": {
+        "Designator": "R51",
+        "Value": "1k",
+        "Name": "1k",
+        "FootprintName": "standin:ref",
+        "Description": "1k",
+        "Tolerance": "1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "~",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "~",
+          "number": "2",
+          "net": "NET_LED3_A",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge47": {
+      "props": {
+        "Designator": "D13",
+        "Value": "PLCC-2835",
+        "Name": "PLCC-2835",
+        "FootprintName": "standin:ref",
+        "Description": "PLCC-2835",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "number": "1",
+          "net": "NET_LED3_A",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "K",
+          "number": "2",
+          "net": "NET_LED3_K",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "gge48": {
+      "props": {
+        "Designator": "TP1",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on NET_VIN",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_VIN",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "gge49": {
+      "props": {
+        "Designator": "TP2",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on NET_VBAT",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_VBAT",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "gge50": {
+      "props": {
+        "Designator": "TP3",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on NET_FB",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_FB",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "gge51": {
+      "props": {
+        "Designator": "TP4",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on NET_VDD_EXT",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_VDD_EXT",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "gge52": {
+      "props": {
+        "Designator": "TP5",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on NET_3V3",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_3V3",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "gge53": {
+      "props": {
+        "Designator": "TP8",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on NET_LED0_A",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_LED0_A",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "gge54": {
+      "props": {
+        "Designator": "TP9",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on NET_MYSTERY",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NET_MYSTERY",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "gge55": {
+      "props": {
+        "Designator": "TP10",
+        "Value": "TestPoint",
+        "Name": "TestPoint",
+        "FootprintName": "standin:ref",
+        "Description": "Test point on GND",
+        "Tolerance": "n/a"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    }
+  },
+  "designRule": {},
+  "differentialPair": {},
+  "netClass": {}
+}

@@ -1,28 +1,30 @@
 # schematic-testgen
 
-Schematic test-case generator for industrial control boards. It reads a KiCad schematic, a netlist, and a CSV BOM, derives the expected electrical value at every test point from the upstream nodes, and writes plain-English steps a technician can run with a bench power supply and a multimeter.
+Schematic test-case generator for industrial control boards. It reads a KiCad 10, EasyEDA, or Altium schematic (or netlist) plus a CSV BOM, derives the expected electrical value at every test point from the upstream nodes, and writes plain-English steps a technician can run with a bench power supply and a multimeter.
 
-Phase 1 is the skeleton and the reference board. The solver limits in `reference_board/expected_ir.json` are a hand-written answer key. The Excel sheet is filled from that key with fixed template text. The language model is not called yet.
-
-Target users are Siemens-style industrial OEMs. The same tree has to run on a Windows 10/11 laptop and on Ubuntu.
+The same tree runs on a Windows 10/11 laptop and on Ubuntu. Paths inside the code go through `pathlib`.
 
 ## Pipeline
 
-1. **Parser.** Read the KiCad schematic, the exported netlist, and the CSV BOM.
-2. **Graph builder.** Connect each node to the upstream nodes it depends on (`networkx`).
-3. **Node solver.** Deterministic ngspice/PySpice for devices that have a model, plus parametric block rules for regulators and switches, with tolerance propagation.
-4. **LLM writer.** An OpenAI-compatible API (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`) turns the solver output into technician steps. Production is on-prem Ollama or vLLM.
-5. **Grounding validator.** Every designator and every number in the prose has to appear in the solver output.
-6. **UI / exporter.** The technician workbook (Excel now). PDF is optional and uses fpdf2.
+1. **EDA adapter.** Auto-detect KiCad 10 (`.kicad_sch` / `.kicad_pro`), EasyEDA Standard JSON or Pro `.epro` / JSON netlist, or Altium Protel `.NET` / `.SchDoc` / `.PrjPcb`. `--eda auto|kicad|easyeda|altium` overrides detection.
+2. **Parser.** Normalize components, pin names, pin-to-net connectivity, and the CSV BOM into one board graph.
+3. **Rule derivation.** Match regulators, module rails, LED drivers, and high-side switches. A block with no rule is emitted as `needs_rule`. The solver does not invent a voltage.
+4. **Worst-case limits.** Propagate resistor, Vref, and supply tolerances into min/typ/max windows.
+5. **ngspice DC cross-check.** When the shared library is available, divider feedback and LED branch current are checked against the hand calculation.
+6. **Solver IR.** Write `solver_ir.json` (schema version 1.2).
+7. **Optional LLM wording.** If `LLM_BASE_URL` is set, an OpenAI-compatible endpoint (local Ollama or vLLM) may rewrite each step.
+8. **Grounding validation.** Every designator and every number in model prose has to appear in the solver output. Ungrounded wording falls back to the template.
+9. **Export.** Write the technician workbook (`.xlsx`) and PDF (`.pdf`).
 
 ## Layout
 
 ```
-src/testgen/          library (IR models, KiCad helpers, exporter, tool location)
+src/testgen/          library (adapters, IR models, solver, exporter, tool location)
+src/testgen/adapters/ KiCad, EasyEDA, and Altium loaders
 reference_board/      KiCad 10 project, netlist, BOM, answer key
 schemas/              solver_ir.schema.json
 templates/            blank technician workbook and a filled sample
-tests/                pytest
+tests/                pytest, including synthetic EasyEDA and Altium stand-ins
 ```
 
 Console entry points, installed with the package:
@@ -33,9 +35,8 @@ Console entry points, installed with the package:
 | `python -m testgen.exporter.template` | Rewrite the blank workbook |
 | `python -m testgen.exporter.fill_sheet` | Fill the workbook from `expected_ir.json` |
 | `testgen doctor` | Locate KiCad and ngspice, then check a 22 kΩ / 10 kΩ divider at 5 V |
+| `testgen run` | Solve a board and write `solver_ir.json`, Excel, and PDF |
 | `python -m testgen.tools.locate` | Print the kicad-cli and ngspice paths that were found |
-
-Paths inside the code go through `pathlib`. There is no shell-only script.
 
 ## Python
 
@@ -84,7 +85,11 @@ testgen doctor
 
 `testgen doctor` is the smoke check: it prints the KiCad prefix, `kicad-cli` and its version, the ngspice library, and the DC midpoint of a 22 kΩ / 10 kΩ divider biased at 5 V. That midpoint is 1.5625 V.
 
-Solve a board (the stand-in, or your own project directory) with:
+## Solve a board
+
+The input voltage has to be in the board config. If it is missing, the command exits with an error and does not guess. Nothing is sent to an LLM unless `LLM_BASE_URL` is set, and ungrounded wording falls back to the template.
+
+KiCad 10 stand-in (the committed `.net` is used when `kicad-cli` is not available):
 
 ```bash
 testgen run tests/fixtures/standin_lte_breakout \
@@ -93,7 +98,27 @@ testgen run tests/fixtures/standin_lte_breakout \
   --out /tmp/standin-out
 ```
 
-The input voltage has to be in the board config. If it is missing, the command exits with an error and does not guess. `kicad-cli` is used for the netlist when it is on `PATH` or `KICAD_CLI`; otherwise the committed `.net` beside the schematic is used. Nothing is sent to an LLM unless `LLM_BASE_URL` is set, and ungrounded wording falls back to the template.
+EasyEDA Standard JSON, or an EasyEDA Pro `.epro` archive / JSON netlist:
+
+```bash
+testgen run tests/fixtures/standin_easyeda \
+  --bom tests/fixtures/standin_easyeda/bom_easyeda.csv \
+  --board-config tests/fixtures/standin_easyeda/board.yaml \
+  --eda easyeda \
+  --out /tmp/standin-easyeda
+```
+
+Altium Protel netlist, optionally with `.SchDoc` for pin names and component metadata:
+
+```bash
+testgen run tests/fixtures/standin_altium \
+  --bom tests/fixtures/standin_altium/bom_altium.csv \
+  --board-config tests/fixtures/standin_altium/board.yaml \
+  --eda altium \
+  --out /tmp/standin-altium
+```
+
+`--eda auto` is the default. A folder that contains both an Altium `.NET` and a `.SchDoc` uses the netlist for connectivity and reads pin names from the schematic. EasyEDA BOM columns such as `Designator`, `Name`/`Value`, `Footprint`, `Manufacturer Part`, and `Supplier Part`/`LCSC Part` are accepted, including UTF-8, UTF-8-SIG, and UTF-16. Altium BOM columns such as `Designator`, `Comment`, `Description`, `Footprint`, and `LibRef` are accepted with comma or semicolon separators.
 
 ## Windows 10 and 11
 
@@ -126,9 +151,11 @@ Two messages from this setup are harmless. Doctor silences them (PySpice's logge
 
 `pyspice-post-installation --install-ngspice-dll` is an older fallback DLL inside the PySpice package. Prefer KiCad's `ngspice.dll`. PowerShell execution policy can block `Activate.ps1`. `.\.venv\Scripts\activate.bat` from `cmd.exe` is the fallback. This repo does not ship its own `.bat` or `.ps1`.
 
+EasyEDA and Altium parsing is pure Python. Altium `.SchDoc` files are OLE2 compound documents and are read with `olefile`.
+
 ## Environment
 
-Copy `.env.example` to `.env` when the writer stage is wired up. Phase 1 does not read it at import time. The client factory uses:
+Copy `.env.example` to `.env` when a local model endpoint is available. The client factory uses:
 
 | Variable | Example | Meaning |
 | --- | --- | --- |
@@ -143,15 +170,15 @@ Copy `.env.example` to `.env` when the writer stage is wired up. Phase 1 does no
 
 ## PDF
 
-WeasyPrint is not a dependency. It needs GTK, which is a poor install on Windows. PDF uses **fpdf2**, which is pure Python and installs with pip on both operating systems. The technician deliverable in this phase is the Excel workbook. `testgen.pdfdoc.write_text_pdf` is the small helper the tests exercise.
+WeasyPrint is not a dependency. It needs GTK, which is a poor install on Windows. PDF uses **fpdf2**, which is pure Python and installs with pip on both operating systems. `testgen run` writes `technician_sheet.pdf` next to the Excel workbook.
 
 ## Dependencies and Python 3.14
 
-Declared in `pyproject.toml`: sexpdata, pandas, networkx, PySpice, pydantic, openpyxl, fastapi, openai, fpdf2, jsonschema. Dev extras add pytest and httpx.
+Declared in `pyproject.toml`: sexpdata, pandas, networkx, PySpice, pydantic, openpyxl, fastapi, openai, fpdf2, jsonschema, PyYAML, olefile. Dev extras add pytest and httpx.
 
 PySpice 1.5 is a universal wheel (`py3-none-any`, `Requires-Python >=3.6`), so it does not need its own 3.14 wheel. It pulls in numpy, scipy, and matplotlib, which do publish 3.14 wheels. If pip tries to compile those from source, upgrade pip first (`python -m pip install -U pip`) so it can see the wheels.
 
-PySpice 1.5's author tested the shared-library binding through ngspice 34. Ubuntu 26.04 ships ngspice 45, and KiCad 10 on Windows ships ngspice 46 in `<KiCad>\bin\ngspice.dll`. `import PySpice` does not load the library. `testgen doctor` does, for one DC operating point: 5 V across 22 kΩ over 10 kΩ must read 1.5625 V. That check has been run against KiCad's ngspice 46 DLL. The "unsupported version" warning and a missing `spinit` file do not fail the operating point; doctor silences both, and the divider node is named `vin` so PySpice does not warn that `in` is a Python keyword. A full-board solve is still later work.
+PySpice 1.5's author tested the shared-library binding through ngspice 34. Ubuntu 26.04 ships ngspice 45, and KiCad 10 on Windows ships ngspice 46 in `<KiCad>\bin\ngspice.dll`. `import PySpice` does not load the library. `testgen doctor` does, for one DC operating point: 5 V across 22 kΩ over 10 kΩ must read 1.5625 V. That check has been run against KiCad's ngspice 46 DLL. The "unsupported version" warning and a missing `spinit` file do not fail the operating point; doctor silences both, and the divider node is named `vin` so PySpice does not warn that `in` is a Python keyword.
 
 ## Reference board
 
@@ -191,14 +218,18 @@ The committed schematic, netlist, and BOM are produced by one part list (`src/te
 
 ```bash
 python -m testgen.reference.generate_board
+python tests/fixtures/build_standin.py
+python tests/fixtures/build_cross_eda.py
 ```
 
-That command is the same on Windows and Ubuntu. It rewrites:
+That command is the same on Windows and Ubuntu. The KiCad generator rewrites:
 
 - `reference_board/reference_board.kicad_sch`
 - `reference_board/reference_board.kicad_pro`
 - `reference_board/reference_board.net`
 - `reference_board/reference_board_bom.csv`
+
+`build_cross_eda.py` rewrites the synthetic EasyEDA and Altium stand-ins of the LTE breakout. Those fixtures are stand-ins, not customer boards.
 
 To cross-check with KiCad itself, export a netlist and a BOM. The KiCad netlist's tool line and timestamp will not byte-match the committed file. Compare reference designators, pin numbers, and net names.
 
@@ -220,7 +251,7 @@ Run `kicad-cli sch export bom --help` on the installed 10.0.9 if a flag is rejec
 
 ## Answer key and technician sheet
 
-`schemas/solver_ir.schema.json` is the frozen intermediate representation. `src/testgen/ir/models.py` is the matching pydantic model (frozen, extra fields forbidden). `reference_board/expected_ir.json` is the answer key and is validated against both.
+`schemas/solver_ir.schema.json` is the frozen intermediate representation (schema version 1.2). `src/testgen/ir/models.py` is the matching pydantic model (frozen, extra fields forbidden). `reference_board/expected_ir.json` is the answer key and is validated against both.
 
 The workbook has three sections: Power-Off Safety, Power-On Rails, and Signal & Functional. Columns are step number, test point, instrument setting, stimulus/setup, instruction, expected min, expected max, measured value, pass/fail, and if-fail check. The header has board name, revision, technician, date, and sign-off. Yellow cells are the ones the technician fills in.
 
@@ -239,11 +270,10 @@ python -m pytest
 
 GitHub Actions (`.github/workflows/ci.yml`) runs that on Ubuntu and Windows for Python 3.11 and 3.14. The Ubuntu job installs ngspice, `libngspice0`, and KiCad 10 from the 10.0 PPA. Windows jobs use KiCad and ngspice only when those tools are already on the machine.
 
-`.gitattributes` stores text as LF, marks `.xlsx` as binary, and would store `.bat` / `.ps1` as CRLF if one is added later.
+`.gitattributes` stores text as LF, marks `.xlsx`, `.epro`, and `.SchDoc` as binary, and would store `.bat` / `.ps1` as CRLF if one is added later.
 
-## What phase 1 does not do
+## What this tree does not do
 
-- No full-board ngspice solve. `testgen doctor` checks one divider. The answer key is still hand-written, with a derivation note on each node.
-- No LLM call. Sheet text is a fixed template.
-- No grounding pass over model prose, because there is no model prose yet.
-- No PCB, no GUI beyond the workbook, and no PDF of the test sheet.
+- No full-board ngspice solve of every net. Divider and LED branches are cross-checked when the ngspice library is present.
+- No PCB extraction. Connectivity comes from the schematic, the exported netlist, or both.
+- No GUI beyond the technician workbook and PDF.
