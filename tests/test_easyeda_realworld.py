@@ -111,6 +111,23 @@ def test_epru_and_zip_are_detected_and_parsed():
         assert graph.eda == "easyeda"
 
 
+def test_sch_page_attr_null_coordinates_do_not_crash():
+    text = "\n".join(
+        [
+            '{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"page-null","client":"aabbccddeeff0011"}|',
+            '{"type":"COMPONENT","ticket":2,"id":"sch-r1"}||{"partId":"","positionX":100,"positionY":100,"rotation":0,"isMirror":false}|',
+            '{"type":"ATTR","ticket":3,"id":"sch-r1d"}||{"parentId":"sch-r1","key":"Designator","value":"R1","x":null,"y":null}|',
+            '{"type":"ATTR","ticket":4,"id":"sch-r1v"}||{"parentId":"sch-r1","key":"Value","value":"10k","positionX":null,"positionY":null}|',
+            '{"type":"WIRE","ticket":5,"id":"w-r1"}||{"dots":[[80,100,90,100]]}|',
+            '{"type":"ATTR","ticket":6,"id":"w-r1n"}||{"parentId":"w-r1","key":"NET","value":"NET_A","x":null,"y":null}|',
+        ]
+    )
+    records, pin_nets, warnings = parse_epru_text(text + "\n")
+    assert records["R1"].value == "10k"
+    assert warnings == ()
+    assert isinstance(pin_nets, dict)
+
+
 def test_pcb_pad_net_wins_and_warns_on_schematic_disagreement():
     import importlib.util
 
@@ -176,6 +193,15 @@ def test_supply_wording_follows_connector_polarity(tmp_path: Path):
     assert supply_hookup(normal_ir) == "Red probe on J1 pin 1 (VIN), black probe on J1 pin 2 (GND)"
     assert supply_hookup(reversed_ir) == "Red probe on U2 pin 2 (VIN), black probe on U2 pin 1 (GND)"
     assert "Red on pin 1, black on pin 2" not in section_notes(reversed_ir)["Power-On Rails"]
+
+    numbered = _graph(
+        _component("U2", "12V", [("1", "1", "GND"), ("2", "2", "$1N509")]),
+        eda="easyeda",
+        raw_nets=("$1N509", "GND"),
+    )
+    numbered_ir = derive_ir(numbered, load_board_config(_config(tmp_path, "U2", 12.0)))
+    assert supply_hookup(numbered_ir) == "Red probe on U2 pin 2, black probe on U2 pin 1 (GND)"
+    assert "pin 2 (2)" not in supply_hookup(numbered_ir)
 
 
 def test_unruled_switching_regulator_emits_needs_rule(tmp_path: Path):

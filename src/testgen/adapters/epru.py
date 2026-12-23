@@ -477,9 +477,9 @@ def _parse_schematic(
             points = wire_ids.get(parent) or []
             if net and points:
                 named.append((points[0], net))
-            elif net and "positionX" in body and "positionY" in body:
+            elif net and body.get("positionX") is not None and body.get("positionY") is not None:
                 named.append((_as_point(body["positionX"], body["positionY"]), net))
-            elif net and "x" in body and "y" in body:
+            elif net and body.get("x") is not None and body.get("y") is not None:
                 named.append((_as_point(body["x"], body["y"]), net))
         if pins:
             try:

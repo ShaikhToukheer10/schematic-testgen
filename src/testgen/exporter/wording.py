@@ -33,6 +33,14 @@ def probe_target(node: Node) -> str:
     return node.test_point
 
 
+def _probe_pin(connector: str, pin: str, name: str | None) -> str:
+    label = f"{connector} pin {pin}"
+    token = (name or "").strip()
+    if token and token != pin:
+        return f"{label} ({token})"
+    return label
+
+
 def supply_hookup(ir: SolverIR) -> str:
     """Red/black probe placement from the resolved connector pins."""
 
@@ -44,8 +52,8 @@ def supply_hookup(ir: SolverIR) -> str:
     gnd_name = primary.ground_name or "GND"
     if pos_pin and gnd_pin:
         return (
-            f"Red probe on {connector} pin {pos_pin} ({pos_name}), "
-            f"black probe on {connector} pin {gnd_pin} ({gnd_name})"
+            f"Red probe on {_probe_pin(connector, pos_pin, pos_name)}, "
+            f"black probe on {_probe_pin(connector, gnd_pin, gnd_name)}"
         )
     return (
         f"Red probe on the {connector} supply pin, "
