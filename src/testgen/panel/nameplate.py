@@ -27,6 +27,13 @@ def parse_nameplate_page(page: PageGeometry) -> list[NameplateRow]:
             mapping["name_plate"] = col
         elif mapping["mounting"] is None and "MOUNT" in key:
             mapping["mounting"] = col
+    if mapping["name_plate"] is None:
+        # Lists without a separate plate column carry the plate text in the
+        # description column.
+        for col, key in enumerate(combined):
+            if col != mapping["fun_ref"] and "DESCRIPTION" in key:
+                mapping["name_plate"] = col
+                break
     if mapping["fun_ref"] is None or mapping["mounting"] is None:
         raise PanelParseError(page.number, "Name plate list headers could not be mapped to columns.")
     rows: list[NameplateRow] = []

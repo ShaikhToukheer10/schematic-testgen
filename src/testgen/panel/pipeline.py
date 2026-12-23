@@ -39,6 +39,7 @@ def run_panel(
     connections = []
     parse_errors: list[str] = []
     unread_nameplates: list[int] = []
+    unclear_links: list[int] = []
     by_number = {page.number: page for page in pages}
     updated_coverage: list[PageCoverage] = []
     for item in coverage:
@@ -50,6 +51,8 @@ def run_panel(
                 nameplates.extend(parse_nameplate_page(page))
             elif item.kind == "connection_table":
                 connections.extend(parse_connection_page(page))
+                if page.link_problems:
+                    unclear_links.append(item.page)
             updated_coverage.append(item)
         except PanelParseError as exc:
             if item.kind == "name_plate_list":
@@ -72,6 +75,17 @@ def run_panel(
     parts = build_parts_checks(equipment, nameplates, connections)
     wiring, other = build_wiring_checks(connections, panel_ref, config)
     findings = build_findings(coverage, equipment, nameplates, connections, panel_ref)
+    for page in unclear_links:
+        findings.append(
+            Finding(
+                id=f"finding_link_{page}",
+                pages=[page],
+                text=(
+                    f"Check page {page}: a link symbol on this connection table could not be "
+                    "matched to terminal rows. No link was assumed for it."
+                ),
+            )
+        )
     for page in unread_nameplates:
         findings.insert(
             0,

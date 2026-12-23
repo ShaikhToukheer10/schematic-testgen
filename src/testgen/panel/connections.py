@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 
 from testgen.panel.errors import PanelParseError
-from testgen.panel.geometry import collect_edges
 from testgen.panel.models import ConnectionRow, Destination
 from testgen.panel.pdfread import PageGeometry
 from testgen.panel.tables import extract_table
@@ -20,7 +19,8 @@ def parse_connection_page(page: PageGeometry) -> list[ConnectionRow]:
     mapping = _map_columns(table.grid, table.header_end)
     if mapping.get("terminal") is None:
         raise PanelParseError(page.number, "Connection table has no terminal-number column.")
-    pairs = _detect_links(page, table, mapping)
+    pairs, link_problems = _detect_links(page, table, mapping)
+    page.link_problems = link_problems
     partners: dict[str, list[str]] = {}
     for left, right in pairs:
         partners.setdefault(left, []).append(right)
@@ -242,20 +242,50 @@ def _grid_letter_only(text: str) -> bool:
     return len(text) == 1 and text.isalpha()
 
 
-def _detect_links(page: PageGeometry, table, mapping: dict[str, int | None]) -> list[tuple[str, str]]:
-    link_word = None
-    for word in page.words:
-        if header_key(word.get("text", "")) == "LINK":
-            link_word = word
-            break
-    if link_word is None:
-        return []
-    search_x0 = link_word["x0"] - 28
-    search_x1 = link_word["x1"] + 10
+Point = tuple[float, float]
+
+
+def _segments(page: PageGeometry) -> list[tuple[Point, Point, str]]:
+    """Straight line segments as endpoint pairs, plus small dot markers."""
+    found: list[tuple[Point, Point, str]] = []
+    for line in page.lines:
+        pts = line.get("pts") or []
+        if len(pts) != 2:
+            continue
+        (ax, ay), (bx, by) = pts
+        found.append(((ax, ay), (bx, by), "line"))
+    for curve in page.curves:
+        width = curve["x1"] - curve["x0"]
+        tall = curve["bottom"] - curve["top"]
+        if width > 0 and tall > 0:
+            found.append((((curve["x0"] + curve["x1"]) / 2, (curve["top"] + curve["bottom"]) / 2), (width, tall), "dot"))
+    return found
+
+
+def _detect_links(
+    page: PageGeometry, table, mapping: dict[str, int | None]
+) -> tuple[list[tuple[str, str]], list[str]]:
+    """Links drawn in the link column and the unlabelled bracket column beside it.
+
+    A bracket is a vertical spine with a tick at each linked row; the tick meets
+    the row at one of its ends. A jumper is a vertical bar with a dot at each end.
+    Symbols that cannot be matched to rows are reported, not turned into links.
+    """
     data_bands = table.bands[table.header_end + 1 :]
-    if not data_bands:
-        return []
-    row_h = sum(bottom - top for top, bottom in data_bands) / len(data_bands)
+    link_col = mapping.get("link")
+    if not data_bands or link_col is None or link_col >= len(table.spans):
+        return [], []
+    first_col = mapping.get("bracket")
+    if first_col is None:
+        first_col = link_col
+    area_x0 = table.spans[first_col][0]
+    area_x1 = table.spans[link_col][1]
+    pitches = sorted(bottom - top for top, bottom in data_bands)
+    row_h = pitches[len(pitches) // 2]
+    tol = row_h * 0.12
+    data_top, data_bottom = data_bands[0][0], data_bands[-1][1]
+    mids = [(top + bottom) / 2 for top, bottom in data_bands]
+
     terminals: list[str | None] = []
     last = None
     for offset, raw in enumerate(table.grid):
@@ -266,45 +296,132 @@ def _detect_links(page: PageGeometry, table, mapping: dict[str, int | None]) -> 
             terminal = None
         if terminal:
             last = terminal
-            terminals.append(terminal)
+        terminals.append(last)
+
+    def in_area(x: float) -> bool:
+        return area_x0 - tol <= x <= area_x1 + tol
+
+    verticals: list[tuple[float, float, float]] = []
+    ticks: list[tuple[Point, Point]] = []
+    dots: list[Point] = []
+    for a, b, kind in _segments(page):
+        if kind == "dot":
+            if in_area(a[0]) and data_top <= a[1] <= data_bottom and max(b) <= row_h * 0.6:
+                dots.append(a)
+            continue
+        if not (in_area(a[0]) and in_area(b[0])):
+            continue
+        if min(a[1], b[1]) < data_top - row_h or max(a[1], b[1]) > data_bottom + row_h:
+            continue
+        dx, dy = abs(a[0] - b[0]), abs(a[1] - b[1])
+        if dx <= tol and dy > tol:
+            verticals.append(((a[0] + b[0]) / 2, min(a[1], b[1]), max(a[1], b[1])))
+        elif dx > tol and max(dx, dy) <= row_h * 1.2:
+            ticks.append((a, b))
+
+    def row_at(points: list[Point]) -> int | None:
+        """Row whose middle is closest to one of the given points."""
+        best, best_dist = None, row_h * 0.3
+        for point in points:
+            for index, mid in enumerate(mids):
+                dist = abs(point[1] - mid)
+                if dist < best_dist:
+                    best, best_dist = index, dist
+        return best
+
+    problems: list[str] = []
+    groups: list[list[int]] = []
+
+    # Brackets: ticks attached to a spine.
+    spines = [v for v in verticals if v[2] - v[1] < (data_bottom - data_top) - tol]
+    attached: dict[int, list[tuple[Point, Point]]] = {i: [] for i in range(len(spines))}
+    loose_ticks = 0
+    for a, b in ticks:
+        hit = None
+        for i, (sx, top, bottom) in enumerate(spines):
+            for end in (a, b):
+                meets = abs(end[0] - sx) <= tol
+                # A horizontal tick may cross the spine instead of ending on it.
+                crosses = (
+                    abs(a[1] - b[1]) <= tol
+                    and min(a[0], b[0]) - tol <= sx <= max(a[0], b[0]) + tol
+                    and top - tol <= end[1] <= bottom + tol
+                )
+                if crosses or (meets and top - tol <= end[1] <= bottom + tol):
+                    hit = i
+                    break
+            if hit is not None:
+                break
+        if hit is None:
+            loose_ticks += 1
         else:
-            terminals.append(last)
-    edges = collect_edges(page)
-    long_xs = [
-        edge.cx
-        for edge in edges
-        if edge.vertical and edge.height > row_h * 2.6 and search_x0 - 4 <= edge.cx <= search_x1 + 4
-    ]
-    pairs: list[tuple[str, str]] = []
-    seen: set[tuple[str, str]] = set()
-    for edge in edges:
-        if not edge.vertical:
+            attached[hit].append((a, b))
+    # Join spines that continue one another at the same x (multi-row brackets).
+    parent = list(range(len(spines)))
+
+    def root(i: int) -> int:
+        while parent[i] != i:
+            i = parent[i]
+        return i
+
+    for i in range(len(spines)):
+        for j in range(i + 1, len(spines)):
+            if abs(spines[i][0] - spines[j][0]) <= tol and (
+                spines[i][1] <= spines[j][2] + tol and spines[j][1] <= spines[i][2] + tol
+            ):
+                parent[root(i)] = root(j)
+    merged: dict[int, list[tuple[Point, Point]]] = {}
+    for i in range(len(spines)):
+        merged.setdefault(root(i), []).extend(attached[i])
+    for group_ticks in merged.values():
+        if not group_ticks:
             continue
-        if not (search_x0 <= edge.cx <= search_x1):
+        rows = []
+        unclear = False
+        for a, b in group_ticks:
+            row = row_at([a, b])
+            if row is None:
+                unclear = True
+            else:
+                rows.append(row)
+        rows = sorted(set(rows))
+        if unclear or len(rows) < 2:
+            problems.append("bracket")
+        else:
+            groups.append(rows)
+    if loose_ticks:
+        problems.append("tick")
+
+    # Jumpers: vertical bars with a dot at both ends.
+    for sx, top, bottom in verticals:
+        if bottom - top >= (data_bottom - data_top) - tol:
             continue
-        if edge.height < row_h * 0.55 or edge.height > row_h * 2.4:
-            continue
-        if any(abs(edge.cx - long_x) <= 1.1 for long_x in long_xs):
+        has_top = any(abs(d[0] - sx) <= row_h * 0.3 and abs(d[1] - top) <= row_h * 0.3 for d in dots)
+        has_bottom = any(abs(d[0] - sx) <= row_h * 0.3 and abs(d[1] - bottom) <= row_h * 0.3 for d in dots)
+        if not (has_top and has_bottom):
             continue
         ends = []
-        for index, (top, bottom) in enumerate(data_bands):
-            mid = (top + bottom) / 2
-            if abs(edge.top - mid) <= row_h * 0.35 or abs(edge.bottom - mid) <= row_h * 0.35:
-                ends.append(index)
-        if len(ends) != 2:
-            ends = [
-                index
-                for index, (top, bottom) in enumerate(data_bands)
-                if edge.top - 1.5 <= (top + bottom) / 2 <= edge.bottom + 1.5
-            ]
-        if len(ends) != 2:
+        for y in (top, bottom):
+            ends.append(row_at([(sx, y)]))
+        if None in ends or ends[0] == ends[1]:
+            problems.append("jumper")
+        else:
+            groups.append(sorted(row for row in ends if row is not None))
+
+    pairs: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for rows in groups:
+        names = [terminals[r] if r < len(terminals) else None for r in rows]
+        ordered: list[str] = []
+        for name in names:
+            if name and name not in ordered:
+                ordered.append(name)
+        if len(ordered) < 2:
+            problems.append("bracket")
             continue
-        left = terminals[ends[0]] if ends[0] < len(terminals) else None
-        right = terminals[ends[1]] if ends[1] < len(terminals) else None
-        if not left or not right or left == right:
-            continue
-        key = tuple(sorted((left, right), key=lambda item: (len(item), item)))
-        if key not in seen:
-            seen.add(key)
-            pairs.append((left, right))
-    return pairs
+        for left, right in zip(ordered, ordered[1:]):
+            key = tuple(sorted((left, right), key=lambda item: (len(item), item)))
+            if key not in seen:
+                seen.add(key)
+                pairs.append((left, right))
+    return pairs, problems

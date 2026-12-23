@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from testgen.panel.geometry import header_words
+from testgen.panel.tables import rebuilt_words
 from testgen.panel.models import PageCoverage
 from testgen.panel.pdfread import PageGeometry
 from testgen.panel.textutil import header_key
@@ -65,7 +65,9 @@ def classify_pages(pages: list[PageGeometry]) -> list[PageCoverage]:
 
 
 def _stacked_header_keys(page: PageGeometry) -> list[str]:
-    words = header_words(page)
+    # Some fonts place glyphs so that default word extraction splits header
+    # words into single letters; rebuild words from the glyph positions.
+    words = [word for word in rebuilt_words(page) if word.get("upright", True)]
     keys: list[str] = []
     used = set()
     for index, word in enumerate(words):

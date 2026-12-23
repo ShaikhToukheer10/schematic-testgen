@@ -13,6 +13,8 @@ from testgen.panel.designators import expand_designators
 from testgen.panel.errors import PanelError, PanelParseError
 from testgen.panel.pipeline import run_panel
 from tests.fixtures.build_example_panel_layout import build_layout, layout_ground_truth
+from tests.fixtures.build_example_panel_layout import equipment_rows, nameplate_rows
+from tests.fixtures.build_inset_panel_layout import build_inset_layout
 from tests.fixtures.build_panel_pdfs import (
     Drawing,
     build_main,
@@ -309,3 +311,64 @@ def test_pdf_text_is_left_aligned_and_uses_confirmed_title(tmp_path: Path):
     assert "to be confirmed" in text
     assert "example_panel" not in text
     assert "rev A" not in text
+
+
+def _inset_pack(tmp_path: Path, scale: float = 1.0, shift: tuple[float, float] = (0.0, 0.0)) -> dict:
+    pdf = build_inset_layout(tmp_path / "inset_panel_layout.pdf", scale=scale, shift=shift)
+    return _pack(tmp_path, pdf)
+
+
+def _link_set(pack: dict) -> set[tuple[str, str, str]]:
+    return {
+        (
+            item["probe_a"]["item"],
+            *sorted((item["probe_a"]["pin"], item["probe_b"]["pin"]), key=lambda v: (len(v), v)),
+        )
+        for item in pack["wiring_checks"]
+        if item["kind"] == "link"
+    }
+
+
+INSET_LINKS = {
+    # Bracket from terminal 2 to terminal 3, drawn across the continuation row of terminal 2.
+    ("X10", "2", "3"),
+    ("X10", "3", "4"),
+    ("X10", "4", "5"),
+    # Jumpers between terminals that are not next to each other.
+    ("X20", "1", "3"),
+    ("X20", "2", "4"),
+}
+
+
+def _assert_inset(pack: dict) -> None:
+    assert [row["fun_ref"] for row in pack["equipment_rows"]] == [row[0] for row in equipment_rows()]
+    plates = {row["fun_ref"]: row["name_plate"] for row in pack["nameplate_rows"]}
+    assert len(pack["nameplate_rows"]) == len(nameplate_rows())
+    assert plates["K1"] == "K1 AUX RELAY"
+    rows = pack["connection_rows"]
+    assert [(row["strip"], row["terminal"], row["continuation"]) for row in rows if row["page"] == 6] == [
+        ("X10", "1", False),
+        ("X10", "2", False),
+        ("X10", "2", True),
+        ("X10", "3", False),
+        ("X10", "4", False),
+        ("X10", "5", False),
+        ("X10", "6", False),
+    ]
+    other = next(row for row in rows if row["page"] == 6 and row["terminal"] == "2" and not row["continuation"])
+    assert other["termination_b"]["panel"] == "=ZZ-9"
+    assert _link_set(pack) == INSET_LINKS
+    for designator in ("BRIDGE", "X10", "X20"):
+        part = next(item for item in pack["parts_checks"] if item["designator"] == designator)
+        assert part["quantity_note"] and "from the connection table on the drawing" in part["quantity_note"]
+    texts = " ".join(item["text"] for item in pack["findings"])
+    assert "could not be matched" not in texts
+    assert "not found on the equipment list" not in texts
+
+
+def test_inset_layout_with_title_block_rules_and_drawn_links(tmp_path: Path):
+    _assert_inset(_inset_pack(tmp_path))
+
+
+def test_shifted_scaled_inset_layout(tmp_path: Path):
+    _assert_inset(_inset_pack(tmp_path, scale=0.85, shift=(15.0, 10.0)))

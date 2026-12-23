@@ -125,7 +125,7 @@ def build_parts_checks(
             quantity_note = None
             quantity_out = CONFIRM if qty_problem else qty_text
             if (
-                looks_like_terminal_strip(designator, row.description)
+                (looks_like_terminal_strip(designator, row.description) or designator in strip_counts)
                 and qty_problem in {"blank", "malformed"}
                 and designator in strip_counts
             ):

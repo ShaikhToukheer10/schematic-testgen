@@ -5,15 +5,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from testgen.panel.errors import PanelParseError
-from testgen.panel.geometry import (
-    cluster_values,
-    collect_edges,
-    merge_horizontals,
-    merge_verticals,
-    words_in_box,
-)
+from testgen.panel.geometry import Edge, collect_edges
 from testgen.panel.pdfread import PageGeometry
 from testgen.panel.textutil import collapse, header_key
+
+# Header words that identify the header row of each table kind.
+_ANCHORS = {
+    "equipment_list": {"DESCRIPTION"},
+    "name_plate_list": {"DESCRIPTION", "DESIGNATION", "MOUNTING"},
+    "connection_table": {"TERM"},
+}
 
 
 @dataclass
@@ -24,106 +25,310 @@ class RuledTable:
     header_end: int
 
 
-def extract_table(page: PageGeometry, kind: str) -> RuledTable:
+def rebuilt_words(page: PageGeometry) -> list[dict]:
+    """Upright words grouped by line position.
+
+    Some drawing exports place glyphs so that the default word grouping splits
+    words into single glyphs. Grouping by the vertical centre of each glyph,
+    relative to its size, keeps such words whole without changing normal text.
+    """
+    chars = [c for c in page.chars if c.get("upright", True) and c.get("text", "") != ""]
+    chars.sort(key=lambda c: ((c["top"] + c["bottom"]) / 2, c["x0"]))
+    lines: list[dict] = []
+    for char in chars:
+        centre = (char["top"] + char["bottom"]) / 2
+        size = char.get("size") or (char["bottom"] - char["top"])
+        for line in lines:
+            if abs(line["centre"] - centre) <= 0.5 * min(line["size"], size):
+                line["chars"].append(char)
+                break
+        else:
+            lines.append({"centre": centre, "size": size, "chars": [char]})
+    words: list[dict] = []
+    for line in lines:
+        current: dict | None = None
+        for char in sorted(line["chars"], key=lambda c: c["x0"]):
+            if char["text"].isspace():
+                if current is not None:
+                    words.append(current)
+                    current = None
+                continue
+            size = char.get("size") or (char["bottom"] - char["top"])
+            if (
+                current is not None
+                and char["x0"] >= current["x0"] - 0.5
+                and char["x0"] - current["x1"] <= 0.25 * max(size, 0.1)
+            ):
+                current["text"] += char["text"]
+                current["x1"] = max(current["x1"], char["x1"])
+                current["top"] = min(current["top"], char["top"])
+                current["bottom"] = max(current["bottom"], char["bottom"])
+                continue
+            if current is not None:
+                words.append(current)
+            current = {
+                "text": char["text"],
+                "x0": char["x0"],
+                "x1": char["x1"],
+                "top": char["top"],
+                "bottom": char["bottom"],
+                "upright": True,
+            }
+        if current is not None:
+            words.append(current)
+    return words
+
+
+def _union(segments: list[tuple[float, float]], gap: float) -> list[list[float]]:
+    merged: list[list[float]] = []
+    for start, end in sorted(segments):
+        if merged and start <= merged[-1][1] + gap:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+
+
+def _rules(edges: list[Edge], horizontal: bool, tol: float) -> list[tuple[float, list[list[float]]]]:
+    items = [edge for edge in edges if (edge.horizontal if horizontal else edge.vertical)]
+    items.sort(key=lambda edge: edge.cy if horizontal else edge.cx)
+    groups: list[list] = []
+    for edge in items:
+        position = edge.cy if horizontal else edge.cx
+        if groups and position - groups[-1][0] <= tol:
+            groups[-1][1].append(edge)
+        else:
+            groups.append([position, [edge]])
+    rules = []
+    for _, members in groups:
+        position = sum((m.cy if horizontal else m.cx) for m in members) / len(members)
+        segments = [(m.x0, m.x1) if horizontal else (m.top, m.bottom) for m in members]
+        rules.append((position, _union(segments, tol * 2)))
+    return rules
+
+
+def _coverage(intervals: list[list[float]], start: float, end: float) -> float:
+    if end <= start:
+        return 0.0
+    covered = sum(max(0.0, min(end, b) - max(start, a)) for a, b in intervals)
+    return covered / (end - start)
+
+
+def merged_preview(
+    verticals: list[tuple[float, list[list[float]]]],
+    left: float,
+    right: float,
+    band_top: float,
+    band_bottom: float,
+    tol: float,
+) -> list[float]:
+    """Vertical rules inside the table sides that cross the header band."""
+    return [
+        x
+        for x, segments in verticals
+        if left - tol <= x <= right + tol and _coverage(segments, band_top, band_bottom) >= 0.5
+    ]
+
+
+def _locate(page: PageGeometry, kind: str) -> dict | None:
     edges = collect_edges(page)
-    horizontals = [edge for edge in merge_horizontals(edges) if edge.width >= page.width * 0.25]
-    verticals = merge_verticals(edges)
-    header_top, header_bottom = _header_band(page, kind)
-    if header_top is None:
-        raise PanelParseError(page.number, f"{kind.replace('_', ' ')} headers were not found.")
-    rule_ys = cluster_values([edge.cy for edge in horizontals], 1.6)
-    above = [y for y in rule_ys if y <= header_top + 2]
-    below = [y for y in rule_ys if y >= header_bottom - 2]
-    if not below:
-        raise PanelParseError(page.number, f"{kind.replace('_', ' ')} has no horizontal rules under the header.")
-    top = max(above) if above else header_top - 4
-    body = [y for y in rule_ys if y >= top - 0.5]
-    # Keep consecutive rules; a large gap ends the table.
-    kept = [body[0]]
-    for y in body[1:]:
-        if y - kept[-1] > max(60.0, page.height * 0.08):
+    words = rebuilt_words(page)
+    sizes = sorted(word["bottom"] - word["top"] for word in words)
+    text_height = sizes[len(sizes) // 2] if sizes else page.height * 0.01
+    tol = max(0.5, 0.2 * text_height)
+    horizontals = _rules(edges, True, tol)
+    verticals = _rules(edges, False, tol)
+    anchors = [word for word in words if header_key(word["text"]) in _ANCHORS.get(kind, set())]
+    best = None
+    for word in anchors:
+        centre_x = (word["x0"] + word["x1"]) / 2
+        above = [
+            y
+            for y, segments in horizontals
+            for a, b in segments
+            if y < word["top"] + tol and a - tol <= centre_x <= b + tol
+        ]
+        below = [
+            y
+            for y, segments in horizontals
+            for a, b in segments
+            if y > word["bottom"] - tol and a - tol <= centre_x <= b + tol
+        ]
+        if not above or not below:
+            continue
+        band_top, band_bottom = max(above), min(below)
+        crossing = [
+            x for x, segments in verticals if _coverage(segments, band_top, band_bottom) > 0.9
+        ]
+        # Table sides are the outer vertical rules crossing the header band that
+        # meet a horizontal rule bounding that band.
+        sides: list[float] = []
+        for x in crossing:
+            for y, segments in horizontals:
+                if abs(y - band_top) > tol and abs(y - band_bottom) > tol:
+                    continue
+                if any(abs(a - x) <= 2 * tol or abs(b - x) <= 2 * tol for a, b in segments):
+                    sides.append(x)
+                    break
+        if len(sides) >= 2:
+            # A partial rule inside the header, such as the divider between two
+            # stacked header lines, ends on inner column rules. When the other
+            # bounding rule reaches further out on both sides, the inner ends
+            # are not the table sides.
+            spans = {True: [], False: []}
+            for y, segments in horizontals:
+                if abs(y - band_top) > tol and abs(y - band_bottom) > tol:
+                    continue
+                spans[abs(y - band_top) <= tol].extend(
+                    (a, b) for a, b in segments if a - tol <= centre_x <= b + tol
+                )
+            reach = max(2 * tol, 0.5 * (band_bottom - band_top))
+            for mine, other in ((True, False), (False, True)):
+                if not spans[mine] or not spans[other]:
+                    continue
+                if (
+                    min(a for a, _ in spans[other]) < min(a for a, _ in spans[mine]) - reach
+                    and max(b for _, b in spans[other]) > max(b for _, b in spans[mine]) + reach
+                ):
+                    sides = []
+                    break
+        if len(sides) < 2:
+            # Rules drawn past the table sides do not end at them. The rules
+            # bounding the header band still span the table, so keep the
+            # vertical rules that cross the band inside that span.
+            bounds = [
+                (a, b)
+                for y, segments in horizontals
+                for a, b in segments
+                if abs(y - band_top) <= tol or abs(y - band_bottom) <= tol
+            ]
+            if bounds:
+                span_left = min(a for a, _ in bounds)
+                span_right = max(b for _, b in bounds)
+                sides = [x for x in crossing if span_left - 2 * tol <= x <= span_right + 2 * tol]
+        if len(sides) < 2:
+            continue
+        left, right = min(sides), max(sides)
+        if not (left <= word["x0"] + tol and word["x1"] - tol <= right):
+            continue
+        score = (len(crossing), -word["top"])
+        if best is None or score > best[0]:
+            best = (score, band_top, band_bottom, left, right)
+    if best is None:
+        return None
+    _, band_top, band_bottom, left, right = best
+    rows = [
+        y
+        for y, segments in horizontals
+        if _coverage(segments, left, right) >= 0.9
+    ]
+    rows.sort()
+    start = max((i for i, y in enumerate(rows) if y <= band_top + tol), default=0)
+    pitches = sorted(
+        b - a for a, b in zip(rows[start:], rows[start + 1 :]) if b - a > 2 * tol
+    )
+    pitch = pitches[len(pitches) // 2] if pitches else (band_bottom - band_top)
+    kept = rows[start : start + 1]
+    limit = max(4.0 * pitch, 3.0 * (band_bottom - band_top))
+    for y in rows[start + 1 :]:
+        if y - kept[-1] > limit:
             break
         kept.append(y)
-    if len(kept) < 3:
-        raise PanelParseError(page.number, f"{kind.replace('_', ' ')} table has no data rows.")
-    table_verticals = [
-        edge
-        for edge in verticals
-        if edge.bottom >= kept[0] - 2 and edge.top <= kept[-1] + 2 and edge.height >= 8
+    rows = kept
+    if len(rows) < 2:
+        return None
+    # The table ends where its own column rules end. Rules of the title block
+    # below can sit one row pitch further down, so a gap test alone keeps them.
+    ends = []
+    for x, segments in verticals:
+        if not any(abs(x - column) <= tol for column in merged_preview(verticals, left, right, band_top, band_bottom, tol)):
+            continue
+        for a, b in segments:
+            if a <= rows[0] + tol and b >= band_bottom - tol:
+                ends.append(b)
+    if ends:
+        ends.sort()
+        column_bottom = ends[len(ends) // 2]
+        trimmed = [y for y in rows if y <= column_bottom + tol]
+        if len(trimmed) >= 2:
+            rows = trimmed
+    table_bottom = rows[-1]
+    data_top = min((y for y in rows if y >= band_bottom - tol), default=band_bottom)
+    columns: list[float] = []
+    for x, segments in verticals:
+        if not (left - tol <= x <= right + tol):
+            continue
+        in_header = _coverage(segments, band_top, band_bottom) >= 0.5
+        in_data = any(
+            min(table_bottom, b) - max(data_top, a) > 0.5 * (table_bottom - data_top)
+            for a, b in segments
+        ) if table_bottom > data_top else False
+        if in_header or in_data:
+            columns.append(x)
+    columns.sort()
+    merged: list[float] = []
+    for x in columns:
+        if merged and x - merged[-1] <= tol:
+            continue
+        merged.append(x)
+    if len(merged) < 2:
+        return None
+    return {
+        "rows": rows,
+        "columns": merged,
+        "words": words,
+        "band": (band_top, band_bottom),
+    }
+
+
+def _cell_text(words: list[dict], x0: float, x1: float, top: float, bottom: float) -> str:
+    found = [
+        word
+        for word in words
+        if x0 - 0.6 <= (word["x0"] + word["x1"]) / 2 <= x1 + 0.6
+        and top - 0.4 <= (word["top"] + word["bottom"]) / 2 <= bottom + 0.4
     ]
-    xs = cluster_values([edge.cx for edge in table_verticals], 2.0)
-    if len(xs) < 3:
-        xs = _columns_from_headers(page, header_top, header_bottom)
-    if len(xs) < 3:
-        raise PanelParseError(page.number, f"{kind.replace('_', ' ')} columns could not be located.")
-    spans = list(zip(xs, xs[1:]))
-    bands = list(zip(kept, kept[1:]))
-    grid: list[list[str]] = []
-    for top_y, bottom_y in bands:
-        row = [words_in_box(page, left, right, top_y, bottom_y) for left, right in spans]
-        grid.append(row)
-    header_end = 0
-    for index, ((top_y, bottom_y), row) in enumerate(zip(bands, grid)):
-        blob = header_key(" ".join(row))
-        if index <= header_end + 1 and (
-            _looks_like_header(blob, kind) or (index > 0 and _header_fragment(blob))
-        ):
-            header_end = index
-    return RuledTable(grid=grid, bands=bands, spans=spans, header_end=header_end)
-
-
-def _header_band(page: PageGeometry, kind: str) -> tuple[float | None, float | None]:
-    words = page.words
-    hits = []
-    for word in words:
-        key = header_key(word["text"])
-        if kind == "equipment_list" and key in {"FUN", "REF", "DESCRIPTION", "SPECIFICATION", "TYPE", "MOUNTING", "QTY", "PANEL"}:
-            hits.append(word)
-        elif kind == "name_plate_list" and (
-            key in {"EQUIPMENT", "DESIGNATION", "FUN", "REF", "NAME", "PLATE", "MOUNTING", "DESIGNATOR"}
-        ):
-            hits.append(word)
-        elif kind == "connection_table" and key in {
-            "TERM",
-            "NO",
-            "CROSS",
-            "REF",
-            "LINK",
-            "LEVEL",
-            "TERMINATION",
-            "CABLE",
-        }:
-            hits.append(word)
-    if not hits:
-        return None, None
-    # Prefer the lowest cluster of header words so title text is ignored.
-    hits.sort(key=lambda item: item["top"])
-    cluster = [hits[0]]
-    for word in hits[1:]:
-        if word["top"] - cluster[-1]["top"] <= 16:
-            cluster.append(word)
-        elif len(cluster) >= 3:
-            break
+    found.sort(key=lambda word: ((word["top"] + word["bottom"]) / 2, word["x0"]))
+    lines: list[list] = []
+    for word in found:
+        centre = (word["top"] + word["bottom"]) / 2
+        if lines and abs(lines[-1][0] - centre) <= 0.5 * (word["bottom"] - word["top"]):
+            lines[-1][1].append(word)
         else:
-            cluster = [word]
-    return min(word["top"] for word in cluster), max(word["bottom"] for word in cluster)
+            lines.append([centre, [word]])
+    return collapse(
+        " ".join(
+            " ".join(word["text"] for word in sorted(line, key=lambda word: word["x0"]))
+            for _, line in lines
+        )
+    )
 
 
-def _columns_from_headers(page: PageGeometry, header_top: float, header_bottom: float) -> list[float]:
-    xs = []
-    for word in page.words:
-        if header_top - 2 <= word["top"] <= header_bottom + 2:
-            xs.append(word["x0"])
-            xs.append(word["x1"])
-    return cluster_values(xs, 6.0)
-
-
-def _looks_like_header(blob: str, kind: str) -> bool:
-    if kind == "equipment_list":
-        return "DESCRIPTION" in blob or "FUN REF" in blob or "QTY" in blob
-    if kind == "name_plate_list":
-        return "MOUNTING" in blob or "DESIGNATION" in blob or "NAME PLATE" in blob
-    return any(token in blob for token in ("TERM", "CROSS", "LINK", "TERMINATION", "CABLE", "LEVEL"))
+def extract_table(page: PageGeometry, kind: str) -> RuledTable:
+    located = _locate(page, kind)
+    if located is None:
+        raise PanelParseError(page.number, f"{kind.replace('_', ' ')} table could not be located.")
+    rows = located["rows"]
+    columns = located["columns"]
+    bands = list(zip(rows, rows[1:]))
+    spans = list(zip(columns, columns[1:]))
+    grid = [
+        [_cell_text(located["words"], left, right, top, bottom) for left, right in spans]
+        for top, bottom in bands
+    ]
+    band_top, band_bottom = located["band"]
+    header_end = 0
+    for index, (top, bottom) in enumerate(bands):
+        if top <= band_bottom - 0.5 and bottom >= band_top + 0.5:
+            header_end = index
+    # Stacked header rows directly under the anchor band belong to the header.
+    for index in range(header_end + 1, len(grid)):
+        blob = header_key(" ".join(grid[index]))
+        if _header_fragment(blob):
+            header_end = index
+        else:
+            break
+    return RuledTable(grid=grid, bands=bands, spans=spans, header_end=header_end)
 
 
 def _header_fragment(blob: str) -> bool:
