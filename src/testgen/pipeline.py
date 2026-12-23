@@ -30,6 +30,8 @@ def run_pipeline(
     config = load_board_config(board_config)
     graph = load_graph(source, bom, eda=eda)
     ir = derive_ir(graph, config)
+    for warning in ir.warnings:
+        print(f"Warning: {warning}", file=sys.stderr)
     instructions = None
     if llm_client is not None or __import__("os").environ.get("LLM_BASE_URL"):
         instructions = {

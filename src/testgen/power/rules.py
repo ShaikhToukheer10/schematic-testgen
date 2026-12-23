@@ -29,6 +29,8 @@ class RegulatorRule:
     vref_min: float | None = None
     vref_max: float | None = None
     channel: str = ""
+    requires_board_tolerance: bool = False
+    fb_tied_to_output: bool = False
 
 
 def _value_key(value: str) -> str:
@@ -87,8 +89,8 @@ AMS1117_33 = RegulatorRule(
     vin_pin="VIN",
 )
 
-# TI LM2717-ADJ: dual adjustable buck. Datasheet Vfb is 1.258 V typical,
-# 1.236 V to 1.286 V over the specified range.
+# TI LM2717-ADJ (SNVS407C): dual adjustable buck. Datasheet Vfb is 1.258 V
+# typical, 1.236 V to 1.286 V over the specified range.
 LM2717_FB1 = RegulatorRule(
     name="LM2717-ADJ",
     kind="fb_divider",
@@ -119,6 +121,117 @@ LM2717_FB2 = RegulatorRule(
     channel="2",
 )
 
+# TI LM2717 (SNVS253D): buck 1 is a fixed 3.3 V output. FB1 is meant to
+# connect directly to that output. The electrical table prints only typical
+# VFB1 (3.3 V) and VFB2 (1.267 V), with no min or max, so pass limits need
+# regulator_tolerance_percent from the board config.
+LM2717_FIXED_FB1 = RegulatorRule(
+    name="LM2717",
+    kind="fixed",
+    vref=3.3,
+    vref_tolerance_percent=0.0,
+    fixed_voltage=3.3,
+    vin_min=4.0,
+    vin_max=20.0,
+    fb_pin="FB1",
+    vin_pin="VIN",
+    lx_pin="SW1",
+    channel="1",
+    requires_board_tolerance=True,
+    fb_tied_to_output=True,
+)
+
+LM2717_FIXED_FB2 = RegulatorRule(
+    name="LM2717",
+    kind="fb_divider",
+    vref=1.267,
+    vref_tolerance_percent=0.0,
+    vin_min=4.0,
+    vin_max=20.0,
+    fb_pin="FB2",
+    vin_pin="VIN",
+    lx_pin="SW2",
+    channel="2",
+    requires_board_tolerance=True,
+)
+
+_LM2717_TOKEN = re.compile(r"LM2717[A-Z0-9./+_#-]*", re.IGNORECASE)
+_FIXED_LM2717_KEYS = frozenset(
+    {
+        "LM2717",
+        "LM2717MT",
+        "LM2717MTX",
+        "LM2717NOPB",
+        "LM2717MTNOPB",
+        "LM2717MTXNOPB",
+    }
+)
+
+
+def _marking_tokens(text: str) -> list[str]:
+    compact = re.sub(r"\s+", "", (text or "").upper())
+    return _LM2717_TOKEN.findall(compact)
+
+
+def _token_variant(token: str) -> str | None:
+    key = _value_key(token)
+    if not key.startswith("LM2717"):
+        return None
+    if "ADJ" in key:
+        return "adj"
+    if key in _FIXED_LM2717_KEYS:
+        return "fixed"
+    return "unknown"
+
+
+def _variants_in(text: str) -> set[str]:
+    found: set[str] = set()
+    for token in _marking_tokens(text):
+        variant = _token_variant(token)
+        if variant:
+            found.add(variant)
+    return found
+
+
+def lm2717_variant(component: Component) -> str | None:
+    """Tell LM2717 from LM2717-ADJ using value, manufacturer part, then description.
+
+    Returns ``adj``, ``fixed``, ``ambiguous``, or None when the part is not an
+    LM2717. Value and manufacturer part win over a family name in the
+    description, so ``LM2717-ADJ`` plus a description that only says ``LM2717``
+    stays adjustable. Conflicting value and manufacturer part are ambiguous.
+    """
+
+    labelled = (
+        ("value", _variants_in(component.value)),
+        ("mpn", _variants_in(getattr(component, "manufacturer_part", "") or "")),
+        ("description", _variants_in(component.description)),
+    )
+    primary = [variants for label, variants in labelled if label in {"value", "mpn"} and variants]
+    use = primary or [variants for _label, variants in labelled if variants]
+    if not use:
+        return None
+    combined: set[str] = set()
+    for variants in use:
+        combined |= variants
+    if "unknown" in combined or ("adj" in combined and "fixed" in combined):
+        return "ambiguous"
+    if "adj" in combined:
+        return "adj"
+    if "fixed" in combined:
+        return "fixed"
+    return "ambiguous"
+
+
+def lm2717_match_problem(component: Component) -> str | None:
+    if lm2717_variant(component) != "ambiguous":
+        return None
+    return (
+        f"{component.ref} is marked as an LM2717, but the value, manufacturer part, "
+        "or description do not agree on LM2717 versus LM2717-ADJ. "
+        "No voltage is invented until the fitted part is identified."
+    )
+
 # Quectel-style module rail. The voltage is a datasheet rule for this pin
 # name, not a calculation from the upstream buck.
 MODULE_OUTPUTS = {
@@ -127,17 +240,26 @@ MODULE_OUTPUTS = {
 
 
 def match_regulator_channels(component: Component) -> tuple[RegulatorRule, ...]:
-    key = _value_key(component.value)
-    if "LM2717" in key:
+    variant = lm2717_variant(component)
+    if variant == "adj":
         return (LM2717_FB1, LM2717_FB2)
+    if variant == "fixed":
+        return (LM2717_FIXED_FB1, LM2717_FIXED_FB2)
+    if variant == "ambiguous":
+        return ()
     rule = match_regulator(component)
     return (rule,) if rule is not None else ()
 
 
 def match_regulator(component: Component) -> RegulatorRule | None:
-    key = _value_key(component.value)
-    if "LM2717" in key:
+    variant = lm2717_variant(component)
+    if variant == "adj":
         return LM2717_FB1
+    if variant == "fixed":
+        return LM2717_FIXED_FB1
+    if variant == "ambiguous":
+        return None
+    key = _value_key(component.value)
     if "SY21195" in key:
         return SY21195
     if "LM2596" in key and ("50" in key or "5.0" in component.value):

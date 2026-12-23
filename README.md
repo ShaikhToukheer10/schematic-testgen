@@ -89,6 +89,8 @@ testgen doctor
 
 The input voltage has to be in the board config. If it is missing, the command exits with an error and does not guess. Nothing is sent to an LLM unless `LLM_BASE_URL` is set, and ungrounded wording falls back to the template.
 
+`LM2717` and `LM2717-ADJ` are different parts. The solver tells them apart from the part value and the manufacturer part number. The fixed `LM2717` datasheet gives only typical voltages, so `board.yaml` must set `regulator_tolerance_percent` before those rails get pass limits. If that field is missing, the rails stay unsolved and the sheet says what to add. `vref_tolerance_percent` is still the override for parts whose datasheet already has a reference band.
+
 KiCad 10 stand-in (the committed `.net` is used when `kicad-cli` is not available):
 
 ```bash

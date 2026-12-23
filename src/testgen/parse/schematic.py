@@ -55,6 +55,7 @@ class Component:
     tolerance: str | None
     pins: list[PinInfo] = field(default_factory=list)
     not_mounted: bool = False
+    manufacturer_part: str = ""
 
     def pin_net(self, name_or_number: str) -> str | None:
         key = name_or_number.lower()
@@ -268,6 +269,7 @@ def build_graph(schematic: Path, bom_path: Path) -> BoardGraph:
             tolerance=(bom.tolerance if bom and bom.tolerance else record.get("tolerance") or None),
             pins=pins,
             not_mounted=parsed.not_mounted,
+            manufacturer_part=(bom.manufacturer_part if bom and bom.manufacturer_part else ""),
         )
     return BoardGraph(
         components=components,

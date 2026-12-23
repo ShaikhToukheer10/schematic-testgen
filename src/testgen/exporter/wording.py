@@ -72,13 +72,15 @@ def section_notes(ir: SolverIR) -> dict[str, str]:
             f"{item.connector} at {item.nominal_voltage_v:.1f} V" for item in ir.power_inputs[1:]
         )
         secondary = f" Also apply the other configured inputs: {extras}."
+    supply_warnings = supply_window_warnings(ir)
+    warning_text = (" " + " ".join(supply_warnings)) if supply_warnings else ""
     return {
         SECTION_POWER_OFF: (
             f"Disconnect the bench supply from {primary.connector} before these steps."
         ),
         SECTION_RAILS: (
             f"Connect the bench supply to {primary.connector}. {supply_hookup(ir)}. "
-            f"Set {voltage} and confirm it before the later steps.{secondary}"
+            f"Set {voltage} and confirm it before the later steps.{secondary}{warning_text}"
         ),
         SECTION_SIGNAL: (
             f"Leave the {voltage} supply on {primary.connector}. "
@@ -188,20 +190,37 @@ def stimulus_text(node: Node, ir: SolverIR | None = None) -> str:
     return " ".join(parts)
 
 
+def supply_window_warnings(ir: SolverIR) -> tuple[str, ...]:
+    """Warnings that a configured supply window sits outside a regulator input range."""
+
+    return tuple(
+        warning
+        for warning in ir.warnings
+        if "operating range" in warning and "supply window" in warning
+    )
+
+
 def direct_feedback_caution(node: Node) -> str:
     """Plain-language caution when a regulator FB pin is tied to the output."""
 
     if node.measurement_type != "dc_voltage" or node.expected is None:
         return ""
     note = (node.derivation_note or "").lower()
+    if "correct wiring for this fixed" in note:
+        return ""
     if "tied directly" not in note and "directly tied" not in note:
         return ""
     low = format_limit(node.expected.min, node.expected.unit)
     high = format_limit(node.expected.max, node.expected.unit)
+    extra = ""
+    if "lm2717-adj" in note and ("channel 1" in note or "fb1" in note):
+        extra = (
+            " The fixed 3.3 V LM2717 uses the same pinout and may have been intended."
+        )
     return (
         f"Caution: this output is wired to regulate at the reference voltage "
         f"({low} to {high}). A pass only confirms the board matches its wiring. "
-        "Check the intended output voltage with the designer."
+        f"Check the intended output voltage with the designer.{extra}"
     )
 
 
@@ -209,6 +228,13 @@ def instruction(node: Node, ir: SolverIR | None = None) -> str:
     point = node.test_point
     target = probe_target(node)
     if node.status == "needs_rule" or node.expected is None:
+        note = (node.derivation_note or "").strip()
+        if "board.yaml" in note:
+            clean = note.split("See the board config")[0].strip()
+            return (
+                f"Do not guess a number for {target}. {clean} "
+                "This step cannot be tested until that board.yaml value is added."
+            )
         return (
             f"Do not guess a number for {target}. "
             "This step needs a datasheet rule before it can be tested."

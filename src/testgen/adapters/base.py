@@ -82,6 +82,7 @@ def assemble_graph(
             tolerance=(bom.tolerance if bom and bom.tolerance else record.tolerance),
             pins=pins,
             not_mounted=parsed.not_mounted,
+            manufacturer_part=(bom.manufacturer_part if bom and bom.manufacturer_part else ""),
         )
     return BoardGraph(
         components=components,
