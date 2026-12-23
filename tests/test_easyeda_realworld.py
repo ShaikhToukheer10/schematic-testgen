@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 import zipfile
+import zlib
 from pathlib import Path
 
 import jsonschema
@@ -12,7 +15,12 @@ from openpyxl import Workbook, load_workbook
 
 from testgen.adapters.epru import parse_epru_text
 from testgen.adapters.registry import detect_eda, load_graph
-from testgen.exporter.wording import instruction, section_notes, supply_hookup
+from testgen.exporter.wording import (
+    direct_feedback_caution,
+    instruction,
+    section_notes,
+    supply_hookup,
+)
 from testgen.ir.load import load_solver_ir
 from testgen.parse.bom import load_bom_parts
 from testgen.parse.schematic import BoardGraph, Component, PinInfo
@@ -124,7 +132,7 @@ def test_sch_page_attr_null_coordinates_do_not_crash():
     )
     records, pin_nets, warnings = parse_epru_text(text + "\n")
     assert records["R1"].value == "10k"
-    assert warnings == ()
+    assert any("R1" in warning and "symbol" in warning.lower() for warning in warnings)
     assert isinstance(pin_nets, dict)
 
 
@@ -173,6 +181,18 @@ def test_dual_buck_pipeline_solves_both_channels(tmp_path: Path):
     assert "GND_1" not in text
     assert "TVS" not in text
     assert "$1N" not in text
+    rail = next(node for node in ir.nodes if node.net_name == "NET_VOUT2" and node.measurement_type == "dc_voltage")
+    caution = direct_feedback_caution(rail)
+    assert caution
+    assert "1.24 V" in caution and "1.29 V" in caution
+    assert caution in text
+    assert "intended output voltage" in text
+    pdf = _pdf_text(out / "technician_sheet.pdf")
+    assert "Caution: this output is wired to regulate at the reference voltage" in pdf
+    assert "1.24 V" in pdf and "1.29 V" in pdf
+    assert "A pass only confirms the board matches its wiring" in pdf
+    assert "intended output voltage with the designer" in pdf
+    assert "$1N" not in pdf
     zip_out = tmp_path / "zip-out"
     run_pipeline(DUAL / "dual_buck.zip", DUAL / "bom_dual_buck.xlsx", DUAL / "board.yaml", zip_out)
     zip_ir = load_solver_ir(zip_out / "solver_ir.json")
@@ -269,6 +289,291 @@ def test_kicad_metadata_stays_compatible(tmp_path: Path):
     easy_ir = load_solver_ir(easy / "solver_ir.json")
     assert easy_ir.metadata.kicad_version != "10.0"
     assert easy_ir.metadata.eda == "easyeda"
+
+
+def _pdf_text(path: Path) -> str:
+    data = path.read_bytes()
+    chunks: list[str] = []
+    for match in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, re.S):
+        raw = match.group(1)
+        try:
+            raw = zlib.decompress(raw)
+        except zlib.error:
+            pass
+        chunks.append(raw.decode("latin-1", errors="ignore"))
+    return "\n".join(chunks)
+
+
+def _row(header: dict, body: dict | None) -> str:
+    payload = "" if body is None else json.dumps(body, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(header, separators=(",", ":"), ensure_ascii=False) + "||" + payload + "|"
+
+
+def _dochead(doc_type: str, uuid: str) -> str:
+    return _row({"type": "DOCHEAD", "ticket": 1}, {"docType": doc_type, "uuid": uuid, "client": "aabbccddeeff0011"})
+
+
+def _attr(record_id: str, parent: str, key: str, value: str, ticket: int, x: float = 0, y: float = 0) -> str:
+    return _row(
+        {"type": "ATTR", "ticket": ticket, "id": record_id},
+        {"parentId": parent, "key": key, "value": value, "positionX": x, "positionY": y},
+    )
+
+
+def _place_pin(pin_x: float, pin_y: float, origin_x: float, origin_y: float, rotation: float, mirror: bool = False) -> tuple[int, int]:
+    """Y-down EasyEDA Pro placement: CCW on the sheet, then optional mirror."""
+
+    radians = math.radians(-rotation)
+    rotated_x = pin_x * math.cos(radians) - pin_y * math.sin(radians)
+    rotated_y = pin_x * math.sin(radians) + pin_y * math.cos(radians)
+    if mirror:
+        rotated_x = -rotated_x
+    return int(round(origin_x + rotated_x)), int(round(origin_y + rotated_y))
+
+
+def _symbol_doc(symbol_id: str, pins: list[tuple[str, float, float, str, str]], ticket: int, part_id: str = "", part_title: str = "") -> tuple[list[str], int]:
+    lines = [_dochead("SYMBOL", symbol_id)]
+    if part_id:
+        lines.append(_row({"type": "PART", "ticket": ticket, "id": part_id}, {"title": part_title or part_id}))
+        ticket += 1
+    for pin_id, x, y, number, name in pins:
+        body = {"x": x, "y": y, "length": 10, "rotation": 0, "display": True}
+        if part_id:
+            body["partId"] = part_id
+        lines.append(_row({"type": "PIN", "ticket": ticket, "id": f"{symbol_id}-{pin_id}"}, body))
+        ticket += 1
+        lines.append(_attr(f"{symbol_id}-{pin_id}n", f"{symbol_id}-{pin_id}", "Pin Number", number, ticket, x, y))
+        ticket += 1
+        lines.append(_attr(f"{symbol_id}-{pin_id}m", f"{symbol_id}-{pin_id}", "Pin Name", name, ticket, x, y))
+        ticket += 1
+    return lines, ticket
+
+
+def build_rotated_epru(*, schematic_only: bool = True) -> str:
+    """Polarised diode and capacitor at 0/90/180/270, Y-down pin placement."""
+
+    diode_pins = [("p1", -20.0, 0.0, "1", "A"), ("p2", 20.0, 0.0, "2", "K")]
+    cap_pins = [("p1", 0.0, 15.0, "1", "1"), ("p2", 0.0, -15.0, "2", "2")]
+    lines: list[str] = []
+    ticket = 2
+    block, ticket = _symbol_doc("sym-d", diode_pins, ticket)
+    lines.extend(block)
+    block, ticket = _symbol_doc("sym-c", cap_pins, ticket)
+    lines.extend(block)
+    for device_id, symbol_id, name in (("dev-d", "sym-d", "DIODE"), ("dev-c", "sym-c", "100nF")):
+        lines.append(_dochead("DEVICE", device_id))
+        lines.append(_row({"type": "META", "ticket": ticket, "id": "META"}, {"title": name, "attributes": {"Symbol": symbol_id, "Name": name}}))
+        ticket += 1
+    lines.append(_dochead("SCH_PAGE", "page-rot"))
+    placements = []
+    for index, rotation in enumerate((0, 90, 180, 270)):
+        placements.append((f"D{index + 1}", "dev-d", "sym-d", diode_pins, 80 + index * 120, 200, rotation, { "1": f"NET_D{index + 1}_A", "2": f"NET_D{index + 1}_K"}))
+        placements.append((f"C{index + 1}", "dev-c", "sym-c", cap_pins, 80 + index * 120, 80, rotation, { "1": f"NET_C{index + 1}_P", "2": f"NET_C{index + 1}_N"}))
+    for ref, device_id, symbol_id, pins, x, y, rotation, nets in placements:
+        component_id = f"sch-{ref.lower()}"
+        lines.append(
+            _row(
+                {"type": "COMPONENT", "ticket": ticket, "id": component_id},
+                {"partId": "", "positionX": x, "positionY": y, "rotation": rotation, "isMirror": False},
+            )
+        )
+        ticket += 1
+        lines.append(_attr(f"{component_id}d", component_id, "Designator", ref, ticket, x, y))
+        ticket += 1
+        lines.append(_attr(f"{component_id}v", component_id, "Device", device_id, ticket, x, y))
+        ticket += 1
+        lines.append(_attr(f"{component_id}s", component_id, "Symbol", symbol_id, ticket, x, y))
+        ticket += 1
+        for _pin_id, px, py, number, _name in pins:
+            wx, wy = _place_pin(px, py, x, y, rotation)
+            wire_id = f"w-{ref}-{number}"
+            lines.append(_row({"type": "WIRE", "ticket": ticket, "id": wire_id}, {"dots": [[wx, wy, wx + 5, wy]]}))
+            ticket += 1
+            lines.append(_attr(f"{wire_id}n", wire_id, "NET", nets[number], ticket, wx, wy))
+            ticket += 1
+    if not schematic_only:
+        lines.append(_dochead("PCB", "pcb-rot"))
+        for ref, device_id, _symbol_id, _pins, x, y, _rotation, nets in placements:
+            component_id = f"pcb-{ref.lower()}"
+            lines.append(_row({"type": "COMPONENT", "ticket": ticket, "id": component_id}, {"positionX": x, "positionY": y, "layerId": 1}))
+            ticket += 1
+            lines.append(_attr(f"{component_id}des", component_id, "Designator", ref, ticket))
+            ticket += 1
+            lines.append(_attr(f"{component_id}dev", component_id, "Device", device_id, ticket))
+            ticket += 1
+            for number, net in nets.items():
+                pad_id = json.dumps(["PAD_NET", component_id, number, f"e{number}"], separators=(",", ":"))
+                lines.append(_row({"type": "PAD_NET", "ticket": ticket, "id": pad_id}, {"padNet": net, "padLen": 10}))
+                ticket += 1
+    return "\n".join(lines) + "\n"
+
+
+def _two_resistor_epru(
+    *,
+    sch_nets: dict[tuple[str, str], str],
+    pcb_nets: dict[tuple[str, str], str],
+    extra_pcb: dict[tuple[str, str], str] | None = None,
+) -> str:
+    pins = [("p1", -20.0, 0.0, "1", "1"), ("p2", 20.0, 0.0, "2", "2")]
+    body, ticket = _symbol_doc("sym-r", pins, 2)
+    body.append(_dochead("DEVICE", "dev-r"))
+    body.append(_row({"type": "META", "ticket": ticket, "id": "META"}, {"title": "10k", "attributes": {"Symbol": "sym-r"}}))
+    ticket += 1
+    body.append(_dochead("SCH_PAGE", "page-cmp"))
+    placements = [("R1", 100, 100), ("R2", 200, 100)]
+    for ref, x, y in placements:
+        component_id = f"sch-{ref.lower()}"
+        body.append(
+            _row(
+                {"type": "COMPONENT", "ticket": ticket, "id": component_id},
+                {"partId": "", "positionX": x, "positionY": y, "rotation": 0, "isMirror": False},
+            )
+        )
+        ticket += 1
+        body.append(_attr(f"{component_id}d", component_id, "Designator", ref, ticket, x, y))
+        ticket += 1
+        body.append(_attr(f"{component_id}v", component_id, "Device", "dev-r", ticket, x, y))
+        ticket += 1
+        body.append(_attr(f"{component_id}s", component_id, "Symbol", "sym-r", ticket, x, y))
+        ticket += 1
+        for _pin_id, px, py, number, _name in pins:
+            net = sch_nets.get((ref, number))
+            if not net:
+                continue
+            wx, wy = int(x + px), int(y + py)
+            wire_id = f"w-{ref}-{number}"
+            body.append(_row({"type": "WIRE", "ticket": ticket, "id": wire_id}, {"dots": [[wx, wy, wx + 5, wy]]}))
+            ticket += 1
+            body.append(_attr(f"{wire_id}n", wire_id, "NET", net, ticket, wx, wy))
+            ticket += 1
+    body.append(_dochead("PCB", "pcb-cmp"))
+    pcb_placements = list(placements)
+    nets = dict(pcb_nets)
+    if extra_pcb:
+        pcb_placements.append(("R3", 300, 100))
+        nets.update(extra_pcb)
+    for ref, x, y in pcb_placements:
+        component_id = f"pcb-{ref.lower()}"
+        body.append(
+            _row(
+                {"type": "COMPONENT", "ticket": ticket, "id": component_id},
+                {"positionX": x, "positionY": y, "layerId": 1},
+            )
+        )
+        ticket += 1
+        body.append(_attr(f"{component_id}des", component_id, "Designator", ref, ticket))
+        ticket += 1
+        body.append(_attr(f"{component_id}dev", component_id, "Device", "dev-r", ticket))
+        ticket += 1
+        for number in ("1", "2"):
+            net = nets.get((ref, number))
+            if not net:
+                continue
+            pad_id = json.dumps(["PAD_NET", component_id, number, f"e{number}"], separators=(",", ":"))
+            body.append(_row({"type": "PAD_NET", "ticket": ticket, "id": pad_id}, {"padNet": net}))
+            ticket += 1
+    return "\n".join(body) + "\n"
+
+
+def test_schematic_only_rotated_diode_and_capacitor_keep_pin_nets():
+    _records, pin_nets, warnings = parse_epru_text(build_rotated_epru(schematic_only=True))
+    assert warnings == ()
+    for index, _rotation in enumerate((0, 90, 180, 270), start=1):
+        assert pin_nets[("D{0}".format(index), "1")] == f"NET_D{index}_A"
+        assert pin_nets[("D{0}".format(index), "2")] == f"NET_D{index}_K"
+        assert pin_nets[("C{0}".format(index), "1")] == f"NET_C{index}_P"
+        assert pin_nets[("C{0}".format(index), "2")] == f"NET_C{index}_N"
+
+
+def test_matching_connectivity_with_different_net_names_is_silent():
+    text = _two_resistor_epru(
+        sch_nets={("R1", "1"): "N$7", ("R1", "2"): "N$8", ("R2", "1"): "N$8", ("R2", "2"): "N$9"},
+        pcb_nets={("R1", "1"): "$1N509", ("R1", "2"): "$1N510", ("R2", "1"): "$1N510", ("R2", "2"): "$1N511"},
+    )
+    _records, pin_nets, warnings = parse_epru_text(text)
+    assert warnings == ()
+    assert pin_nets[("R1", "2")] == pin_nets[("R2", "1")]
+
+
+def test_miswired_pin_warns_and_names_the_part():
+    text = _two_resistor_epru(
+        sch_nets={("R1", "1"): "N$7", ("R1", "2"): "N$8", ("R2", "1"): "N$7", ("R2", "2"): "N$9"},
+        pcb_nets={("R1", "1"): "$1N509", ("R1", "2"): "$1N510", ("R2", "1"): "$1N510", ("R2", "2"): "$1N511"},
+    )
+    _records, _pin_nets, warnings = parse_epru_text(text)
+    disagree = [warning for warning in warnings if "disagree" in warning]
+    assert len(disagree) <= 2
+    assert any("R1" in warning and "R2" in warning for warning in disagree)
+
+
+def test_uncomparable_pin_is_reported():
+    text = _two_resistor_epru(
+        sch_nets={("R1", "1"): "N$7", ("R1", "2"): "N$8", ("R2", "1"): "N$8", ("R2", "2"): "N$9"},
+        pcb_nets={("R1", "1"): "$1N509", ("R1", "2"): "$1N510", ("R2", "1"): "$1N510", ("R2", "2"): "$1N511"},
+        extra_pcb={("R3", "1"): "$1N600", ("R3", "2"): "$1N601"},
+    )
+    _records, _pin_nets, warnings = parse_epru_text(text)
+    missing = [warning for warning in warnings if "Could not compare" in warning]
+    assert len(missing) == 1
+    assert "R3 pin 1" in missing[0] and "R3 pin 2" in missing[0]
+    assert not any("disagree" in warning for warning in warnings)
+
+
+def test_symbol_falls_back_to_device_meta_and_part_id():
+    pins = [("p1", -20.0, 0.0, "1", "1"), ("p2", 20.0, 0.0, "2", "2")]
+    lines, ticket = _symbol_doc("sym-r", pins, 2, part_id="RES.1", part_title="RES.1")
+    lines.append(_dochead("DEVICE", "dev-r"))
+    lines.append(
+        _row(
+            {"type": "META", "ticket": ticket, "id": "META"},
+            {"title": "10k", "attributes": {"symbol": "sym-r", "Value": "10k"}},
+        )
+    )
+    ticket += 1
+    lines.append(_dochead("SCH_PAGE", "page-sym"))
+    lines.append(_row({"type": "COMPONENT", "ticket": ticket, "id": "sch-r1"}, {"partId": "", "positionX": 100, "positionY": 100, "rotation": 0, "isMirror": False}))
+    ticket += 1
+    lines.append(_attr("sch-r1d", "sch-r1", "Designator", "R1", ticket, 100, 100))
+    ticket += 1
+    lines.append(_attr("sch-r1v", "sch-r1", "Device", "dev-r", ticket, 100, 100))
+    ticket += 1
+    for _pin_id, px, py, number, _name in pins:
+        wx, wy = int(100 + px), int(100 + py)
+        wire_id = f"w-R1-{number}"
+        lines.append(_row({"type": "WIRE", "ticket": ticket, "id": wire_id}, {"dots": [[wx, wy, wx + 5, wy]]}))
+        ticket += 1
+        lines.append(_attr(f"{wire_id}n", wire_id, "NET", f"NET_R1_{number}", ticket, wx, wy))
+        ticket += 1
+    lines.append(_row({"type": "COMPONENT", "ticket": ticket, "id": "sch-r2"}, {"partId": "RES.1", "positionX": 200, "positionY": 100, "rotation": 0, "isMirror": False}))
+    ticket += 1
+    lines.append(_attr("sch-r2d", "sch-r2", "Designator", "R2", ticket, 200, 100))
+    ticket += 1
+    for _pin_id, px, py, number, _name in pins:
+        wx, wy = int(200 + px), int(100 + py)
+        wire_id = f"w-R2-{number}"
+        lines.append(_row({"type": "WIRE", "ticket": ticket, "id": wire_id}, {"dots": [[wx, wy, wx + 5, wy]]}))
+        ticket += 1
+        lines.append(_attr(f"{wire_id}n", wire_id, "NET", f"NET_R2_{number}", ticket, wx, wy))
+        ticket += 1
+    _records, pin_nets, warnings = parse_epru_text("\n".join(lines) + "\n")
+    assert pin_nets[("R1", "1")] == "NET_R1_1"
+    assert pin_nets[("R2", "2")] == "NET_R2_2"
+    assert warnings == ()
+
+
+def test_unresolved_symbol_warns_and_names_the_part():
+    lines = [
+        _dochead("DEVICE", "dev-x"),
+        _row({"type": "META", "ticket": 2, "id": "META"}, {"title": "mystery", "attributes": {"Value": "1k"}}),
+        _dochead("SCH_PAGE", "page-miss"),
+        _row({"type": "COMPONENT", "ticket": 3, "id": "sch-r4"}, {"partId": "", "positionX": 40, "positionY": 40, "rotation": 0, "isMirror": False}),
+        _attr("sch-r4d", "sch-r4", "Designator", "R4", 4, 40, 40),
+        _attr("sch-r4v", "sch-r4", "Device", "dev-x", 5, 40, 40),
+    ]
+    records, pin_nets, warnings = parse_epru_text("\n".join(lines) + "\n")
+    assert "R4" in records
+    assert ("R4", "1") not in pin_nets
+    assert any("R4" in warning and "symbol" in warning.lower() for warning in warnings)
 
 
 def test_zip_without_epru_is_not_forced_to_easyeda(tmp_path: Path):

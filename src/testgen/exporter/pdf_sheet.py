@@ -7,6 +7,7 @@ from pathlib import Path
 from fpdf import FPDF
 
 from testgen.exporter.wording import (
+    direct_feedback_caution,
     fail_text,
     format_limit,
     instruction,
@@ -67,7 +68,11 @@ def write_technician_pdf(ir: SolverIR, path: Path) -> None:
             document.set_font("Helvetica", size=9)
             document.multi_cell(width, 4, text=stimulus_text(node, ir))
             document.set_x(document.l_margin)
-            document.multi_cell(width, 4, text=instruction(node, ir))
+            step_text = instruction(node, ir)
+            caution = direct_feedback_caution(node)
+            if caution and caution not in step_text:
+                step_text = f"{step_text} {caution}"
+            document.multi_cell(width, 4, text=step_text)
             document.set_x(document.l_margin)
             document.multi_cell(width, 4, text="If fail: " + fail_text(node))
             document.ln(1)
