@@ -30,6 +30,24 @@ def fb_divider_limits(
     return low, typical, high
 
 
+def fb_divider_limits_abs(
+    vref: float,
+    vref_min: float,
+    vref_max: float,
+    r_top: float,
+    r_bottom: float,
+    resistor_tolerance_percent: float,
+) -> tuple[float, float, float]:
+    """Same divider stack as ``fb_divider_limits``, with an absolute Vref band."""
+
+    top_min, top_max = percent_span(r_top, resistor_tolerance_percent)
+    bot_min, bot_max = percent_span(r_bottom, resistor_tolerance_percent)
+    typical = vref * (r_top + r_bottom) / r_bottom
+    low = vref_min * (top_min + bot_max) / bot_max
+    high = vref_max * (top_max + bot_min) / bot_min
+    return low, typical, high
+
+
 def series_resistance_limits(
     ohms: list[float],
     tolerance_percent: float,

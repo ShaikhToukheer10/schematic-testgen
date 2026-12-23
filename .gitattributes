@@ -20,6 +20,8 @@
 *.png binary
 *.zip binary
 *.epro binary
+*.epro2 binary
+*.epru text eol=lf
 *.SchDoc binary
 *.schdoc binary
 *.SCHDOC binary

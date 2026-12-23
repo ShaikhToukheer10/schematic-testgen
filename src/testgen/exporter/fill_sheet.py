@@ -21,6 +21,7 @@ from testgen.exporter.wording import (
     ground_reference,
     instrument_setting,
     instruction,
+    probe_target,
     section_notes,
     sheet_section,
     stimulus_text,
@@ -83,7 +84,7 @@ def _write_node(
     step_text = (instructions or {}).get(node.id) or instruction(node, ir)
     values = [
         step,
-        f"{node.test_point} ({node.net_name})",
+        probe_target(node),
         instrument_setting(node),
         stimulus_text(node, ir),
         step_text,

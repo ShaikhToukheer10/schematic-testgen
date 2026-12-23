@@ -17,7 +17,11 @@ BOM_COLUMNS = (
 
 
 def load_bom(path: Path) -> pd.DataFrame:
-    frame = pd.read_csv(Path(path), dtype=str, keep_default_na=False)
+    source = Path(path)
+    if source.suffix.lower() in {".xlsx", ".xlsm"}:
+        frame = pd.read_excel(source, dtype=str, keep_default_na=False)
+    else:
+        frame = pd.read_csv(source, dtype=str, keep_default_na=False)
     missing = [column for column in BOM_COLUMNS if column not in frame.columns]
     if missing:
         raise ValueError(f"BOM is missing columns: {', '.join(missing)}")

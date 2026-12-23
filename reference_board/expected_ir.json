@@ -13,7 +13,11 @@
       "name": "J1 24 V bench input",
       "nominal_voltage_v": 24.0,
       "connector": "J1",
-      "notes": "Set the bench supply to 24.0 V DC. Red on J1 pin 1, black on J1 pin 2. Confirm on TP1 before any other powered step."
+      "notes": "Set the bench supply to 24.0 V DC. Red on J1 pin 1, black on J1 pin 2. Confirm on TP1 before any other powered step.",
+      "positive_pin": "1",
+      "ground_pin": "2",
+      "positive_name": "VIN",
+      "ground_name": "GND"
     }
   ],
   "stages": [

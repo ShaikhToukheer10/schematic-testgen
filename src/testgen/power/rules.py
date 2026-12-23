@@ -26,6 +26,9 @@ class RegulatorRule:
     vin_pin: str = "IN"
     vout_pin: str | None = None
     lx_pin: str | None = None
+    vref_min: float | None = None
+    vref_max: float | None = None
+    channel: str = ""
 
 
 def _value_key(value: str) -> str:
@@ -84,6 +87,38 @@ AMS1117_33 = RegulatorRule(
     vin_pin="VIN",
 )
 
+# TI LM2717-ADJ: dual adjustable buck. Datasheet Vfb is 1.258 V typical,
+# 1.236 V to 1.286 V over the specified range.
+LM2717_FB1 = RegulatorRule(
+    name="LM2717-ADJ",
+    kind="fb_divider",
+    vref=1.258,
+    vref_tolerance_percent=2.23,
+    vin_min=4.0,
+    vin_max=20.0,
+    fb_pin="FB1",
+    vin_pin="VIN",
+    lx_pin="SW1",
+    vref_min=1.236,
+    vref_max=1.286,
+    channel="1",
+)
+
+LM2717_FB2 = RegulatorRule(
+    name="LM2717-ADJ",
+    kind="fb_divider",
+    vref=1.258,
+    vref_tolerance_percent=2.23,
+    vin_min=4.0,
+    vin_max=20.0,
+    fb_pin="FB2",
+    vin_pin="VIN",
+    lx_pin="SW2",
+    vref_min=1.236,
+    vref_max=1.286,
+    channel="2",
+)
+
 # Quectel-style module rail. The voltage is a datasheet rule for this pin
 # name, not a calculation from the upstream buck.
 MODULE_OUTPUTS = {
@@ -91,8 +126,18 @@ MODULE_OUTPUTS = {
 }
 
 
+def match_regulator_channels(component: Component) -> tuple[RegulatorRule, ...]:
+    key = _value_key(component.value)
+    if "LM2717" in key:
+        return (LM2717_FB1, LM2717_FB2)
+    rule = match_regulator(component)
+    return (rule,) if rule is not None else ()
+
+
 def match_regulator(component: Component) -> RegulatorRule | None:
     key = _value_key(component.value)
+    if "LM2717" in key:
+        return LM2717_FB1
     if "SY21195" in key:
         return SY21195
     if "LM2596" in key and ("50" in key or "5.0" in component.value):
@@ -124,4 +169,12 @@ def looks_like_unruled_regulator(component: Component) -> bool:
     if component.parsed.kind in {"resistance", "capacitance", "inductance"}:
         return False
     names = {pin.name.upper() for pin in component.pins}
-    return {"IN", "OUT"}.issubset(names) or {"VIN", "VOUT"}.issubset(names)
+    numbers = {pin.number.upper() for pin in component.pins}
+    labels = names | numbers
+    if {"IN", "OUT"}.issubset(labels) or {"VIN", "VOUT"}.issubset(labels):
+        return True
+    if {"SW", "FB"}.issubset(labels):
+        return True
+    if {"SW1", "FB1"}.issubset(labels) or {"SW2", "FB2"}.issubset(labels):
+        return True
+    return False

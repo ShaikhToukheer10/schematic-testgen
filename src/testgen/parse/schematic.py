@@ -82,6 +82,8 @@ class BoardGraph:
     pin_nets: dict[tuple[str, str], str]
     source: str
     warnings: tuple[str, ...] = ()
+    eda: str = ""
+    raw_nets: tuple[str, ...] = ()
 
     def nets_of(self, ref: str) -> list[str]:
         return [pin.net for pin in self.components[ref].pins] if ref in self.components else []
@@ -233,6 +235,10 @@ def build_graph(schematic: Path, bom_path: Path) -> BoardGraph:
     pin_names = _pin_names_by_lib(tree)
     records = _schematic_components(text)
     pin_nets, source = load_pin_connectivity(schematic)
+    raw_nets = tuple(sorted({net for net in pin_nets.values()} | ({"GND_1"} if "GND_1" in text else set())))
+    sibling = schematic.with_suffix(".net")
+    if sibling.is_file() and "GND_1" in sibling.read_text(encoding="utf-8"):
+        raw_nets = tuple(sorted(set(raw_nets) | {"GND_1"}))
     bom_by_ref = {part.ref: part for part in load_bom_parts(bom_path)}
     components: dict[str, Component] = {}
     refs = set(records) | {ref for ref, _pin in pin_nets}
@@ -263,4 +269,11 @@ def build_graph(schematic: Path, bom_path: Path) -> BoardGraph:
             pins=pins,
             not_mounted=parsed.not_mounted,
         )
-    return BoardGraph(components=components, pin_nets=pin_nets, source=source, warnings=warnings)
+    return BoardGraph(
+        components=components,
+        pin_nets=pin_nets,
+        source=source,
+        warnings=warnings,
+        eda="kicad",
+        raw_nets=raw_nets,
+    )

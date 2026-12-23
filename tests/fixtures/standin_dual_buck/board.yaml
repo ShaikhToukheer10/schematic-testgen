@@ -1,0 +1,9 @@
+board_name: Stand-in dual buck
+revision: A
+project: standin_dual_buck
+resistor_tolerance_percent: 1
+inputs:
+  - id: vin
+    connector: J1
+    nominal_voltage_v: 12.0
+    tolerance_percent: 2
