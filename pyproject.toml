@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "schematic-testgen"
 version = "0.1.0"
-description = "Generate technician test steps from a KiCad, EasyEDA, or Altium schematic and BOM."
+description = "Generate technician test steps from a PCB schematic and BOM, or from a panel drawing PDF."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -21,6 +21,7 @@ dependencies = [
     "jsonschema>=4.23",
     "PyYAML>=6.0",
     "olefile>=0.47",
+    "pdfplumber>=0.11.4",
 ]
 
 [project.optional-dependencies]
@@ -43,3 +44,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["."]
