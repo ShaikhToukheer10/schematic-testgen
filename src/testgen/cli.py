@@ -24,6 +24,17 @@ def main(argv: list[str] | None = None) -> int:
         default="auto",
         help="EDA source. Default auto-detects KiCad, EasyEDA, or Altium.",
     )
+    panel = sub.add_parser(
+        "panel",
+        help="Read a panel drawing PDF and write the technician pack",
+    )
+    panel.add_argument("drawing", help="Vector PDF drawing set")
+    panel.add_argument("--out", required=True, help="Output directory")
+    panel.add_argument(
+        "--panel-config",
+        default=None,
+        help="Optional YAML or JSON panel config (continuity limit, panel ref)",
+    )
     args = parser.parse_args(argv)
     if args.command == "doctor":
         from testgen.tools.doctor import main as doctor_main
@@ -45,6 +56,13 @@ def main(argv: list[str] | None = None) -> int:
                 args.eda,
             ]
         )
+    if args.command == "panel":
+        from testgen.panel.pipeline import main as panel_main
+
+        argv_panel = [args.drawing, "--out", args.out]
+        if args.panel_config:
+            argv_panel.extend(["--panel-config", args.panel_config])
+        return panel_main(argv_panel)
     parser.error(f"unknown command {args.command}")
     return 2
 

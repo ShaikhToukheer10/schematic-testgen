@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShaikhToukheer10/schematic-testgen/blob/main/schemas/panel_pack.schema.json",
+  "title": "PanelPack",
+  "description": "Technician pack generated from an industrial panel drawing PDF. Phase 1 is a parts check from the equipment list. Phase 2 is a wiring check from terminal connection tables. Circuit tracing is out of scope. Missing drawing values are written as 'to be confirmed'. No supply voltage is assumed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "coverage",
+    "equipment_rows",
+    "nameplate_rows",
+    "connection_rows",
+    "parts_checks",
+    "wiring_checks",
+    "other_panel_checks",
+    "findings",
+    "notes"
+  ],
+  "properties": {
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/page_coverage" }
+    },
+    "equipment_rows": { "type": "array", "items": { "$ref": "#/$defs/equipment_row" } },
+    "nameplate_rows": { "type": "array", "items": { "$ref": "#/$defs/nameplate_row" } },
+    "connection_rows": { "type": "array", "items": { "$ref": "#/$defs/connection_row" } },
+    "parts_checks": { "type": "array", "items": { "$ref": "#/$defs/parts_check" } },
+    "wiring_checks": { "type": "array", "items": { "$ref": "#/$defs/wiring_check" } },
+    "other_panel_checks": { "type": "array", "items": { "$ref": "#/$defs/wiring_check" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "notes": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "source_pdf",
+        "panel_name",
+        "revision",
+        "project",
+        "panel_ref",
+        "continuity_limit_ohm",
+        "continuity_limit_text",
+        "complete"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0" },
+        "source_pdf": { "type": "string", "minLength": 1 },
+        "panel_name": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "project": { "type": "string", "minLength": 1 },
+        "panel_ref": { "type": "string" },
+        "continuity_limit_ohm": { "type": ["number", "null"] },
+        "continuity_limit_text": { "type": "string", "minLength": 1 },
+        "complete": { "type": "boolean" }
+      }
+    },
+    "page_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "kind", "readable_text", "note"],
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["equipment_list", "connection_table", "name_plate_list", "other", "no_readable_text"]
+        },
+        "readable_text": { "type": "boolean" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "equipment_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "row_index",
+        "fun_ref",
+        "description",
+        "specification",
+        "maker",
+        "type",
+        "mounting",
+        "quantity",
+        "designators",
+        "expansion_flag"
+      ],
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "row_index": { "type": "integer", "minimum": 1 },
+        "fun_ref": { "type": "string" },
+        "description": { "type": "string" },
+        "specification": { "type": "string" },
+        "maker": { "type": "string" },
+        "type": { "type": "string" },
+        "mounting": { "type": "string" },
+        "quantity": { "type": "string" },
+        "designators": { "type": "array", "items": { "type": "string" } },
+        "expansion_flag": { "type": ["string", "null"] }
+      }
+    },
+    "nameplate_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "row_index", "fun_ref", "name_plate", "mounting", "note"],
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "row_index": { "type": "integer", "minimum": 1 },
+        "fun_ref": { "type": "string" },
+        "name_plate": { "type": "string" },
+        "mounting": { "type": "string" },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "destination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["panel", "item", "pin"],
+      "properties": {
+        "panel": { "type": "string" },
+        "item": { "type": "string" },
+        "pin": { "type": "string" }
+      }
+    },
+    "connection_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "row_index",
+        "strip_panel",
+        "strip",
+        "terminal",
+        "continuation",
+        "spare",
+        "cable",
+        "level",
+        "link_group",
+        "link_partners",
+        "cross_ref",
+        "termination_a",
+        "termination_b"
+      ],
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "row_index": { "type": "integer", "minimum": 1 },
+        "strip_panel": { "type": "string" },
+        "strip": { "type": "string" },
+        "terminal": { "type": ["string", "null"] },
+        "continuation": { "type": "boolean" },
+        "spare": { "type": "boolean" },
+        "cable": { "type": "string" },
+        "level": { "type": "string" },
+        "link_group": { "type": ["string", "null"] },
+        "link_partners": { "type": "array", "items": { "type": "string" } },
+        "cross_ref": { "type": "string" },
+        "termination_a": { "$ref": "#/$defs/destination" },
+        "termination_b": { "$ref": "#/$defs/destination" }
+      }
+    },
+    "parts_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sequence",
+        "designator",
+        "grouped",
+        "source_fun_ref",
+        "page",
+        "row_index",
+        "description",
+        "specification",
+        "maker",
+        "type",
+        "mounting",
+        "quantity",
+        "quantity_note",
+        "result_choices",
+        "as_mounted",
+        "remarks",
+        "flags"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "designator": { "type": "string" },
+        "grouped": { "type": "boolean" },
+        "source_fun_ref": { "type": "string" },
+        "page": { "type": "integer", "minimum": 1 },
+        "row_index": { "type": "integer", "minimum": 1 },
+        "description": { "type": "string" },
+        "specification": { "type": "string" },
+        "maker": { "type": "string" },
+        "type": { "type": "string" },
+        "mounting": { "type": "string" },
+        "quantity": { "type": "string" },
+        "quantity_note": { "type": ["string", "null"] },
+        "result_choices": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["Ok", "Missing", "Mismatch"] }
+        },
+        "as_mounted": { "type": "string" },
+        "remarks": { "type": "string" },
+        "flags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "probe_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["panel", "item", "pin", "label"],
+      "properties": {
+        "panel": { "type": "string" },
+        "item": { "type": "string" },
+        "pin": { "type": "string" },
+        "label": { "type": "string" }
+      }
+    },
+    "wiring_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sequence",
+        "kind",
+        "probe_a",
+        "probe_b",
+        "pages",
+        "cross_refs",
+        "instruction",
+        "limit_text",
+        "other_panel",
+        "result_choices",
+        "reading",
+        "remarks"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "kind": { "type": "string", "enum": ["wire", "link"] },
+        "probe_a": { "$ref": "#/$defs/probe_point" },
+        "probe_b": { "$ref": "#/$defs/probe_point" },
+        "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+        "cross_refs": { "type": "array", "items": { "type": "string" } },
+        "instruction": { "type": "string" },
+        "limit_text": { "type": "string" },
+        "other_panel": { "type": "boolean" },
+        "result_choices": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["Pass", "Fail"] }
+        },
+        "reading": { "type": "string" },
+        "remarks": { "type": "string" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pages", "text"],
+      "properties": {
+        "id": { "type": "string" },
+        "pages": { "type": "array", "items": { "type": "integer" } },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

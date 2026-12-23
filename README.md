@@ -2,6 +2,8 @@
 
 Schematic test-case generator for industrial control boards. It reads a KiCad 10, EasyEDA, or Altium schematic (or netlist) plus a CSV BOM, derives the expected electrical value at every test point from the upstream nodes, and writes plain-English steps a technician can run with a bench power supply and a multimeter.
 
+A second command, `testgen panel`, reads an industrial control or protection panel drawing set supplied as a vector PDF and writes a technician pack from the equipment list and the terminal connection tables. That path is fully offline: no LLM, no OCR, and no network call.
+
 The same tree runs on a Windows 10/11 laptop and on Ubuntu. Paths inside the code go through `pathlib`.
 
 ## Pipeline
@@ -21,10 +23,11 @@ The same tree runs on a Windows 10/11 laptop and on Ubuntu. Paths inside the cod
 ```
 src/testgen/          library (adapters, IR models, solver, exporter, tool location)
 src/testgen/adapters/ KiCad, EasyEDA, and Altium loaders
+src/testgen/panel/    Vector-PDF panel drawing reader and technician pack
 reference_board/      KiCad 10 project, netlist, BOM, answer key
-schemas/              solver_ir.schema.json
+schemas/              solver_ir.schema.json and panel_pack.schema.json
 templates/            blank technician workbook and a filled sample
-tests/                pytest, including synthetic EasyEDA and Altium stand-ins
+tests/                pytest, including synthetic EasyEDA, Altium, and panel stand-ins
 ```
 
 Console entry points, installed with the package:
@@ -36,6 +39,7 @@ Console entry points, installed with the package:
 | `python -m testgen.exporter.fill_sheet` | Fill the workbook from `expected_ir.json` |
 | `testgen doctor` | Locate KiCad and ngspice, then check a 22 kΩ / 10 kΩ divider at 5 V |
 | `testgen run` | Solve a board and write `solver_ir.json`, Excel, and PDF |
+| `testgen panel` | Read a panel drawing PDF and write the panel technician pack |
 | `python -m testgen.tools.locate` | Print the kicad-cli and ngspice paths that were found |
 
 ## Python
@@ -132,6 +136,21 @@ testgen run tests/fixtures/standin_altium \
 
 `--eda auto` is the default. A folder that contains both an Altium `.NET` and a `.SchDoc` uses the netlist for connectivity and reads pin names from the schematic. EasyEDA Pro `.epru` files are line-oriented `header||body|` records. When both PCB `PAD_NET` connectivity and schematic wiring are present, the PCB map is authoritative and a warning is emitted if a pin disagrees. EasyEDA BOM columns such as `Designator`, `Name`/`Value`/`Comment`, `Footprint`, `Manufacturer Part`, and `Supplier Part`/`LCSC Part` are accepted from `.csv` or `.xlsx`, including UTF-8, UTF-8-SIG, and UTF-16. Altium BOM columns such as `Designator`, `Comment`, `Description`, `Footprint`, and `LibRef` are accepted with comma or semicolon separators.
 
+## Panel drawing set
+
+`testgen panel` reads a multi-sheet vector PDF. It classifies every page as an equipment list, a terminal connection table, a name plate list, other, or no readable text. Pages without a text layer are listed as needing OCR or manual reading. Every unreadable equipment list or connection table is reported in one run, and the command exits non-zero without writing a pack. An unreadable name plate list is supporting data only: the run continues and lists that page as not read.
+
+Phase 1 is a parts check: one row per physical designator, with Ok / Missing / Mismatch, as-mounted, and remarks. Missing drawing values are printed as `to be confirmed`. Phase 2 is a power-off continuity check for each tabulated wire and each graphic link. Destinations on another panel are listed separately. The continuity limit comes from `--panel-config`; without it the sheet says `Record reading; limit to be confirmed`. No supply voltage is assumed. Wires that run directly between devices do not appear in terminal tables and are not covered.
+
+```bash
+python tests/fixtures/build_panel_pdfs.py --out /tmp/standin-panel
+testgen panel /tmp/standin-panel/example_panel.pdf \
+  --panel-config /tmp/standin-panel/panel.yaml \
+  --out /tmp/standin-panel-out
+```
+
+The command writes `panel_pack.json` (schema `schemas/panel_pack.schema.json`), `panel_technician_sheet.xlsx`, and `panel_technician_sheet.pdf`. PDF reading uses pdfplumber, which installs with pip on Windows and Ubuntu. Poppler is not required.
+
 ## Windows 10 and 11
 
 Install Python 3.11 through 3.14 from python.org (3.13 is fine) and check "Add python.exe to PATH". Install KiCad 10.0. Do not assume it lives in `C:\Program Files\KiCad`. A normal install on another drive looks like `T:\KiCad` (KiCad 10.0.8), with `kicad-cli.exe` and KiCad's own `ngspice.dll` (ngspice 46) both in `T:\KiCad\bin`.
@@ -186,7 +205,7 @@ WeasyPrint is not a dependency. It needs GTK, which is a poor install on Windows
 
 ## Dependencies and Python 3.14
 
-Declared in `pyproject.toml`: sexpdata, pandas, networkx, PySpice, pydantic, openpyxl, fastapi, openai, fpdf2, jsonschema, PyYAML, olefile. Dev extras add pytest and httpx.
+Declared in `pyproject.toml`: sexpdata, pandas, networkx, PySpice, pydantic, openpyxl, fastapi, openai, fpdf2, jsonschema, PyYAML, olefile, pdfplumber. Dev extras add pytest and httpx. pdfplumber is MIT-licensed and pulls pdfminer.six (MIT).
 
 PySpice 1.5 is a universal wheel (`py3-none-any`, `Requires-Python >=3.6`), so it does not need its own 3.14 wheel. It pulls in numpy, scipy, and matplotlib, which do publish 3.14 wheels. If pip tries to compile those from source, upgrade pip first (`python -m pip install -U pip`) so it can see the wheels.
 
@@ -233,6 +252,7 @@ python -m testgen.reference.generate_board
 python tests/fixtures/build_standin.py
 python tests/fixtures/build_cross_eda.py
 python tests/fixtures/build_dual_buck.py
+python tests/fixtures/build_panel_pdfs.py --out /tmp/standin-panel
 ```
 
 That command is the same on Windows and Ubuntu. The KiCad generator rewrites:
@@ -290,3 +310,4 @@ GitHub Actions (`.github/workflows/ci.yml`) runs that on Ubuntu and Windows for 
 - No full-board ngspice solve of every net. Divider and LED branches are cross-checked when the ngspice library is present.
 - No PCB extraction. Connectivity comes from the schematic, the exported netlist, or both.
 - No GUI beyond the technician workbook and PDF.
+- Panel circuit-diagram tracing, OCR, and vision are out of scope. A panel pack covers equipment-list parts and terminal-table wires only.
