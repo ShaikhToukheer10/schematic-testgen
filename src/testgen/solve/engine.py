@@ -22,6 +22,7 @@ from testgen.parse.schematic import BoardGraph, Component
 from testgen.power.rules import (
     MODULE_OUTPUTS,
     RegulatorRule,
+    lm2717_match_problem,
     looks_like_unruled_regulator,
     match_regulator_channels,
 )
@@ -466,30 +467,73 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
         if not channels:
             continue
         for rule in channels:
+            if rule.requires_board_tolerance and config.regulator_tolerance_percent is None:
+                out_net = _regulator_output_net(graph, component, rule)
+                if out_net:
+                    note = _missing_board_tolerance_note(component, rule)
+                    extra_warnings.append(note)
+                    add(
+                        Node(
+                            id=f"needs_{component.ref.lower()}_{(rule.fb_pin or rule.channel or 'out').lower()}",
+                            stage_id="power_rails",
+                            sequence=sequence,
+                            net_name=out_net,
+                            test_point=_test_point(graph, out_net, component.ref),
+                            measurement_type="dc_voltage",
+                            stimulus=_stimulus(True, primary.nominal_voltage_v),
+                            expected=None,
+                            status="needs_rule",
+                            upstream_nodes=(),
+                            derivation_method="block_rule",
+                            derivation_note=_pad(note),
+                            contributing_parts=(_part(component, rule.name),),
+                            fault_signatures=(
+                                _fault(
+                                    "zero",
+                                    "power_rails",
+                                    [component.ref],
+                                    "Do not treat a missing pass window as a measured failure until board.yaml names the tolerance.",
+                                ),
+                            ),
+                        )
+                    )
+                continue
             if rule.kind == "fb_divider" and rule.vref is not None:
                 fb_net = component.pin_net(rule.fb_pin)
                 if fb_net is None:
                     continue
                 pair = _divider_pair(graph, fb_net)
-                vin_net = (
-                    component.pin_net(rule.vin_pin)
-                    or component.pin_net("VIN")
-                    or component.pin_net("IN")
-                    or ""
-                )
+                vin_net = _regulator_vin_net(component, rule)
                 upstream = solved.get(merges.get(vin_net, vin_net), solved.get(vin_net))
                 upstream_id = upstream[0] if upstream else ""
+                board_tol = (
+                    config.regulator_tolerance_percent
+                    if rule.requires_board_tolerance
+                    else None
+                )
                 if pair is None:
-                    if rule.vref_min is None or rule.vref_max is None or fb_net in {"", "GND"}:
+                    if fb_net in {"", "GND"}:
                         continue
+                    if board_tol is not None:
+                        low, high = percent_span(rule.vref, board_tol)
+                        typ = rule.vref
+                    elif rule.vref_min is None or rule.vref_max is None:
+                        continue
+                    else:
+                        low, typ, high = rule.vref_min, rule.vref, rule.vref_max
                     vout_net = fb_net
-                    low, typ, high = rule.vref_min, rule.vref, rule.vref_max
                     extra_warnings.append(
                         f"{component.ref} {rule.fb_pin} is directly tied to the output rail "
                         f"{vout_net} with no feedback divider. Vout equals Vfb "
-                        f"({rule.vref_min:.3f} to {rule.vref_max:.3f} V)."
+                        f"({low:.3f} to {high:.3f} V)."
                     )
                     vout_id = f"rail_{vout_net.lower()}"
+                    tol_note = ""
+                    if board_tol is not None:
+                        tol_note = (
+                            f" The ±{board_tol:g} percent tolerance came from "
+                            "regulator_tolerance_percent in the board config, not from the datasheet."
+                        )
                     add(
                         Node(
                             id=vout_id,
@@ -506,7 +550,8 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                             derivation_note=_pad(
                                 f"{rule.name} channel {rule.channel or rule.fb_pin}: {rule.fb_pin} is tied "
                                 f"directly to the output rail, so Vout = Vfb = {rule.vref:.3f} V "
-                                f"({rule.vref_min:.3f} to {rule.vref_max:.3f} V). No divider resistors are fitted."
+                                f"({low:.3f} to {high:.3f} V). No divider resistors are fitted."
+                                + tol_note
                             ),
                             contributing_parts=(_part(component, rule.name),),
                             fault_signatures=(
@@ -521,9 +566,13 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                     continue
                 top, bottom, vout_net = pair
                 r_tol = max(_tol_percent(top, config.resistor_tolerance_percent), _tol_percent(bottom, config.resistor_tolerance_percent))
-                vref_tol = config.vref_tolerance_percent if config.vref_tolerance_percent is not None else rule.vref_tolerance_percent
+                if board_tol is not None:
+                    vref_tol = board_tol
+                else:
+                    vref_tol = config.vref_tolerance_percent if config.vref_tolerance_percent is not None else rule.vref_tolerance_percent
                 if (
-                    config.vref_tolerance_percent is None
+                    board_tol is None
+                    and config.vref_tolerance_percent is None
                     and rule.vref_min is not None
                     and rule.vref_max is not None
                 ):
@@ -559,6 +608,12 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                     f"Worst case uses Vref ±{vref_tol:g}% and resistors ±{r_tol:g}%: "
                     f"low is low-Vref, low-Rtop, high-Rbot; high is the opposite. "
                     f"Limits {low:.4f} to {high:.4f} V."
+                    + (
+                        f" The ±{board_tol:g} percent reference tolerance came from "
+                        "regulator_tolerance_percent in the board config, not from the datasheet."
+                        if board_tol is not None
+                        else ""
+                    )
                     + spice_note
                 )
                 vout_id = f"rail_{vout_net.lower()}"
@@ -592,7 +647,8 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                 solved[merges.get(vout_net, vout_net)] = (vout_id, typ, low, high)
                 fb_id = f"rail_{fb_net.lower()}"
                 if (
-                    config.vref_tolerance_percent is None
+                    board_tol is None
+                    and config.vref_tolerance_percent is None
                     and rule.vref_min is not None
                     and rule.vref_max is not None
                 ):
@@ -658,6 +714,85 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                             ),
                         )
                     )
+            elif rule.kind == "fixed" and rule.fb_tied_to_output and rule.fixed_voltage is not None:
+                fb_net = component.pin_net(rule.fb_pin)
+                if not fb_net or fb_net == "GND":
+                    continue
+                pair = _divider_pair(graph, fb_net)
+                vin_net = _regulator_vin_net(component, rule)
+                upstream = solved.get(merges.get(vin_net, vin_net), solved.get(vin_net))
+                if pair is not None:
+                    vout_net = pair[2]
+                    extra_warnings.append(
+                        f"{component.ref} {rule.name} channel {rule.channel or '1'} is a fixed "
+                        f"{rule.fixed_voltage:.1f} V output and expects {rule.fb_pin} connected "
+                        "to the output. A feedback divider is fitted, so no output voltage is invented."
+                    )
+                    add(
+                        Node(
+                            id=f"needs_{component.ref.lower()}_{(rule.fb_pin or 'fb').lower()}",
+                            stage_id="power_rails",
+                            sequence=sequence,
+                            net_name=vout_net,
+                            test_point=_test_point(graph, vout_net, component.ref),
+                            measurement_type="dc_voltage",
+                            stimulus=_stimulus(True, primary.nominal_voltage_v),
+                            expected=None,
+                            status="needs_rule",
+                            upstream_nodes=(upstream[0],) if upstream else (),
+                            derivation_method="block_rule",
+                            derivation_note=_pad(
+                                f"{component.ref} {rule.name}: {rule.fb_pin} is not connected to the "
+                                f"output as the fixed {rule.fixed_voltage:.1f} V part requires. "
+                                "No output voltage is invented for this wiring."
+                            ),
+                            contributing_parts=(_part(component, rule.name),),
+                            fault_signatures=(
+                                _fault(
+                                    "zero",
+                                    "power_rails",
+                                    [component.ref],
+                                    "Check that the fixed-output feedback pin is wired to the output.",
+                                ),
+                            ),
+                        )
+                    )
+                    continue
+                tol = config.regulator_tolerance_percent or 0.0
+                low, high = percent_span(rule.fixed_voltage, tol)
+                vout_net = fb_net
+                vout_id = f"rail_{vout_net.lower()}"
+                add(
+                    Node(
+                        id=vout_id,
+                        stage_id="power_rails",
+                        sequence=sequence,
+                        net_name=vout_net,
+                        test_point=_test_point(graph, vout_net, component.ref),
+                        measurement_type="dc_voltage",
+                        stimulus=_stimulus(True, primary.nominal_voltage_v),
+                        expected=_expected(low, rule.fixed_voltage, high, "V"),
+                        status="derived",
+                        upstream_nodes=(upstream[0],) if upstream else (),
+                        derivation_method="block_rule",
+                        derivation_note=_pad(
+                            f"{rule.name} channel {rule.channel or rule.fb_pin}: {rule.fb_pin} is "
+                            f"connected to the output, which is the correct wiring for this fixed "
+                            f"{rule.fixed_voltage:.1f} V regulator. Expected output {rule.fixed_voltage:.3f} V "
+                            f"({low:.3f} to {high:.3f} V). The ±{tol:g} percent tolerance came from "
+                            "regulator_tolerance_percent in the board config, not from the datasheet, "
+                            "which gives only a typical value."
+                        ),
+                        contributing_parts=(_part(component, rule.name),),
+                        fault_signatures=(
+                            _fault("zero", "power_rails", [component.ref], "Regulator output is dead."),
+                            _fault("low", "power_rails", [component.ref], "Regulator is out of regulation or overloaded."),
+                            _fault("high", "power_rails", [component.ref], "Regulator output is high. Check the feedback pin and the IC."),
+                        ),
+                    )
+                )
+                solved[vout_net] = (vout_id, rule.fixed_voltage, low, high)
+                solved[merges.get(vout_net, vout_net)] = (vout_id, rule.fixed_voltage, low, high)
             elif rule.kind == "fixed" and rule.fixed_voltage is not None:
                 vout_net = component.pin_net(rule.vout_pin or "VOUT")
                 if vout_net is None:
@@ -666,9 +801,10 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                 low, high = percent_span(rule.fixed_voltage, tol)
                 vin_net = component.pin_net(rule.vin_pin) or ""
                 upstream = solved.get(vin_net)
+                vout_id = f"rail_{vout_net.lower()}"
                 add(
                     Node(
-                        id=f"rail_{vout_net.lower()}",
+                        id=vout_id,
                         stage_id="power_rails",
                         sequence=sequence,
                         net_name=vout_net,
@@ -690,6 +826,43 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                         ),
                     )
                 )
+
+    rail_windows: dict[str, tuple[str, float, float, float]] = dict(solved)
+    for node in nodes:
+        if (
+            node.measurement_type == "dc_voltage"
+            and node.expected is not None
+            and node.status == "derived"
+        ):
+            rail_windows[node.net_name] = (
+                node.id,
+                node.expected.typ,
+                node.expected.min,
+                node.expected.max,
+            )
+            rail_windows[merges.get(node.net_name, node.net_name)] = rail_windows[node.net_name]
+
+    seen_vin: set[tuple[str, str]] = set()
+    for component in sorted(graph.components.values(), key=lambda item: item.ref):
+        channels = match_regulator_channels(component)
+        if not channels:
+            continue
+        rule = channels[0]
+        if rule.vin_min is None and rule.vin_max is None:
+            continue
+        vin_net = _regulator_vin_net(component, rule)
+        if not vin_net:
+            continue
+        key = (component.ref, vin_net)
+        if key in seen_vin:
+            continue
+        seen_vin.add(key)
+        upstream = rail_windows.get(merges.get(vin_net, vin_net), rail_windows.get(vin_net))
+        if upstream is None:
+            continue
+        _node_id, _typ, low, high = upstream
+        if _window_outside_range(low, high, rule.vin_min, rule.vin_max):
+            extra_warnings.append(_supply_window_warning(component, rule, low, high))
 
     for component in sorted(graph.components.values(), key=lambda item: item.ref):
         for pin in component.pins:
@@ -747,6 +920,9 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
             fallback = _unruled_output_net(graph, component)
             if fallback:
                 out_nets.append(fallback)
+        problem = lm2717_match_problem(component)
+        if problem:
+            extra_warnings.append(problem)
         seen_nets: set[str] = set()
         for index, out_net in enumerate(out_nets):
             if out_net in solved or out_net in seen_nets:
@@ -769,9 +945,12 @@ def derive_ir(graph: BoardGraph, config: BoardConfig) -> SolverIR:
                     upstream_nodes=(),
                     derivation_method="block_rule",
                     derivation_note=_pad(
-                        f"needs rule/datasheet: {component.ref} value {component.value or '(empty)'} "
-                        "has an output pin and no entry in the regulator rule library. "
-                        "No voltage is invented for this net."
+                        problem
+                        or (
+                            f"needs rule/datasheet: {component.ref} value {component.value or '(empty)'} "
+                            "has an output pin and no entry in the regulator rule library. "
+                            "No voltage is invented for this net."
+                        )
                     ),
                     contributing_parts=(_part(component, "unknown regulator"),),
                     fault_signatures=(
@@ -915,6 +1094,77 @@ def _npn_on(graph: BoardGraph, net: str) -> Component | None:
 
 def _solved_rail(solved: dict, merges: dict[str, str], net: str):
     return solved.get(net) or solved.get(merges.get(net, net))
+
+
+_VIN_EPS = 1e-9
+
+
+def _regulator_vin_net(component: Component, rule: RegulatorRule) -> str:
+    return (
+        component.pin_net(rule.vin_pin)
+        or component.pin_net("VIN")
+        or component.pin_net("IN")
+        or ""
+    )
+
+
+def _regulator_output_net(graph: BoardGraph, component: Component, rule: RegulatorRule) -> str | None:
+    if rule.vout_pin:
+        net = component.pin_net(rule.vout_pin)
+        if net:
+            return net
+    fb_net = component.pin_net(rule.fb_pin) if rule.fb_pin else None
+    if not fb_net:
+        return None
+    pair = _divider_pair(graph, fb_net)
+    if pair is not None:
+        return pair[2]
+    return fb_net
+
+
+def _missing_board_tolerance_note(component: Component, rule: RegulatorRule) -> str:
+    channel = f" channel {rule.channel}" if rule.channel else ""
+    typical = rule.fixed_voltage if rule.fixed_voltage is not None else rule.vref
+    typical_text = f"{typical:.3f} V" if typical is not None else "a typical voltage"
+    return (
+        f"{component.ref} {rule.name}{channel}: the datasheet gives only a typical "
+        f"value ({typical_text}) and no minimum or maximum. Add "
+        "regulator_tolerance_percent to board.yaml so a pass window can be "
+        "calculated. No limit is invented."
+    )
+
+
+def _window_outside_range(
+    low: float,
+    high: float,
+    vin_min: float | None,
+    vin_max: float | None,
+) -> bool:
+    if vin_min is not None and low < vin_min - _VIN_EPS:
+        return True
+    if vin_max is not None and high > vin_max + _VIN_EPS:
+        return True
+    return False
+
+
+def _supply_window_warning(
+    component: Component,
+    rule: RegulatorRule,
+    low: float,
+    high: float,
+) -> str:
+    if rule.vin_min is not None and rule.vin_max is not None:
+        rated = f"{rule.vin_min:g} V to {rule.vin_max:g} V"
+    elif rule.vin_max is not None:
+        rated = f"up to {rule.vin_max:g} V"
+    else:
+        rated = f"at least {rule.vin_min:g} V"
+    return (
+        f"{component.ref} ({rule.name}) is rated for {rated} at its input. "
+        f"The supply window on that input is {low:.2f} V to {high:.2f} V, "
+        "which is outside the part's operating range. "
+        "The configured limits were left unchanged."
+    )
 
 
 def _spice_current_note(supply: float, ohms: float, vf: float, vce: float, hand: float) -> tuple[str, str]:

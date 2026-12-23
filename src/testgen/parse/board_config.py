@@ -28,6 +28,7 @@ class BoardConfig:
     inputs: tuple[InputSpec, ...]
     resistor_tolerance_percent: float = 1.0
     vref_tolerance_percent: float | None = None
+    regulator_tolerance_percent: float | None = None
     led_forward_voltage_v: float = 2.0
     led_forward_tolerance_v: float = 0.2
     led_vce_sat_v: float = 0.2
@@ -95,6 +96,11 @@ def load_board_config(path: Path) -> BoardConfig:
             None
             if payload.get("vref_tolerance_percent") is None
             else float(payload["vref_tolerance_percent"])
+        ),
+        regulator_tolerance_percent=(
+            None
+            if payload.get("regulator_tolerance_percent") is None
+            else float(payload["regulator_tolerance_percent"])
         ),
         led_forward_voltage_v=float(led.get("forward_voltage_v", 2.0)),
         led_forward_tolerance_v=float(led.get("forward_tolerance_v", 0.2)),
