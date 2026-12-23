@@ -45,9 +45,11 @@ def assemble_graph(
     bom_path: Path,
     source: str,
     warnings: tuple[str, ...] = (),
+    eda: str = "",
 ) -> BoardGraph:
     """Build a ``BoardGraph`` from normalized records, pin nets, and a BOM."""
 
+    raw_nets = tuple(sorted({net for net in pin_nets.values() if net}))
     normalized = {
         (ref, pin): canonical_net_name(net) if net else net
         for (ref, pin), net in pin_nets.items()
@@ -86,6 +88,8 @@ def assemble_graph(
         pin_nets=normalized,
         source=source,
         warnings=warnings + bom_warnings,
+        eda=eda,
+        raw_nets=raw_nets,
     )
 
 

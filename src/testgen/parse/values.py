@@ -33,7 +33,7 @@ _VALUE = re.compile(
     \s*
     (?P<prefix>[pnuµμmkKMG])?
     \s*
-    (?P<unit>ohm|ohms|r|f|h|v)?
+    (?P<unit>ohm|ohms|r|f|h|v|Ω|Ω)?
     \s*
     (?:/\s*(?P<rating>\d+(?:\.\d+)?)\s*(?P<rating_prefix>[pnuµμmkKMG])?\s*(?P<rating_unit>v))?\s*
     $

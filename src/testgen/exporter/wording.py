@@ -2,13 +2,64 @@
 
 from __future__ import annotations
 
+import re
+
 from testgen.ir.models import Node, SolverIR
+
+_INTERNAL_NET = re.compile(
+    r"^(\$|N\$)|^(Net-\()|^(unconnected[-_(])",
+    re.IGNORECASE,
+)
 
 SECTION_POWER_OFF = "Power-Off Safety"
 SECTION_RAILS = "Power-On Rails"
 SECTION_SIGNAL = "Signal & Functional"
 
 SECTION_ORDER = (SECTION_POWER_OFF, SECTION_RAILS, SECTION_SIGNAL)
+
+def readable_net(net: str | None) -> str | None:
+    """Return a technician-facing net name, or None when the name is internal."""
+
+    token = (net or "").strip()
+    if not token or _INTERNAL_NET.search(token):
+        return None
+    return token
+
+
+def probe_target(node: Node) -> str:
+    net = readable_net(node.net_name)
+    if net:
+        return f"{node.test_point} ({net})"
+    return node.test_point
+
+
+def _probe_pin(connector: str, pin: str, name: str | None) -> str:
+    label = f"{connector} pin {pin}"
+    token = (name or "").strip()
+    if token and token != pin:
+        return f"{label} ({token})"
+    return label
+
+
+def supply_hookup(ir: SolverIR) -> str:
+    """Red/black probe placement from the resolved connector pins."""
+
+    primary = ir.power_inputs[0]
+    connector = primary.connector
+    pos_pin = primary.positive_pin
+    gnd_pin = primary.ground_pin
+    pos_name = primary.positive_name or "VIN"
+    gnd_name = primary.ground_name or "GND"
+    if pos_pin and gnd_pin:
+        return (
+            f"Red probe on {_probe_pin(connector, pos_pin, pos_name)}, "
+            f"black probe on {_probe_pin(connector, gnd_pin, gnd_name)}"
+        )
+    return (
+        f"Red probe on the {connector} supply pin, "
+        f"black probe on the {connector} ground pin"
+    )
+
 
 def section_notes(ir: SolverIR) -> dict[str, str]:
     """Section instructions taken from the board's configured inputs."""
@@ -26,7 +77,7 @@ def section_notes(ir: SolverIR) -> dict[str, str]:
             f"Disconnect the bench supply from {primary.connector} before these steps."
         ),
         SECTION_RAILS: (
-            f"Connect the bench supply to {primary.connector}. Red on pin 1, black on pin 2. "
+            f"Connect the bench supply to {primary.connector}. {supply_hookup(ir)}. "
             f"Set {voltage} and confirm it before the later steps.{secondary}"
         ),
         SECTION_SIGNAL: (
@@ -41,7 +92,8 @@ SECTION_NOTES = {
     SECTION_POWER_OFF: "Disconnect the bench supply from the input connector before these steps.",
     SECTION_RAILS: (
         "Connect the bench supply to the input connector named in the board config. "
-        "Red on pin 1, black on pin 2. Set the configured voltage and confirm it before the later steps."
+        "Place the red probe on the supply pin and the black probe on the ground pin of that connector. "
+        "Set the configured voltage and confirm it before the later steps."
     ),
     SECTION_SIGNAL: (
         "Leave the configured supply on. Change other inputs only when the step says so."
@@ -138,10 +190,10 @@ def stimulus_text(node: Node, ir: SolverIR | None = None) -> str:
 
 def instruction(node: Node, ir: SolverIR | None = None) -> str:
     point = node.test_point
-    net = node.net_name
+    target = probe_target(node)
     if node.status == "needs_rule" or node.expected is None:
         return (
-            f"Do not guess a number for {point} ({net}). "
+            f"Do not guess a number for {target}. "
             "This step needs a datasheet rule before it can be tested."
         )
     if node.measurement_type == "continuity":
@@ -166,21 +218,21 @@ def instruction(node: Node, ir: SolverIR | None = None) -> str:
                 " Wait two seconds for the capacitor to charge. "
                 "Under 10 kilohms is a short. A very high reading or OL is a pass."
             ),
-        }.get(net, "")
+        }.get(node.net_name, "")
         return (
-            f"Black lead on circuit ground. Red lead on {point} ({net}). "
+            f"Black lead on circuit ground. Red lead on {target}. "
             f"Write the ohms you read.{extra}"
         )
     if node.measurement_type == "ripple":
         return (
-            f"Black lead on circuit ground. Red lead on {point} ({net}). "
+            f"Black lead on circuit ground. Red lead on {target}. "
             "Prefer a scope on AC, 20 mV per division. Read peak to peak. "
             "With only a meter, use AC millivolts."
         )
     switched = any(part.role == "NPN switch" for part in node.contributing_parts)
     extra = " This reading applies when the driver transistor is switched on." if switched else ""
     return (
-        f"Black lead on circuit ground. Red lead on {point} ({net}). "
+        f"Black lead on circuit ground. Red lead on {target}. "
         f"Meter on DC volts. Write the reading in Measured Value.{extra}"
     )
 

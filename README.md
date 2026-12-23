@@ -6,8 +6,8 @@ The same tree runs on a Windows 10/11 laptop and on Ubuntu. Paths inside the cod
 
 ## Pipeline
 
-1. **EDA adapter.** Auto-detect KiCad 10 (`.kicad_sch` / `.kicad_pro`), EasyEDA Standard JSON or Pro `.epro` / JSON netlist, or Altium Protel `.NET` / `.SchDoc` / `.PrjPcb`. `--eda auto|kicad|easyeda|altium` overrides detection.
-2. **Parser.** Normalize components, pin names, pin-to-net connectivity, and the CSV BOM into one board graph.
+1. **EDA adapter.** Auto-detect KiCad 10 (`.kicad_sch` / `.kicad_pro`), EasyEDA Standard JSON, EasyEDA Pro `.epro` / `.epru` / `.zip` (project2.json + `.epru`) / JSON netlist, or Altium Protel `.NET` / `.SchDoc` / `.PrjPcb`. `--eda auto|kicad|easyeda|altium` overrides detection.
+2. **Parser.** Normalize components, pin names, pin-to-net connectivity, and the CSV or XLSX BOM into one board graph.
 3. **Rule derivation.** Match regulators, module rails, LED drivers, and high-side switches. A block with no rule is emitted as `needs_rule`. The solver does not invent a voltage.
 4. **Worst-case limits.** Propagate resistor, Vref, and supply tolerances into min/typ/max windows.
 5. **ngspice DC cross-check.** When the shared library is available, divider feedback and LED branch current are checked against the hand calculation.
@@ -108,6 +108,16 @@ testgen run tests/fixtures/standin_easyeda \
   --out /tmp/standin-easyeda
 ```
 
+EasyEDA Pro `.epru` (standalone or inside a `.zip` with `project2.json`) plus an `.xlsx` BOM:
+
+```bash
+testgen run tests/fixtures/standin_dual_buck/dual_buck.epru \
+  --bom tests/fixtures/standin_dual_buck/bom_dual_buck.xlsx \
+  --board-config tests/fixtures/standin_dual_buck/board.yaml \
+  --eda easyeda \
+  --out /tmp/standin-dual-buck
+```
+
 Altium Protel netlist, optionally with `.SchDoc` for pin names and component metadata:
 
 ```bash
@@ -118,7 +128,7 @@ testgen run tests/fixtures/standin_altium \
   --out /tmp/standin-altium
 ```
 
-`--eda auto` is the default. A folder that contains both an Altium `.NET` and a `.SchDoc` uses the netlist for connectivity and reads pin names from the schematic. EasyEDA BOM columns such as `Designator`, `Name`/`Value`, `Footprint`, `Manufacturer Part`, and `Supplier Part`/`LCSC Part` are accepted, including UTF-8, UTF-8-SIG, and UTF-16. Altium BOM columns such as `Designator`, `Comment`, `Description`, `Footprint`, and `LibRef` are accepted with comma or semicolon separators.
+`--eda auto` is the default. A folder that contains both an Altium `.NET` and a `.SchDoc` uses the netlist for connectivity and reads pin names from the schematic. EasyEDA Pro `.epru` files are line-oriented `header||body|` records. When both PCB `PAD_NET` connectivity and schematic wiring are present, the PCB map is authoritative and a warning is emitted if a pin disagrees. EasyEDA BOM columns such as `Designator`, `Name`/`Value`/`Comment`, `Footprint`, `Manufacturer Part`, and `Supplier Part`/`LCSC Part` are accepted from `.csv` or `.xlsx`, including UTF-8, UTF-8-SIG, and UTF-16. Altium BOM columns such as `Designator`, `Comment`, `Description`, `Footprint`, and `LibRef` are accepted with comma or semicolon separators.
 
 ## Windows 10 and 11
 
@@ -220,6 +230,7 @@ The committed schematic, netlist, and BOM are produced by one part list (`src/te
 python -m testgen.reference.generate_board
 python tests/fixtures/build_standin.py
 python tests/fixtures/build_cross_eda.py
+python tests/fixtures/build_dual_buck.py
 ```
 
 That command is the same on Windows and Ubuntu. The KiCad generator rewrites:
@@ -229,7 +240,7 @@ That command is the same on Windows and Ubuntu. The KiCad generator rewrites:
 - `reference_board/reference_board.net`
 - `reference_board/reference_board_bom.csv`
 
-`build_cross_eda.py` rewrites the synthetic EasyEDA and Altium stand-ins of the LTE breakout. Those fixtures are stand-ins, not customer boards.
+`build_cross_eda.py` rewrites the synthetic EasyEDA and Altium stand-ins of the LTE breakout. `build_dual_buck.py` rewrites the synthetic EasyEDA Pro dual-buck `.epru`, `.zip`, and `.xlsx` BOM. Those fixtures are stand-ins, not customer boards.
 
 To cross-check with KiCad itself, export a netlist and a BOM. The KiCad netlist's tool line and timestamp will not byte-match the committed file. Compare reference designators, pin numbers, and net names.
 

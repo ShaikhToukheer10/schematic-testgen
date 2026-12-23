@@ -25,8 +25,17 @@ def detect_eda(path: Path) -> str:
         suffix = candidate.suffix.lower()
         if suffix in {".kicad_sch", ".kicad_pro"}:
             return "kicad"
-        if suffix in {".epro", ".enet"}:
+        if suffix in {".epro", ".epro2", ".epru", ".enet"}:
             return "easyeda"
+        if suffix == ".zip":
+            from testgen.adapters.epru import zip_contains_epru
+
+            if zip_contains_epru(candidate):
+                return "easyeda"
+            raise FileNotFoundError(
+                f"Could not detect KiCad, EasyEDA, or Altium inputs at {path}. "
+                "Pass --eda kicad, --eda easyeda, or --eda altium."
+            )
         if suffix in {".schdoc", ".prjpcb"}:
             return "altium"
         if suffix == ".json" and ADAPTERS["easyeda"].matches(candidate):

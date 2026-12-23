@@ -1,4 +1,4 @@
-"""EasyEDA Standard JSON, EasyEDA Pro archives, and JSON netlists."""
+"""EasyEDA Standard JSON, EasyEDA Pro .epro/.epru archives, and JSON netlists."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 from testgen.adapters.base import ComponentRecord, _as_point, assemble_graph, connect_geometry
+from testgen.adapters.epru import looks_like_epru_file, parse_epru_path, zip_contains_epru
 from testgen.parse.schematic import BoardGraph
 
 
@@ -339,15 +340,19 @@ def find_easyeda_source(path: Path) -> Path:
     if candidate.is_file():
         return candidate
     if candidate.is_dir():
-        for pattern in ("*.epro", "*.json", "*.enet"):
+        for pattern in ("*.epru", "*.epro2", "*.epro", "*.zip", "*.json", "*.enet"):
             matches = sorted(candidate.glob(pattern))
             for match in matches:
-                if match.suffix.lower() == ".json":
+                suffix = match.suffix.lower()
+                if suffix == ".json":
                     try:
                         payload = _load_json(match)
                     except (OSError, json.JSONDecodeError):
                         continue
                     if _looks_like_standard(payload) or _looks_like_pro_netlist(payload):
+                        return match
+                elif suffix == ".zip":
+                    if zip_contains_epru(match):
                         return match
                 else:
                     return match
@@ -367,7 +372,10 @@ class EasyEDAAdapter:
     def load(self, path: Path, bom: Path) -> BoardGraph:
         source = find_easyeda_source(path)
         suffix = source.suffix.lower()
-        if suffix == ".epro" or zipfile.is_zipfile(source):
+        warnings: tuple[str, ...] = ()
+        if suffix == ".epru" or looks_like_epru_file(source) or zip_contains_epru(source):
+            records, pin_nets, label, warnings = parse_epru_path(source)
+        elif suffix in {".epro", ".epro2"} or zipfile.is_zipfile(source):
             records, pin_nets, label = _parse_epro(source)
         else:
             payload = _load_json(source)
@@ -378,4 +386,11 @@ class EasyEDAAdapter:
             else:
                 raise ValueError(f"{source} is not an EasyEDA schematic or netlist")
             label = source.name
-        return assemble_graph(records, pin_nets, bom, source=label)
+        return assemble_graph(
+            records,
+            pin_nets,
+            bom,
+            source=label,
+            warnings=warnings,
+            eda="easyeda",
+        )

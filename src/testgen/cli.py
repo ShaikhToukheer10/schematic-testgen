@@ -15,7 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     run = sub.add_parser("run", help="Solve a board and write the technician pack")
     run.add_argument("schematic", help="Project directory or schematic (KiCad, EasyEDA, or Altium)")
-    run.add_argument("--bom", required=True, help="CSV BOM (KiCad, EasyEDA, Altium, or semicolon export)")
+    run.add_argument("--bom", required=True, help="CSV or XLSX BOM (KiCad, EasyEDA, Altium, or semicolon export)")
     run.add_argument("--board-config", required=True, help="YAML or JSON input voltage")
     run.add_argument("--out", required=True, help="Output directory")
     run.add_argument(

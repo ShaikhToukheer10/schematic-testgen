@@ -363,4 +363,4 @@ class AltiumAdapter:
         unique = tuple(dict.fromkeys(warnings))
         for warning in unique:
             _LOG.warning(warning)
-        return assemble_graph(records, pin_nets, bom, source=source, warnings=unique)
+        return assemble_graph(records, pin_nets, bom, source=source, warnings=unique, eda="altium")

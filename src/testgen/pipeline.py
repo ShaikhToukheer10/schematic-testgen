@@ -55,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "schematic",
         type=Path,
-        help="Project directory or schematic file (KiCad, EasyEDA, or Altium)",
+        help="Project directory or schematic file (KiCad, EasyEDA .epru/.zip, or Altium)",
     )
     parser.add_argument("--bom", type=Path, required=True)
     parser.add_argument("--board-config", type=Path, required=True)

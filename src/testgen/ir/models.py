@@ -29,6 +29,8 @@ class Metadata(_Frozen):
     kicad_version: str
     answer_key: str
     schema_version: str = "1.0"
+    eda: str | None = None
+    eda_version: str | None = None
 
 
 class PowerInput(_Frozen):
@@ -37,6 +39,10 @@ class PowerInput(_Frozen):
     nominal_voltage_v: float
     connector: str
     notes: str
+    positive_pin: str | None = None
+    ground_pin: str | None = None
+    positive_name: str | None = None
+    ground_name: str | None = None
 
 
 class Stage(_Frozen):

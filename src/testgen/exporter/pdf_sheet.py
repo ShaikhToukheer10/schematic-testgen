@@ -10,6 +10,7 @@ from testgen.exporter.wording import (
     fail_text,
     format_limit,
     instruction,
+    probe_target,
     section_notes,
     sheet_section,
     stimulus_text,
@@ -58,7 +59,7 @@ def write_technician_pdf(ir: SolverIR, path: Path) -> None:
                 width,
                 5,
                 text=(
-                    f"{node.sequence}. {node.test_point}  {node.net_name}    "
+                    f"{node.sequence}. {probe_target(node)}    "
                     f"expected {low} to {high}"
                 ),
             )

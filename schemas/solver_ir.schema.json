@@ -40,7 +40,9 @@
         "description": { "type": "string", "minLength": 1 },
         "kicad_version": { "type": "string", "minLength": 1 },
         "answer_key": { "type": "string", "minLength": 1 },
-        "schema_version": { "type": "string", "minLength": 1 }
+        "schema_version": { "type": "string", "minLength": 1 },
+        "eda": { "type": ["string", "null"], "minLength": 1 },
+        "eda_version": { "type": ["string", "null"], "minLength": 1 }
       }
     },
     "power_input": {
@@ -52,7 +54,11 @@
         "name": { "type": "string", "minLength": 1 },
         "nominal_voltage_v": { "type": "number" },
         "connector": { "type": "string", "minLength": 1 },
-        "notes": { "type": "string", "minLength": 1 }
+        "notes": { "type": "string", "minLength": 1 },
+        "positive_pin": { "type": ["string", "null"] },
+        "ground_pin": { "type": ["string", "null"] },
+        "positive_name": { "type": ["string", "null"] },
+        "ground_name": { "type": ["string", "null"] }
       }
     },
     "stage": {
