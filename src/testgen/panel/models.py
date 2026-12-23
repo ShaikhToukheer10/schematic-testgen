@@ -46,6 +46,7 @@ class NameplateRow(_Frozen):
     fun_ref: str
     name_plate: str
     mounting: str
+    note: str | None = None
 
 
 class Destination(_Frozen):
@@ -72,6 +73,7 @@ class ConnectionRow(_Frozen):
     cable: str
     level: str
     link_group: str | None
+    link_partners: list[str] = Field(default_factory=list)
     cross_ref: str
     termination_a: Destination
     termination_b: Destination

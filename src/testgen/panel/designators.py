@@ -6,7 +6,11 @@ import re
 from dataclasses import dataclass
 
 _DESIGNATOR = re.compile(
-    r"^(?P<ref>[A-Za-z]{1,4}\d+[A-Za-z]?)(?:\((?P<fn>[^)]+)\))?$"
+    r"^(?P<ref>"
+    r"[A-Za-z]{1,4}\d+[A-Za-z]?"
+    r"|[A-Za-z]+(?:-[A-Za-z0-9]+)+"
+    r"|[A-Za-z]{1,12}"
+    r")(?:\((?P<fn>[^)]+)\))?$"
 )
 _RANGE = re.compile(
     r"^(?P<a>[A-Za-z]{1,4}\d+[A-Za-z]?)\s+to\s+(?P<b>[A-Za-z]{1,4}\d+[A-Za-z]?)$",
@@ -29,6 +33,7 @@ class Expansion:
     designators: tuple[Designator, ...]
     grouped: bool
     flag: str | None = None
+    assembly_note: str | None = None
 
 
 def parse_one(token: str) -> Designator | None:
@@ -74,7 +79,8 @@ def expand_designators(raw: str) -> Expansion:
             True,
             f"grouped reference {text!r} repeats a designator",
         )
-    return Expansion(tuple(found), grouped=len(found) > 1 or any(item.function_code for item in found))
+    grouped = len(found) > 1
+    return Expansion(tuple(found), grouped=grouped)
 
 
 def _expand_range(start: str, end: str) -> list[Designator] | None:

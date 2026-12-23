@@ -107,13 +107,14 @@
     "nameplate_row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["page", "row_index", "fun_ref", "name_plate", "mounting"],
+      "required": ["page", "row_index", "fun_ref", "name_plate", "mounting", "note"],
       "properties": {
         "page": { "type": "integer", "minimum": 1 },
         "row_index": { "type": "integer", "minimum": 1 },
         "fun_ref": { "type": "string" },
         "name_plate": { "type": "string" },
-        "mounting": { "type": "string" }
+        "mounting": { "type": "string" },
+        "note": { "type": ["string", "null"] }
       }
     },
     "destination": {
@@ -140,6 +141,7 @@
         "cable",
         "level",
         "link_group",
+        "link_partners",
         "cross_ref",
         "termination_a",
         "termination_b"
@@ -155,6 +157,7 @@
         "cable": { "type": "string" },
         "level": { "type": "string" },
         "link_group": { "type": ["string", "null"] },
+        "link_partners": { "type": "array", "items": { "type": "string" } },
         "cross_ref": { "type": "string" },
         "termination_a": { "$ref": "#/$defs/destination" },
         "termination_b": { "$ref": "#/$defs/destination" }

@@ -138,13 +138,13 @@ testgen run tests/fixtures/standin_altium \
 
 ## Panel drawing set
 
-`testgen panel` reads a multi-sheet vector PDF. It classifies every page as an equipment list, a terminal connection table, a name plate list, other, or no readable text. Pages without a text layer are listed as needing OCR or manual reading. A classified table that cannot be parsed stops the run with the page number.
+`testgen panel` reads a multi-sheet vector PDF. It classifies every page as an equipment list, a terminal connection table, a name plate list, other, or no readable text. Pages without a text layer are listed as needing OCR or manual reading. Every unreadable equipment list or connection table is reported in one run, and the command exits non-zero without writing a pack. An unreadable name plate list is supporting data only: the run continues and lists that page as not read.
 
 Phase 1 is a parts check: one row per physical designator, with Ok / Missing / Mismatch, as-mounted, and remarks. Missing drawing values are printed as `to be confirmed`. Phase 2 is a power-off continuity check for each tabulated wire and each graphic link. Destinations on another panel are listed separately. The continuity limit comes from `--panel-config`; without it the sheet says `Record reading; limit to be confirmed`. No supply voltage is assumed. Wires that run directly between devices do not appear in terminal tables and are not covered.
 
 ```bash
 python tests/fixtures/build_panel_pdfs.py --out /tmp/standin-panel
-testgen panel /tmp/standin-panel/northfield_panel.pdf \
+testgen panel /tmp/standin-panel/example_panel.pdf \
   --panel-config /tmp/standin-panel/panel.yaml \
   --out /tmp/standin-panel-out
 ```

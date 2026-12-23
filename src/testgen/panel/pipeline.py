@@ -18,11 +18,12 @@ from testgen.panel.classify import classify_pages
 from testgen.panel.config import load_panel_config
 from testgen.panel.connections import parse_connection_page
 from testgen.panel.equipment import parse_equipment_page
-from testgen.panel.errors import PanelError
+from testgen.panel.errors import PanelError, PanelParseError
 from testgen.panel.export import write_json, write_pdf, write_workbook
-from testgen.panel.models import PanelMetadata, PanelPack
+from testgen.panel.models import Finding, PageCoverage, PanelMetadata, PanelPack
 from testgen.panel.nameplate import parse_nameplate_page
 from testgen.panel.pdfread import read_pdf
+from testgen.panel.textutil import CONFIRM
 
 
 def run_panel(
@@ -36,27 +37,58 @@ def run_panel(
     equipment = []
     nameplates = []
     connections = []
+    parse_errors: list[str] = []
+    unread_nameplates: list[int] = []
     by_number = {page.number: page for page in pages}
+    updated_coverage: list[PageCoverage] = []
     for item in coverage:
         page = by_number[item.page]
-        if item.kind == "equipment_list":
-            equipment.extend(parse_equipment_page(page))
-        elif item.kind == "name_plate_list":
-            nameplates.extend(parse_nameplate_page(page))
-        elif item.kind == "connection_table":
-            connections.extend(parse_connection_page(page))
+        try:
+            if item.kind == "equipment_list":
+                equipment.extend(parse_equipment_page(page))
+            elif item.kind == "name_plate_list":
+                nameplates.extend(parse_nameplate_page(page))
+            elif item.kind == "connection_table":
+                connections.extend(parse_connection_page(page))
+            updated_coverage.append(item)
+        except PanelParseError as exc:
+            if item.kind == "name_plate_list":
+                unread_nameplates.append(item.page)
+                updated_coverage.append(
+                    PageCoverage(
+                        page=item.page,
+                        kind=item.kind,
+                        readable_text=item.readable_text,
+                        note="Name plate list was not read. Supporting data only.",
+                    )
+                )
+            else:
+                parse_errors.append(str(exc))
+                updated_coverage.append(item)
+    if parse_errors:
+        raise PanelError("\n".join(parse_errors))
+    coverage = updated_coverage
     panel_ref = infer_panel_ref(config, equipment, connections)
     parts = build_parts_checks(equipment, nameplates, connections)
     wiring, other = build_wiring_checks(connections, panel_ref, config)
     findings = build_findings(coverage, equipment, nameplates, connections, panel_ref)
-    complete = all(item.kind != "no_readable_text" for item in coverage)
+    for page in unread_nameplates:
+        findings.insert(
+            0,
+            Finding(
+                id=f"finding_nameplate_{page}",
+                pages=[page],
+                text=f"Check page {page}: the name plate list was not read. It is supporting data only.",
+            ),
+        )
+    complete = all(item.kind != "no_readable_text" for item in coverage) and not unread_nameplates
     pack = PanelPack(
         metadata=PanelMetadata(
             source_pdf=Path(drawing).name,
-            panel_name=config.panel_name or Path(drawing).stem,
-            revision=config.revision or "A",
-            project=config.project or (config.panel_name or Path(drawing).stem),
-            panel_ref=panel_ref,
+            panel_name=config.panel_name or CONFIRM,
+            revision=config.revision or CONFIRM,
+            project=config.project or CONFIRM,
+            panel_ref=panel_ref or (config.panel_ref or ""),
             continuity_limit_ohm=config.continuity_limit_ohm,
             continuity_limit_text=continuity_limit_text(config),
             complete=complete,

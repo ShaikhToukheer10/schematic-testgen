@@ -10,7 +10,7 @@ from fpdf import FPDF
 
 PANEL = "=NF+CP01"
 OTHER = "=NF+CP02"
-PROJECT = "Northfield Feeder Panel"
+PROJECT = "Example Panel A"
 
 
 class Drawing(FPDF):
@@ -184,9 +184,9 @@ def _connection_page(
         y1 = data_top + start * row_h + row_h / 2
         y2 = data_top + end * row_h + row_h / 2
         if kind == "bracket":
-            pdf.line(pdf.sx(link_x - 3), pdf.sy(y1), pdf.sx(link_x + 2), pdf.sy(y1))
-            pdf.line(pdf.sx(link_x + 2), pdf.sy(y1), pdf.sx(link_x + 2), pdf.sy(y2))
-            pdf.line(pdf.sx(link_x - 3), pdf.sy(y2), pdf.sx(link_x + 2), pdf.sy(y2))
+            pdf.line(pdf.sx(link_x - 2.2), pdf.sy(y1), pdf.sx(link_x + 1.4), pdf.sy(y1))
+            pdf.line(pdf.sx(link_x), pdf.sy(y1), pdf.sx(link_x), pdf.sy(y2))
+            pdf.line(pdf.sx(link_x - 2.2), pdf.sy(y2), pdf.sx(link_x + 1.4), pdf.sy(y2))
         else:
             pdf.line(pdf.sx(link_x), pdf.sy(y1), pdf.sx(link_x), pdf.sy(y2))
             pdf.ellipse(pdf.sx(link_x) - 1.1, pdf.sy(y1) - 1.1, 2.2, 2.2, style="F")
@@ -357,6 +357,21 @@ def ground_truth_main() -> dict:
             {"strip": "X10", "a": "4", "b": "5", "page": 5},
             {"strip": "X20", "a": "4", "b": "5", "page": 6},
         ],
+        "findings": [
+            "Check page 8: the sheet has no readable text layer and needs OCR or manual reading.",
+            "Check page 2: quantity for X10 is blank or malformed ('').",
+            "Check page 2: type for X1 & S1 is blank or malformed ('.').",
+            "Check page 3: quantity for X30 is blank or malformed ('').",
+            "Check page 3: quantity 2 for K4 does not match 1 designator(s).",
+            "Check page 3: quantity for H1, H2 is blank or malformed (', ,').",
+            "Check pages 2, 4: mounting for Q1 differs between the equipment list (DIN rail) and the name plate list (Panel door).",
+            "Check pages 5: designator K9 appears in a connection table and was not found on the equipment list.",
+            "Check the equipment list: terminal strip X30 has no connection table in this drawing set.",
+            "Check page 6: terminal number 3 on strip X20 appears more than once.",
+            "Check pages 5 and 6: X10 terminal 8 and X20 terminal 2 do not list each other as destinations.",
+            "Check pages 6 and 5: X20 terminal 2 and X10 terminal 9 do not list each other as destinations.",
+            "Check pages 6 and 5: X20 terminal 7 and X10 terminal 4 do not list each other as destinations.",
+        ],
         "designators": [
             "K1",
             "K2",
@@ -412,6 +427,20 @@ def build_shifted(path: Path) -> Path:
     return build_main(path, scale=0.82, origin=(36.0, 28.0))
 
 
+def build_two_unparseable(path: Path) -> Path:
+    pdf = Drawing()
+    for sheet in ("EL98", "EL99"):
+        pdf.start("EQUIPMENT LIST", sheet)
+        pdf.set_font("Helvetica", size=11)
+        pdf.set_xy(30, 40)
+        pdf.cell(text="FUN. REF.  DESCRIPTION  SPECIFICATION  MAKE, COUNTRY  TYPE  MOUNTING  QTY./PANEL")
+        pdf.set_xy(30, 50)
+        pdf.cell(text="K1  Auxiliary relay  24 VDC  Ardent Relay  AR-24  DIN rail  1")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pdf.output(path)
+    return path
+
+
 def build_unparseable(path: Path) -> Path:
     pdf = Drawing()
     pdf.start("EQUIPMENT LIST", "EL99")
@@ -434,9 +463,9 @@ def shifted_ground_truth() -> dict:
 def write_bundle(out_dir: Path) -> dict[str, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = {
-        "main": build_main(out_dir / "northfield_panel.pdf"),
-        "shifted": build_shifted(out_dir / "northfield_panel_shifted.pdf"),
-        "unparseable": build_unparseable(out_dir / "northfield_unparseable.pdf"),
+        "main": build_main(out_dir / "example_panel.pdf"),
+        "shifted": build_shifted(out_dir / "example_panel_shifted.pdf"),
+        "unparseable": build_unparseable(out_dir / "example_panel_unparseable.pdf"),
     }
     (out_dir / "ground_truth_main.json").write_text(
         json.dumps(ground_truth_main(), indent=2) + "\n", encoding="utf-8"

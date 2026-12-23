@@ -78,11 +78,16 @@ def write_pdf(pack: PanelPack, path: Path) -> None:
     document.set_font("Helvetica", size=10)
     document.cell(text="Technician: ________    Date: ________    Sign-off: ________")
     document.ln(6)
-    document.multi_cell(document.epw, 5, text=f"Panel ref {pack.metadata.panel_ref or 'to be confirmed'}")
+    document.multi_cell(
+        document.epw,
+        5,
+        text=f"Panel ref {pack.metadata.panel_ref or 'to be confirmed'}",
+        align="L",
+    )
     document.ln(2)
     for note in pack.notes:
         document.set_x(document.l_margin)
-        document.multi_cell(document.epw, 4, text=note)
+        document.multi_cell(document.epw, 4, text=note, align="L")
     document.ln(2)
     document.set_font("Helvetica", "B", 12)
     document.cell(text="Coverage")
@@ -94,15 +99,18 @@ def write_pdf(pack: PanelPack, path: Path) -> None:
             document.epw,
             4,
             text=f"Page {page.page}: {page.kind.replace('_', ' ')}. {page.note}",
+            align="L",
         )
     _pdf_section(document, "Phase 1 - Parts check", pack)
     for check in pack.parts_checks:
+        _keep_with_heading(document, 22)
         document.set_x(document.l_margin)
         document.set_font("Helvetica", "B", 9)
         document.multi_cell(
             document.epw,
             5,
             text=f"{check.sequence}. {check.designator}    page {check.page}    source {check.source_fun_ref}",
+            align="L",
         )
         document.set_font("Helvetica", size=9)
         document.set_x(document.l_margin)
@@ -114,44 +122,52 @@ def write_pdf(pack: PanelPack, path: Path) -> None:
                 f"Maker: {check.maker}. Type: {check.type}. Mounting: {check.mounting}. "
                 f"Quantity: {check.quantity}."
             ),
+            align="L",
         )
         if check.quantity_note:
             document.set_x(document.l_margin)
-            document.multi_cell(document.epw, 4, text=check.quantity_note)
+            document.multi_cell(document.epw, 4, text=check.quantity_note, align="L")
         if check.flags:
             document.set_x(document.l_margin)
-            document.multi_cell(document.epw, 4, text="Flags: " + "; ".join(check.flags))
+            document.multi_cell(document.epw, 4, text="Flags: " + "; ".join(check.flags), align="L")
         document.set_x(document.l_margin)
         document.multi_cell(
             document.epw,
             4,
             text="Result: Ok / Missing / Mismatch     As mounted: ________     Remarks: ________",
+            align="L",
         )
         document.ln(1)
     _pdf_section(document, "Phase 2 - Wiring check (all power off)", pack)
     document.set_font("Helvetica", size=9)
     document.set_x(document.l_margin)
-    document.multi_cell(document.epw, 4, text=pack.metadata.continuity_limit_text)
+    document.multi_cell(document.epw, 4, text=pack.metadata.continuity_limit_text, align="L")
     for check in pack.wiring_checks:
         _pdf_wire(document, check)
     _pdf_section(document, "Other panel destinations - not testable inside this panel alone", pack)
     if not pack.other_panel_checks:
         document.set_font("Helvetica", size=9)
-        document.multi_cell(document.epw, 4, text="None.")
+        document.multi_cell(document.epw, 4, text="None.", align="L")
     for check in pack.other_panel_checks:
         _pdf_wire(document, check)
     _pdf_section(document, "Findings for the reviewer", pack)
     document.set_font("Helvetica", size=9)
     if not pack.findings:
-        document.multi_cell(document.epw, 4, text="None.")
+        document.multi_cell(document.epw, 4, text="None.", align="L")
     for finding in pack.findings:
         document.set_x(document.l_margin)
-        document.multi_cell(document.epw, 4, text=finding.text)
+        document.multi_cell(document.epw, 4, text=finding.text, align="L")
     path.parent.mkdir(parents=True, exist_ok=True)
     document.output(Path(path))
 
 
+def _keep_with_heading(document: FPDF, needed: float) -> None:
+    if document.get_y() + needed > document.page_break_trigger:
+        document.add_page()
+
+
 def _pdf_section(document: FPDF, title: str, pack: PanelPack) -> None:
+    _keep_with_heading(document, 28)
     document.ln(3)
     document.set_font("Helvetica", "B", 12)
     document.set_x(document.l_margin)
@@ -162,12 +178,14 @@ def _pdf_section(document: FPDF, title: str, pack: PanelPack) -> None:
 def _pdf_wire(document: FPDF, check) -> None:
     pages = ", ".join(str(page) for page in check.pages)
     refs = ", ".join(check.cross_refs) if check.cross_refs else "none"
+    _keep_with_heading(document, 18)
     document.set_x(document.l_margin)
     document.set_font("Helvetica", "B", 9)
     document.multi_cell(
         document.epw,
         5,
         text=f"{check.sequence}. {check.kind}: {check.probe_a.label}  <->  {check.probe_b.label}",
+        align="L",
     )
     document.set_font("Helvetica", size=9)
     document.set_x(document.l_margin)
@@ -175,9 +193,15 @@ def _pdf_wire(document: FPDF, check) -> None:
         document.epw,
         4,
         text=f"{check.instruction} Pages {pages}. Cross-ref {refs}. {check.limit_text}.",
+        align="L",
     )
     document.set_x(document.l_margin)
-    document.multi_cell(document.epw, 4, text="Reading: ________    Result: Pass / Fail    Remarks: ________")
+    document.multi_cell(
+        document.epw,
+        4,
+        text="Reading: ________    Result: Pass / Fail    Remarks: ________",
+        align="L",
+    )
     document.ln(1)
 
 

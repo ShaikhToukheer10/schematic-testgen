@@ -5,47 +5,42 @@ from __future__ import annotations
 import re
 
 from testgen.panel.errors import PanelParseError
+from testgen.panel.geometry import collect_edges
 from testgen.panel.models import ConnectionRow, Destination
 from testgen.panel.pdfread import PageGeometry
-from testgen.panel.tables import column_spans, require_table, row_bands
+from testgen.panel.tables import extract_table
 from testgen.panel.textutil import collapse, header_key
+
+_PANEL_WORD = re.compile(r"^=[A-Za-z0-9+=\-]+$")
 
 
 def parse_connection_page(page: PageGeometry) -> list[ConnectionRow]:
     strip_panel, strip = _strip_identity(page)
-    def predicate(blob: str, _grid: list[list[str]]) -> bool:
-        return "TERM" in blob or "CROSS REF" in blob or "TERMINATION" in blob
-
-    table, grid = require_table(page, predicate, "Connection table")
-    mapping, header_end = _map_columns(grid)
+    table = extract_table(page, "connection_table")
+    mapping = _map_columns(table.grid, table.header_end)
     if mapping.get("terminal") is None:
         raise PanelParseError(page.number, "Connection table has no terminal-number column.")
-    bands = row_bands(table)
-    spans = column_spans(table)
-    link_col = mapping.get("link")
-    link_groups = _detect_links(page, bands, spans, link_col, header_end, grid, mapping)
+    pairs = _detect_links(page, table, mapping)
+    partners: dict[str, list[str]] = {}
+    for left, right in pairs:
+        partners.setdefault(left, []).append(right)
+        partners.setdefault(right, []).append(left)
 
     rows: list[ConnectionRow] = []
     last_terminal: str | None = None
     data_index = 0
-    for offset, raw in enumerate(grid):
-        if offset <= header_end:
+    for offset, raw in enumerate(table.grid):
+        if offset <= table.header_end:
             continue
         terminal = _cell(raw, mapping.get("terminal"))
-        dest_a = Destination(
-            panel=_cell(raw, mapping.get("a_panel")),
-            item=_cell(raw, mapping.get("a_item")),
-            pin=_cell(raw, mapping.get("a_pin")),
-        )
-        dest_b = Destination(
-            panel=_cell(raw, mapping.get("b_panel")),
-            item=_cell(raw, mapping.get("b_item")),
-            pin=_cell(raw, mapping.get("b_pin")),
-        )
+        dest_a = _destination(raw, mapping, "a")
+        dest_b = _destination(raw, mapping, "b")
         cable = _cell(raw, mapping.get("cable"))
         level = _cell(raw, mapping.get("level"))
         cross_ref = _cell(raw, mapping.get("cross_ref"))
         empty_dest = dest_a.is_empty() and dest_b.is_empty()
+        if _grid_letter_only(terminal):
+            terminal = ""
         if not terminal and empty_dest and not cable and not cross_ref:
             continue
         continuation = False
@@ -63,6 +58,7 @@ def parse_connection_page(page: PageGeometry) -> list[ConnectionRow]:
             last_terminal = terminal
         spare = (not continuation) and empty_dest
         data_index += 1
+        linked = partners.get(terminal, []) if not continuation else []
         rows.append(
             ConnectionRow(
                 page=page.number,
@@ -74,7 +70,8 @@ def parse_connection_page(page: PageGeometry) -> list[ConnectionRow]:
                 spare=spare,
                 cable=cable,
                 level=level,
-                link_group=link_groups.get(terminal) if not continuation else None,
+                link_group=linked[0] if linked else None,
+                link_partners=linked,
                 cross_ref=cross_ref,
                 termination_a=dest_a,
                 termination_b=dest_b,
@@ -85,74 +82,106 @@ def parse_connection_page(page: PageGeometry) -> list[ConnectionRow]:
     return rows
 
 
-_PANEL_WORD = re.compile(r"^=[A-Za-z0-9+]+$")
-_STRIP_WORD = re.compile(r"^X\d+[A-Za-z]?$")
+def split_destination_text(text: str) -> Destination:
+    parts = collapse(text).split()
+    if not parts:
+        return Destination(panel="", item="", pin="")
+    if len(parts) == 1:
+        return Destination(panel="", item=parts[0], pin="")
+    if parts[0].startswith("=") or parts[0].startswith("+"):
+        return Destination(panel=parts[0], item=" ".join(parts[1:-1]), pin=parts[-1])
+    if len(parts) == 2:
+        return Destination(panel="", item=parts[0], pin=parts[1])
+    return Destination(panel=parts[0], item=" ".join(parts[1:-1]), pin=parts[-1])
+
+
+def _destination(raw: list[str], mapping: dict[str, int | None], side: str) -> Destination:
+    panel = _cell(raw, mapping.get(f"{side}_panel"))
+    item = _cell(raw, mapping.get(f"{side}_item"))
+    pin = _cell(raw, mapping.get(f"{side}_pin"))
+    combined = _cell(raw, mapping.get(f"{side}_dest"))
+    if combined and not (panel or item or pin):
+        return split_destination_text(combined)
+    if panel and not item and not pin and " " in panel:
+        return split_destination_text(panel)
+    if item and not panel and not pin and " " in item:
+        return split_destination_text(item)
+    return Destination(panel=panel, item=item, pin=pin)
 
 
 def _strip_identity(page: PageGeometry) -> tuple[str, str]:
-    words = page.words or []
-    strip_title_top = None
-    for word in words:
-        if header_key(word.get("text", "")) == "TERMINAL STRIP" or word.get("text", "").lower() == "terminal":
-            strip_title_top = word.get("top")
-            break
-    candidates: list[tuple[float, str, str]] = []
+    words = [word for word in page.words if word.get("upright", True)]
+    title_top = None
     for index, word in enumerate(words):
-        text = word.get("text", "")
-        if not _PANEL_WORD.match(text):
+        key = header_key(word.get("text", ""))
+        nxt = header_key(words[index + 1]["text"]) if index + 1 < len(words) else ""
+        if key == "TERMINAL" and nxt == "STRIP":
+            title_top = word["top"]
+            break
+        if key == "TERMINAL STRIP":
+            title_top = word["top"]
+            break
+    if title_top is None:
+        raise PanelParseError(page.number, "Connection table does not name the terminal strip.")
+    above = [
+        word
+        for word in words
+        if word["bottom"] <= title_top + 1 and title_top - word["bottom"] <= 18
+    ]
+    above.sort(key=lambda item: item["x0"])
+    panel = ""
+    name = ""
+    for word in above:
+        text = word["text"].strip()
+        if _PANEL_WORD.match(text):
+            panel = text
             continue
-        for other in words[index + 1 : index + 6]:
-            if abs(other.get("top", 0) - word.get("top", 0)) > 4:
-                continue
-            if _STRIP_WORD.match(other.get("text", "")):
-                distance = 0.0 if strip_title_top is None else abs(word.get("top", 0) - strip_title_top)
-                candidates.append((distance, text, other["text"]))
+        if panel and text and header_key(text) not in {"TERMINAL", "STRIP"}:
+            name = text
+            break
+    if not name:
+        # Title may sit on the same line as the panel ref, slightly above "Terminal strip".
+        line = [word for word in words if abs(word["top"] - (title_top - 12)) < 10]
+        line.sort(key=lambda item: item["x0"])
+        for index, word in enumerate(line):
+            if _PANEL_WORD.match(word["text"]) and index + 1 < len(line):
+                panel = word["text"]
+                name = line[index + 1]["text"]
                 break
-    if candidates:
-        candidates.sort(key=lambda item: item[0])
-        return candidates[0][1], candidates[0][2]
-    text = page.upright_text()
-    match = re.search(r"(=[A-Za-z0-9+]+)\s+(X\d+)\b", text)
-    if match:
-        return match.group(1), match.group(2)
-    raise PanelParseError(page.number, "Connection table does not name the terminal strip.")
+    if not name:
+        raise PanelParseError(page.number, "Connection table does not name the terminal strip.")
+    return panel, name
 
 
-def _map_columns(grid: list[list[str]]) -> tuple[dict[str, int | None], int]:
+def _map_columns(grid: list[list[str]], header_end: int) -> dict[str, int | None]:
     width = max(len(row) for row in grid)
     combined = [""] * width
-    header_end = 0
-    for index, row in enumerate(grid[:4]):
-        keys = [header_key(cell) for cell in row]
-        blob = " ".join(keys)
-        if any(token in blob for token in ("TERM", "CROSS", "TERMINATION", "PANEL", "LINK", "LEVEL", "CABLE")):
-            header_end = index
-            for col in range(width):
-                piece = keys[col] if col < len(keys) else ""
-                combined[col] = collapse(f"{combined[col]} {piece}")
-        elif index > 0:
-            break
+    for row in grid[: header_end + 1]:
+        for col in range(width):
+            piece = header_key(row[col]) if col < len(row) else ""
+            combined[col] = collapse(f"{combined[col]} {piece}")
     mapping: dict[str, int | None] = {
         "cable": None,
         "a_panel": None,
         "a_item": None,
         "a_pin": None,
+        "a_dest": None,
         "level": None,
         "link": None,
+        "bracket": None,
         "terminal": None,
         "cross_ref": None,
         "b_panel": None,
         "b_item": None,
         "b_pin": None,
+        "b_dest": None,
     }
     term_col = None
     for col, key in enumerate(combined):
-        if mapping["terminal"] is None and (
-            key in {"TERM NO", "TERMINAL NO", "TERM", "NO"} or "TERM NO" in key or "TERMINAL NO" in key
-        ):
+        if mapping["terminal"] is None and ("TERM NO" in key or "TERMINAL NO" in key or key in {"TERM", "NO"}):
             mapping["terminal"] = col
             term_col = col
-        elif mapping["cross_ref"] is None and ("CROSS REF" in key or "CROSSREF" in key or key == "CROSS"):
+        elif mapping["cross_ref"] is None and ("CROSS REF" in key or key in {"CROSS", "REF"}):
             mapping["cross_ref"] = col
         elif mapping["link"] is None and "LINK" in key:
             mapping["link"] = col
@@ -160,13 +189,15 @@ def _map_columns(grid: list[list[str]]) -> tuple[dict[str, int | None], int]:
             mapping["level"] = col
         elif mapping["cable"] is None and "CABLE" in key:
             mapping["cable"] = col
+    if mapping["link"] is not None and mapping["link"] > 0 and not combined[mapping["link"] - 1]:
+        mapping["bracket"] = mapping["link"] - 1
     if term_col is None:
-        return mapping, header_end
+        return mapping
     left = list(range(0, term_col))
-    right = list(range(term_col + 1, width))
+    right = list(range((mapping["cross_ref"] or term_col) + 1, width))
     _assign_destination(mapping, combined, left, "a")
     _assign_destination(mapping, combined, right, "b")
-    return mapping, header_end
+    return mapping
 
 
 def _assign_destination(mapping: dict[str, int | None], combined: list[str], columns: list[int], side: str) -> None:
@@ -182,27 +213,23 @@ def _assign_destination(mapping: dict[str, int | None], combined: list[str], col
     ]
     panel_cols = [col for col in useful if "PANEL" in combined[col]]
     item_cols = [col for col in useful if "ITEM" in combined[col] or "DEVICE" in combined[col]]
-    pin_cols = [col for col in useful if "PIN" in combined[col] or combined[col] in {"TERM", "TERMINAL"}]
+    pin_cols = [col for col in useful if "PIN" in combined[col]]
+    dest_cols = [col for col in useful if "TERMINATION" in combined[col]]
     if panel_cols:
         mapping[f"{side}_panel"] = panel_cols[0] if side == "a" else panel_cols[-1]
     if item_cols:
         mapping[f"{side}_item"] = item_cols[0] if side == "a" else item_cols[-1]
     if pin_cols:
         mapping[f"{side}_pin"] = pin_cols[0] if side == "a" else pin_cols[-1]
-    leftover = [col for col in useful if col not in {mapping[f"{side}_panel"], mapping[f"{side}_item"], mapping[f"{side}_pin"]}]
-    # Two-row headers often leave PANEL / ITEM / PIN as the only tokens.
-    if mapping[f"{side}_panel"] is None or mapping[f"{side}_item"] is None or mapping[f"{side}_pin"] is None:
-        ordered = [col for col in useful]
-        if side == "b":
-            ordered = list(reversed(ordered))
-            # keep left-to-right for B after skipping cross-ref
-            ordered = [col for col in useful]
-        if len(ordered) >= 3:
-            mapping[f"{side}_panel"] = mapping[f"{side}_panel"] or ordered[0]
-            mapping[f"{side}_item"] = mapping[f"{side}_item"] or ordered[1]
-            mapping[f"{side}_pin"] = mapping[f"{side}_pin"] or ordered[2]
-        elif leftover and mapping[f"{side}_item"] is None:
-            mapping[f"{side}_item"] = leftover[0]
+    if dest_cols and mapping[f"{side}_panel"] is None:
+        mapping[f"{side}_dest"] = dest_cols[0] if side == "a" else dest_cols[-1]
+    if (
+        mapping[f"{side}_dest"] is None
+        and mapping[f"{side}_panel"] is None
+        and mapping[f"{side}_item"] is None
+        and useful
+    ):
+        mapping[f"{side}_dest"] = useful[0] if side == "a" else useful[-1]
 
 
 def _cell(row: list[str], index: int | None) -> str:
@@ -211,73 +238,73 @@ def _cell(row: list[str], index: int | None) -> str:
     return row[index]
 
 
-def _detect_links(
-    page: PageGeometry,
-    bands: list[tuple[float, float]],
-    spans: list[tuple[float, float]],
-    link_col: int | None,
-    header_end: int,
-    grid: list[list[str]],
-    mapping: dict[str, int | None],
-) -> dict[str, str]:
-    if link_col is None or link_col >= len(spans) or not bands:
-        return {}
-    x0, x1 = spans[link_col]
-    if x1 <= x0:
-        return {}
-    strokes = []
-    for line in page.lines:
-        lx0, lx1 = min(line["x0"], line["x1"]), max(line["x0"], line["x1"])
-        top, bottom = min(line["top"], line["bottom"]), max(line["top"], line["bottom"])
-        cx = (lx0 + lx1) / 2
-        # Ignore the ruled cell borders; links sit inside the Link column.
-        if cx <= x0 + 1.2 or cx >= x1 - 1.2:
-            continue
-        strokes.append((lx0, lx1, top, bottom, abs(line["x1"] - line["x0"]) < 1.5))
-    data_bands = bands[header_end + 1 :]
+def _grid_letter_only(text: str) -> bool:
+    return len(text) == 1 and text.isalpha()
+
+
+def _detect_links(page: PageGeometry, table, mapping: dict[str, int | None]) -> list[tuple[str, str]]:
+    link_word = None
+    for word in page.words:
+        if header_key(word.get("text", "")) == "LINK":
+            link_word = word
+            break
+    if link_word is None:
+        return []
+    search_x0 = link_word["x0"] - 28
+    search_x1 = link_word["x1"] + 10
+    data_bands = table.bands[table.header_end + 1 :]
+    if not data_bands:
+        return []
+    row_h = sum(bottom - top for top, bottom in data_bands) / len(data_bands)
     terminals: list[str | None] = []
-    for offset, raw in enumerate(grid):
-        if offset <= header_end:
+    last = None
+    for offset, raw in enumerate(table.grid):
+        if offset <= table.header_end:
             continue
-        terminals.append(_cell(raw, mapping.get("terminal")) or None)
-    linked_rows: set[int] = set()
-    for _lx0, _lx1, top, bottom, vertical in strokes:
-        if not vertical:
-            continue
-        if bottom - top < 6:
-            continue
-        covered = []
-        for index, (band_top, band_bottom) in enumerate(data_bands):
-            mid = (band_top + band_bottom) / 2
-            if top - 2 <= mid <= bottom + 2:
-                covered.append(index)
-        if len(covered) >= 2:
-            linked_rows.update(covered)
-    # Bracket ticks: short horizontal strokes inside the link column.
-    horiz = [stroke for stroke in strokes if not stroke[4] and (stroke[1] - stroke[0]) >= 3]
-    if len(horiz) >= 2:
-        ys = sorted((stroke[2] + stroke[3]) / 2 for stroke in horiz)
-        top, bottom = ys[0], ys[-1]
-        for index, (band_top, band_bottom) in enumerate(data_bands):
-            mid = (band_top + band_bottom) / 2
-            if top - 2 <= mid <= bottom + 2:
-                linked_rows.add(index)
-    groups: dict[str, str] = {}
-    current: list[tuple[int, str]] = []
-    group_no = 1
-    def flush() -> None:
-        nonlocal group_no, current
-        numbered = [item for item in current if item[1]]
-        if len(numbered) >= 2:
-            label = f"L{group_no}"
-            group_no += 1
-            for _index, terminal in numbered:
-                groups[terminal] = label
-        current = []
-    for index, terminal in enumerate(terminals):
-        if index in linked_rows and terminal:
-            current.append((index, terminal))
+        terminal = _cell(raw, mapping.get("terminal")) or None
+        if terminal and _grid_letter_only(terminal):
+            terminal = None
+        if terminal:
+            last = terminal
+            terminals.append(terminal)
         else:
-            flush()
-    flush()
-    return groups
+            terminals.append(last)
+    edges = collect_edges(page)
+    long_xs = [
+        edge.cx
+        for edge in edges
+        if edge.vertical and edge.height > row_h * 2.6 and search_x0 - 4 <= edge.cx <= search_x1 + 4
+    ]
+    pairs: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for edge in edges:
+        if not edge.vertical:
+            continue
+        if not (search_x0 <= edge.cx <= search_x1):
+            continue
+        if edge.height < row_h * 0.55 or edge.height > row_h * 2.4:
+            continue
+        if any(abs(edge.cx - long_x) <= 1.1 for long_x in long_xs):
+            continue
+        ends = []
+        for index, (top, bottom) in enumerate(data_bands):
+            mid = (top + bottom) / 2
+            if abs(edge.top - mid) <= row_h * 0.35 or abs(edge.bottom - mid) <= row_h * 0.35:
+                ends.append(index)
+        if len(ends) != 2:
+            ends = [
+                index
+                for index, (top, bottom) in enumerate(data_bands)
+                if edge.top - 1.5 <= (top + bottom) / 2 <= edge.bottom + 1.5
+            ]
+        if len(ends) != 2:
+            continue
+        left = terminals[ends[0]] if ends[0] < len(terminals) else None
+        right = terminals[ends[1]] if ends[1] < len(terminals) else None
+        if not left or not right or left == right:
+            continue
+        key = tuple(sorted((left, right), key=lambda item: (len(item), item)))
+        if key not in seen:
+            seen.add(key)
+            pairs.append((left, right))
+    return pairs

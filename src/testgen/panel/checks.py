@@ -84,15 +84,25 @@ def build_parts_checks(
         if qty_problem:
             flags.append(f"quantity is {qty_problem}")
         designators = list(expansion.designators)
+        assembly = (
+            qty_problem is None
+            and qty_text == "1"
+            and not expansion.flag
+            and len(designators) == 2
+            and "&" in row.fun_ref
+        )
         if (
             qty_problem is None
             and qty_text.isdigit()
             and not expansion.flag
             and int(qty_text) != len(designators)
+            and not assembly
         ):
             flags.append(
                 f"quantity {qty_text} disagrees with {len(designators)} designator(s)"
             )
+        if assembly:
+            flags.append("quantity 1 with two designators may be one assembly")
         grouped_keep = bool(expansion.flag)
         targets = (
             [(row.fun_ref, True)]
@@ -113,10 +123,10 @@ def build_parts_checks(
             else:
                 flags_for_item = list(flags)
             quantity_note = None
-            quantity_out = qty_text if qty_text else CONFIRM
+            quantity_out = CONFIRM if qty_problem else qty_text
             if (
                 looks_like_terminal_strip(designator, row.description)
-                and qty_problem == "blank"
+                and qty_problem in {"blank", "malformed"}
                 and designator in strip_counts
             ):
                 quantity_note = (
@@ -221,11 +231,21 @@ def build_findings(
                 [row.page],
                 f"Check page {row.page}: grouped reference {row.fun_ref!r} was kept together ({expansion.flag}).",
             )
-        elif qty_problem is None and qty_text.isdigit() and int(qty_text) != len(expansion.designators):
+        elif (
+            qty_problem is None
+            and qty_text.isdigit()
+            and int(qty_text) != len(expansion.designators)
+            and not (qty_text == "1" and len(expansion.designators) == 2 and "&" in row.fun_ref)
+        ):
             add(
                 [row.page],
                 f"Check page {row.page}: quantity {qty_text} for {row.fun_ref} does not match "
                 f"{len(expansion.designators)} designator(s).",
+            )
+        elif qty_text == "1" and len(expansion.designators) == 2 and "&" in row.fun_ref:
+            add(
+                [row.page],
+                f"Check page {row.page}: {row.fun_ref} has quantity 1. This may be one assembly.",
             )
         for item in expansion.designators:
             known_refs.add(item.ref)
@@ -251,21 +271,28 @@ def build_findings(
             )
 
     tables_by_strip: dict[str, list[ConnectionRow]] = defaultdict(list)
+    missing: dict[str, set[int]] = defaultdict(set)
+    known_strips = set(tables_by_strip)
     for row in connections:
         tables_by_strip[row.strip].append(row)
+        known_strips.add(row.strip)
+    for row in connections:
         for dest in (row.termination_a, row.termination_b):
             if dest.is_empty():
                 continue
             dest_panel = dest.panel or panel_ref
             if panel_ref and dest_panel and dest_panel != panel_ref:
                 continue
-            item_ref = _base_item(dest.item)
-            if item_ref and item_ref not in known_refs:
-                add(
-                    [row.page],
-                    f"Check page {row.page}: designator {item_ref} appears in the {row.strip} "
-                    "connection table and was not found on the equipment list.",
-                )
+            item_ref = _match_designator(dest.item, known_refs)
+            if item_ref and item_ref not in known_refs and item_ref not in known_strips:
+                missing[item_ref].add(row.page)
+    for item_ref, pages in sorted(missing.items()):
+        page_list = sorted(pages)
+        add(
+            page_list,
+            f"Check pages {', '.join(str(page) for page in page_list)}: designator {item_ref} "
+            "appears in a connection table and was not found on the equipment list.",
+        )
 
     for strip in sorted(strip_refs):
         if strip not in tables_by_strip:
@@ -291,7 +318,7 @@ def build_findings(
     reported: set[tuple] = set()
     for row in connections:
         for dest in (row.termination_a, row.termination_b):
-            remote = _as_strip_terminal(dest, panel_ref)
+            remote = _as_strip_terminal(dest, panel_ref, set(tables_by_strip))
             if remote is None:
                 continue
             remote_strip, remote_term = remote
@@ -310,7 +337,8 @@ def build_findings(
                     )
                 continue
             reverse_ok = any(
-                _points_to(dest_item, row.strip, row.terminal, panel_ref) for dest_item in there_dests
+                _points_to(dest_item, row.strip, row.terminal, panel_ref, set(tables_by_strip))
+                for dest_item in there_dests
             )
             if not reverse_ok:
                 other_pages = sorted({item.page for item in tables_by_strip[remote_strip]})
@@ -332,7 +360,7 @@ def _nameplate_mounting(nameplates: list[NameplateRow]) -> dict[str, str]:
         expansion = expand_designators(row.fun_ref)
         refs = [item.ref for item in expansion.designators] or [row.fun_ref]
         for ref in refs:
-            if not is_blank_marker(row.mounting):
+            if ref and not is_blank_marker(row.mounting):
                 found[ref] = collapse(row.mounting)
     return found
 
@@ -362,6 +390,18 @@ def _base_item(item: str) -> str:
         return parsed.designators[0].ref
     match = re.match(r"^([A-Za-z]{1,4}\d+[A-Za-z]?)", token)
     return match.group(1) if match else token
+
+
+def _match_designator(item: str, known_refs: set[str]) -> str:
+    text = collapse(item)
+    if not text:
+        return ""
+    if text in known_refs:
+        return text
+    token = text.split()[0]
+    if token in known_refs:
+        return token
+    return _base_item(text)
 
 
 def _probe_from_dest(dest: Destination, fallback_panel: str) -> ProbePoint:
@@ -417,27 +457,31 @@ def _collect_wires(connections: list[ConnectionRow], panel_ref: str) -> list[dic
 
 
 def _collect_links(connections: list[ConnectionRow], panel_ref: str) -> list[dict]:
-    groups: dict[tuple[str, str], list[ConnectionRow]] = defaultdict(list)
+    by_term: dict[tuple[str, str], ConnectionRow] = {}
     for row in connections:
-        if row.link_group and row.terminal and not row.continuation:
-            groups[(row.strip, row.link_group)].append(row)
+        if row.terminal and not row.continuation:
+            by_term[(row.strip, row.terminal)] = row
+    seen: set[tuple[str, str, str]] = set()
     links: list[dict] = []
-    for (_strip, _group), rows in groups.items():
-        ordered = []
-        seen = set()
-        for row in rows:
-            if row.terminal not in seen:
-                ordered.append(row)
-                seen.add(row.terminal)
-        for left, right in zip(ordered, ordered[1:]):
-            probe_a = _strip_probe(left)
-            probe_b = _strip_probe(right)
+    for row in connections:
+        if row.continuation or not row.terminal:
+            continue
+        for partner in row.link_partners:
+            key = (row.strip, *sorted((row.terminal, partner), key=lambda item: (len(item), item)))
+            if key in seen:
+                continue
+            other = by_term.get((row.strip, partner))
+            if other is None:
+                continue
+            seen.add(key)
+            probe_a = _strip_probe(row)
+            probe_b = _strip_probe(other)
             links.append(
                 {
                     "kind": "link",
                     "probe_a": probe_a,
                     "probe_b": probe_b,
-                    "pages": [left.page],
+                    "pages": [row.page],
                     "cross_refs": [],
                     "instruction": (
                         f"All power off. Probe {probe_a.label} and {probe_b.label}. "
@@ -450,17 +494,22 @@ def _collect_links(connections: list[ConnectionRow], panel_ref: str) -> list[dic
     return links
 
 
-def _as_strip_terminal(dest: Destination, panel_ref: str) -> tuple[str, str] | None:
+def _as_strip_terminal(
+    dest: Destination, panel_ref: str, strips: set[str]
+) -> tuple[str, str] | None:
     if dest.is_empty():
         return None
     dest_panel = dest.panel or panel_ref
     if panel_ref and dest_panel and dest_panel != panel_ref:
         return None
-    item = _base_item(dest.item)
+    item = collapse(dest.item)
     if not item or not dest.pin:
         return None
-    if re.match(r"^X\d+", item, re.IGNORECASE):
+    if item in strips:
         return item, dest.pin
+    base = _base_item(item)
+    if base in strips:
+        return base, dest.pin
     return None
 
 
@@ -475,6 +524,6 @@ def _terminal_destinations(connections: list[ConnectionRow]) -> dict[tuple[str, 
     return found
 
 
-def _points_to(dest: Destination, strip: str, terminal: str, panel_ref: str) -> bool:
-    remote = _as_strip_terminal(dest, panel_ref)
+def _points_to(dest: Destination, strip: str, terminal: str, panel_ref: str, strips: set[str]) -> bool:
+    remote = _as_strip_terminal(dest, panel_ref, strips)
     return remote == (strip, terminal)
