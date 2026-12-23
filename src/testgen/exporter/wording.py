@@ -188,6 +188,23 @@ def stimulus_text(node: Node, ir: SolverIR | None = None) -> str:
     return " ".join(parts)
 
 
+def direct_feedback_caution(node: Node) -> str:
+    """Plain-language caution when a regulator FB pin is tied to the output."""
+
+    if node.measurement_type != "dc_voltage" or node.expected is None:
+        return ""
+    note = (node.derivation_note or "").lower()
+    if "tied directly" not in note and "directly tied" not in note:
+        return ""
+    low = format_limit(node.expected.min, node.expected.unit)
+    high = format_limit(node.expected.max, node.expected.unit)
+    return (
+        f"Caution: this output is wired to regulate at the reference voltage "
+        f"({low} to {high}). A pass only confirms the board matches its wiring. "
+        "Check the intended output voltage with the designer."
+    )
+
+
 def instruction(node: Node, ir: SolverIR | None = None) -> str:
     point = node.test_point
     target = probe_target(node)
@@ -231,9 +248,11 @@ def instruction(node: Node, ir: SolverIR | None = None) -> str:
         )
     switched = any(part.role == "NPN switch" for part in node.contributing_parts)
     extra = " This reading applies when the driver transistor is switched on." if switched else ""
+    caution = direct_feedback_caution(node)
+    suffix = f" {caution}" if caution else ""
     return (
         f"Black lead on circuit ground. Red lead on {target}. "
-        f"Meter on DC volts. Write the reading in Measured Value.{extra}"
+        f"Meter on DC volts. Write the reading in Measured Value.{extra}{suffix}"
     )
 
 

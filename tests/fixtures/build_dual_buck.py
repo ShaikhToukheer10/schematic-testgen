@@ -118,7 +118,9 @@ def build_epru(*, disagree: bool = False) -> str:
         for pin_id, px, py, number, _name in SYMBOLS[symbol_id]:
             net = nets[number]
             if disagree and ref == "R1" and number == "1":
-                net = "NET_WRONG"
+                # Join R1 pin 1 to the feedback island so grouping, not the
+                # net name, is what the schematic-vs-PCB check can see.
+                net = "NET_FB1"
             wx, wy = x + px, y + py
             wire_id = f"w-{ref}-{number}"
             lines.append(

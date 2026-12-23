@@ -17,6 +17,7 @@ from testgen.exporter.wording import (
     COLUMNS,
     SECTION_ORDER,
     fail_text,
+    direct_feedback_caution,
     format_limit,
     ground_reference,
     instrument_setting,
@@ -82,6 +83,9 @@ def _write_node(
     ir: SolverIR | None = None,
 ) -> None:
     step_text = (instructions or {}).get(node.id) or instruction(node, ir)
+    caution = direct_feedback_caution(node)
+    if caution and caution not in step_text:
+        step_text = f"{step_text} {caution}"
     values = [
         step,
         probe_target(node),
@@ -100,7 +104,7 @@ def _write_node(
         cell.alignment = WRAP
         cell.border = THIN
         cell.fill = YELLOW if column in {8, 9} else ZEBRA
-    sheet.row_dimensions[row].height = 48
+    sheet.row_dimensions[row].height = 72 if caution else 48
 
 
 def _unmerge_all(sheet) -> None:

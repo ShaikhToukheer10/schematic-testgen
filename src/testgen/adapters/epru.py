@@ -27,9 +27,11 @@ _DOC_TYPES = {
     "CONFIG",
     "BLOB",
 }
-_ATTR_KEYS = {"Designator", "Footprint", "Device", "Name", "Value", "Symbol"}
 _PIN_NAME_KEYS = {"Pin Name", "NAME", "Name"}
 _PIN_NUMBER_KEYS = {"Pin Number", "NUMBER", "Number"}
+_SYMBOL_REF_KEYS = ("Symbol", "SymbolName", "Symbols")
+_DEVICE_REF_KEYS = ("Device", "DeviceName", "Devices")
+_SCHEMATIC_DOC_TYPES = {"SCH", "SCH_PAGE", "SYMBOL", "SIM_SCH", "SIMULATION"}
 
 
 @dataclass
@@ -46,6 +48,15 @@ class _SymbolPin:
     y: float
     name: str = ""
     number: str = ""
+    part_id: str = ""
+
+
+@dataclass
+class _SymbolDoc:
+    uuid: str
+    title: str = ""
+    pins: list[_SymbolPin] = field(default_factory=list)
+    parts: list[tuple[str, str]] = field(default_factory=list)
 
 
 def looks_like_epru_text(text: str) -> bool:
@@ -229,6 +240,52 @@ def _resolve_pad_component(
     return component_id, pad_num
 
 
+def _ci_get(meta: dict[str, str] | None, *keys: str) -> str:
+    if not meta:
+        return ""
+    lowered = {str(key).strip().lower(): str(value) for key, value in meta.items() if value not in (None, "")}
+    for key in keys:
+        value = lowered.get(key.strip().lower())
+        if value:
+            return value
+    return ""
+
+
+def _as_ref_id(value: str) -> str:
+    text = (value or "").strip()
+    if not text:
+        return ""
+    if text[0] in "{[":
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError:
+            return text
+        if isinstance(parsed, dict):
+            return str(parsed.get("uuid") or parsed.get("UUID") or parsed.get("id") or "").strip()
+        if isinstance(parsed, list) and parsed:
+            first = parsed[0]
+            if isinstance(first, dict):
+                return str(first.get("uuid") or first.get("UUID") or first.get("id") or "").strip()
+            return str(first).strip()
+    return text
+
+
+def _flatten_mapping(raw: object) -> dict[str, str]:
+    if not isinstance(raw, dict):
+        return {}
+    found: dict[str, str] = {}
+    for key, value in raw.items():
+        if value is None:
+            continue
+        if isinstance(value, dict):
+            nested = _as_ref_id(json.dumps(value, separators=(",", ":")))
+            if nested:
+                found[str(key)] = nested
+            continue
+        found[str(key)] = str(value)
+    return found
+
+
 def _symbol_pins(doc: _Doc) -> list[_SymbolPin]:
     attrs = _attr_map(doc.records)
     pins: list[_SymbolPin] = []
@@ -243,10 +300,14 @@ def _symbol_pins(doc: _Doc) -> list[_SymbolPin]:
             if meta.get(key):
                 name = meta[key]
                 break
+        if not name:
+            name = _ci_get(meta, *_PIN_NAME_KEYS)
         for key in _PIN_NUMBER_KEYS:
             if meta.get(key):
                 number = meta[key]
                 break
+        if not number:
+            number = _ci_get(meta, *_PIN_NUMBER_KEYS)
         pins.append(
             _SymbolPin(
                 pin_id=pin_id,
@@ -254,9 +315,26 @@ def _symbol_pins(doc: _Doc) -> list[_SymbolPin]:
                 y=float(body.get("y", body.get("positionY", 0.0)) or 0.0),
                 name=name or number,
                 number=number or name,
+                part_id=str(body.get("partId") or ""),
             )
         )
     return pins
+
+
+def _uses_y_up(docs: list[_Doc]) -> bool:
+    """True when schematic-family records are tagged Y-up (eprj3 local files).
+
+    Cloud / ``.epru`` exports omit ``yAxisDirection``; a missing field means
+    Y-down screen coordinates. ``rotation`` itself is never flipped.
+    """
+
+    for doc in docs:
+        if doc.doc_type not in _SCHEMATIC_DOC_TYPES:
+            continue
+        for _header, body in doc.records:
+            if body and str(body.get("yAxisDirection") or "").lower() == "up":
+                return True
+    return False
 
 
 def _transform_pin(
@@ -266,8 +344,20 @@ def _transform_pin(
     origin_y: float,
     rotation: float,
     mirror: bool,
+    *,
+    y_up: bool = False,
 ) -> tuple[int, int]:
-    radians = math.radians(rotation)
+    """Place a symbol pin onto the schematic page.
+
+    EasyEDA Pro rotates counter-clockwise, then mirrors horizontally when
+    ``isMirror`` is set, then translates. ``.epru`` / cloud coordinates are
+    Y-down, so the stored CCW angle is applied as a clockwise mathematical
+    rotation in Y-up algebra (equivalently: negate the angle). Local files
+    tagged ``yAxisDirection: up`` keep the Y-up CCW formula.
+    """
+
+    angle = rotation if y_up else -rotation
+    radians = math.radians(angle)
     cos_a = math.cos(radians)
     sin_a = math.sin(radians)
     rotated_x = pin_x * cos_a - pin_y * sin_a
@@ -311,19 +401,127 @@ def _device_index(docs: list[_Doc]) -> dict[str, dict[str, str]]:
                 title = str(body.get("title") or body.get("name") or "")
                 if title:
                     meta["Name"] = title
+                meta.update({key: value for key, value in _flatten_mapping(body.get("attributes")).items() if key not in meta or not meta[key]})
+                meta.update({key: value for key, value in _flatten_mapping(body.get("attrs")).items() if key not in meta or not meta[key]})
             if kind == "ATTR" and body:
                 key = str(body.get("key") or "")
                 if key:
                     meta[key] = str(body.get("value") or "")
         found[doc.uuid] = meta
-        name = meta.get("Name") or meta.get("Manufacturer Part") or ""
+        name = meta.get("Name") or _ci_get(meta, "Name", "Manufacturer Part") or ""
         if name:
             found[name] = meta
     return found
 
 
-def _symbol_index(docs: list[_Doc]) -> dict[str, list[_SymbolPin]]:
-    return {doc.uuid: _symbol_pins(doc) for doc in docs if doc.doc_type == "SYMBOL"}
+def _symbol_catalog(docs: list[_Doc]) -> dict[str, _SymbolDoc]:
+    catalog: dict[str, _SymbolDoc] = {}
+    for doc in docs:
+        if doc.doc_type != "SYMBOL":
+            continue
+        title = ""
+        parts: list[tuple[str, str]] = []
+        for header, body in doc.records:
+            kind = str(header.get("type") or "")
+            if kind == "META" and body:
+                title = str(body.get("title") or body.get("name") or title)
+            if kind == "PART" and body is not None:
+                parts.append((_record_id(header), str(body.get("title") or "")))
+        catalog[doc.uuid] = _SymbolDoc(uuid=doc.uuid, title=title, pins=_symbol_pins(doc), parts=parts)
+        if title and title not in catalog:
+            catalog[title] = catalog[doc.uuid]
+    return catalog
+
+
+def _unique_symbol_for_part(catalog: dict[str, _SymbolDoc], part_id: str) -> str:
+    token = (part_id or "").strip()
+    if not token or token in {"-1", "0"}:
+        return ""
+    matches: list[str] = []
+    seen: set[str] = set()
+    for symbol in catalog.values():
+        if symbol.uuid in seen:
+            continue
+        seen.add(symbol.uuid)
+        if symbol.uuid == token or symbol.title == token:
+            matches.append(symbol.uuid)
+            continue
+        for part_key, part_title in symbol.parts:
+            if token in {part_key, part_title}:
+                matches.append(symbol.uuid)
+                break
+    unique = list(dict.fromkeys(matches))
+    return unique[0] if len(unique) == 1 else ""
+
+
+def _lookup_device(devices: dict[str, dict[str, str]], ref: str) -> dict[str, str] | None:
+    key = _as_ref_id(ref)
+    if not key:
+        return None
+    if key in devices:
+        return devices[key]
+    lowered = key.lower()
+    for name, meta in devices.items():
+        if name.lower() == lowered or str(meta.get("uuid") or "").lower() == lowered:
+            return meta
+    return None
+
+
+def _catalog_uuid(catalog: dict[str, _SymbolDoc], candidate: str) -> str:
+    if not candidate:
+        return ""
+    if candidate in catalog:
+        return catalog[candidate].uuid
+    lowered = candidate.lower()
+    seen: set[str] = set()
+    for symbol in catalog.values():
+        if symbol.uuid in seen:
+            continue
+        seen.add(symbol.uuid)
+        if symbol.uuid.lower() == lowered or symbol.title.lower() == lowered:
+            return symbol.uuid
+    return ""
+
+
+def _resolve_symbol_id(
+    meta: dict[str, str],
+    body: dict,
+    devices: dict[str, dict[str, str]],
+    catalog: dict[str, _SymbolDoc],
+) -> str:
+    body_attrs = _component_attrs(body)
+    candidates = [
+        _as_ref_id(_ci_get(meta, *_SYMBOL_REF_KEYS)),
+        _as_ref_id(_ci_get(body_attrs, *_SYMBOL_REF_KEYS)),
+    ]
+    device = _lookup_device(
+        devices,
+        _ci_get(meta, *_DEVICE_REF_KEYS) or _ci_get(body_attrs, *_DEVICE_REF_KEYS),
+    )
+    if device:
+        candidates.append(_as_ref_id(_ci_get(device, *_SYMBOL_REF_KEYS)))
+    for candidate in candidates:
+        matched = _catalog_uuid(catalog, candidate)
+        if matched:
+            return matched
+    part_id = str(body.get("partId") or _ci_get(meta, "partId", "Part", "Part ID") or "")
+    matched = _unique_symbol_for_part(catalog, part_id)
+    if matched:
+        return matched
+    # A dangling uuid is still returned so the caller can warn that pins
+    # were not placed, rather than silently inventing another symbol.
+    return next((candidate for candidate in candidates if candidate), "")
+
+
+def _pins_for_part(symbol: _SymbolDoc | None, part_id: str) -> list[_SymbolPin]:
+    if symbol is None:
+        return []
+    token = (part_id or "").strip()
+    if token and any(pin.part_id for pin in symbol.pins):
+        selected = [pin for pin in symbol.pins if pin.part_id == token]
+        if selected:
+            return selected
+    return list(symbol.pins)
 
 
 def _merge_record(records: dict[str, ComponentRecord], record: ComponentRecord) -> None:
@@ -344,17 +542,23 @@ def _value_from(meta: dict[str, str], device: dict[str, str] | None) -> str:
     for key in ("Value", "Name", "Comment"):
         if meta.get(key):
             return meta[key]
+        found = _ci_get(meta, key)
+        if found:
+            return found
     if device:
         for key in ("Value", "Name", "Manufacturer Part"):
             if device.get(key):
                 return device[key]
+            found = _ci_get(device, key)
+            if found:
+                return found
     return ""
 
 
 def _parse_pcb(
     docs: list[_Doc],
     devices: dict[str, dict[str, str]],
-    symbols: dict[str, list[_SymbolPin]],
+    catalog: dict[str, _SymbolDoc],
 ) -> tuple[dict[str, ComponentRecord], dict[tuple[str, str], str]]:
     records: dict[str, ComponentRecord] = {}
     pin_nets: dict[tuple[str, str], str] = {}
@@ -370,21 +574,22 @@ def _parse_pcb(
                 continue
             component_id = _record_id(header)
             meta = {**_component_attrs(body), **attrs.get(component_id, {})}
-            ref = meta.get("Designator") or ""
+            ref = _ci_get(meta, "Designator") or meta.get("Designator") or ""
             if not ref:
                 continue
-            device = devices.get(meta.get("Device") or "")
-            symbol_id = meta.get("Symbol") or (device.get("Symbol") if device else "") or ""
+            device = _lookup_device(devices, _ci_get(meta, *_DEVICE_REF_KEYS))
+            symbol_id = _resolve_symbol_id(meta, body, devices, catalog)
+            symbol = catalog.get(symbol_id)
             pin_names = {
                 pin.number: pin.name or pin.number
-                for pin in symbols.get(symbol_id, [])
+                for pin in _pins_for_part(symbol, str(body.get("partId") or ""))
                 if pin.number
             }
             record = ComponentRecord(
                 ref=ref,
                 value=_value_from(meta, device),
-                footprint=meta.get("Footprint") or (device.get("Footprint") if device else "") or "",
-                description=meta.get("Name") or "",
+                footprint=_ci_get(meta, "Footprint") or (_ci_get(device, "Footprint") if device else "") or "",
+                description=_ci_get(meta, "Name") or "",
                 pin_names=pin_names,
             )
             pending[component_id] = record
@@ -412,10 +617,13 @@ def _parse_pcb(
 def _parse_schematic(
     docs: list[_Doc],
     devices: dict[str, dict[str, str]],
-    symbols: dict[str, list[_SymbolPin]],
-) -> tuple[dict[str, ComponentRecord], dict[tuple[str, str], str]]:
+    catalog: dict[str, _SymbolDoc],
+    *,
+    y_up: bool,
+) -> tuple[dict[str, ComponentRecord], dict[tuple[str, str], str], list[str]]:
     records: dict[str, ComponentRecord] = {}
     pin_nets: dict[tuple[str, str], str] = {}
+    warnings: list[str] = []
     for doc in docs:
         if doc.doc_type != "SCH_PAGE":
             continue
@@ -437,22 +645,37 @@ def _parse_schematic(
                     wire_ids.setdefault(group, []).extend(point for line in polylines for point in line)
             elif kind == "COMPONENT":
                 component_id = _record_id(header)
-                meta = attrs.get(component_id, {})
-                ref = meta.get("Designator") or ""
-                device = devices.get(meta.get("Device") or "")
-                symbol_id = meta.get("Symbol") or (device.get("Symbol") if device else "") or ""
+                meta = {**_component_attrs(body), **attrs.get(component_id, {})}
+                ref = _ci_get(meta, "Designator")
+                device = _lookup_device(devices, _ci_get(meta, *_DEVICE_REF_KEYS))
+                symbol_id = _resolve_symbol_id(meta, body, devices, catalog)
+                symbol = catalog.get(symbol_id)
                 origin_x = float(body.get("positionX", body.get("x", 0.0)) or 0.0)
                 origin_y = float(body.get("positionY", body.get("y", 0.0)) or 0.0)
                 rotation = float(body.get("rotation", body.get("angle", 0.0)) or 0.0)
                 mirror = bool(body.get("isMirror") or body.get("mirror"))
+                part_id = str(body.get("partId") or "")
                 pin_names: dict[str, str] = {}
-                for pin in symbols.get(symbol_id, []):
+                symbol_pins = _pins_for_part(symbol, part_id)
+                if ref and not ref.startswith("#") and not symbol_pins:
+                    warnings.append(
+                        f"Schematic part {ref} has no resolved symbol, so its pins were not placed."
+                    )
+                for pin in symbol_pins:
                     number = pin.number or pin.name
                     if not number:
                         continue
                     pin_names[number] = pin.name or number
                     if ref and not ref.startswith("#"):
-                        point = _transform_pin(pin.x, pin.y, origin_x, origin_y, rotation, mirror)
+                        point = _transform_pin(
+                            pin.x,
+                            pin.y,
+                            origin_x,
+                            origin_y,
+                            rotation,
+                            mirror,
+                            y_up=y_up,
+                        )
                         pins.append((ref, number, point))
                 if ref and not ref.startswith("#"):
                     _merge_record(
@@ -460,10 +683,10 @@ def _parse_schematic(
                         ComponentRecord(
                             ref=ref,
                             value=_value_from(meta, device),
-                            footprint=meta.get("Footprint")
-                            or (device.get("Footprint") if device else "")
+                            footprint=_ci_get(meta, "Footprint")
+                            or (_ci_get(device, "Footprint") if device else "")
                             or "",
-                            description=meta.get("Name") or "",
+                            description=_ci_get(meta, "Name") or "",
                             pin_names=pin_names,
                         ),
                     )
@@ -486,22 +709,86 @@ def _parse_schematic(
                 pin_nets.update(connect_geometry(wires, [], named, pins))
             except ValueError:
                 pin_nets.update(connect_geometry(wires, [], [], pins))
-    return records, pin_nets
+    return records, pin_nets, warnings
+
+
+def _pin_label(key: tuple[str, str]) -> str:
+    return f"{key[0]} pin {key[1]}"
+
+
+def _groups(
+    pin_nets: dict[tuple[str, str], str],
+    keys: set[tuple[str, str]],
+) -> dict[tuple[str, str], frozenset[tuple[str, str]]]:
+    by_net: dict[str, set[tuple[str, str]]] = {}
+    for key in keys:
+        by_net.setdefault(pin_nets[key], set()).add(key)
+    grouped: dict[tuple[str, str], frozenset[tuple[str, str]]] = {}
+    for members in by_net.values():
+        frozen = frozenset(members)
+        for key in members:
+            grouped[key] = frozen
+    return grouped
 
 
 def _disagreement_warnings(
     pcb_nets: dict[tuple[str, str], str],
     sch_nets: dict[tuple[str, str], str],
 ) -> list[str]:
-    warnings = []
-    for key, pcb_net in sorted(pcb_nets.items()):
-        sch_net = sch_nets.get(key)
-        if sch_net and sch_net != pcb_net:
-            ref, pin = key
+    """Compare pin grouping, not net names.
+
+    Auto-generated names such as ``N$7`` and ``$1N509`` can label the same
+    island. Connectivity is the set of comparable pins that share a net.
+    """
+
+    warnings: list[str] = []
+    pcb_keys = set(pcb_nets)
+    sch_keys = set(sch_nets)
+    common = pcb_keys & sch_keys
+    pcb_only = sorted(pcb_keys - sch_keys)
+    sch_only = sorted(sch_keys - pcb_keys)
+    if common:
+        pcb_groups = _groups(pcb_nets, common)
+        sch_groups = _groups(sch_nets, common)
+        mismatched = [key for key in sorted(common) if pcb_groups[key] != sch_groups[key]]
+        parent = {key: key for key in mismatched}
+
+        def find(key: tuple[str, str]) -> tuple[str, str]:
+            while parent[key] != key:
+                parent[key] = parent[parent[key]]
+                key = parent[key]
+            return key
+
+        def union(left: tuple[str, str], right: tuple[str, str]) -> None:
+            root_left, root_right = find(left), find(right)
+            if root_left != root_right:
+                parent[root_right] = root_left
+
+        mismatched_set = set(mismatched)
+        for key in mismatched:
+            for other in pcb_groups[key] | sch_groups[key]:
+                if other in mismatched_set:
+                    union(key, other)
+        clusters: dict[tuple[str, str], list[tuple[str, str]]] = {}
+        for key in mismatched:
+            clusters.setdefault(find(key), []).append(key)
+        for cluster in clusters.values():
+            labels = ", ".join(_pin_label(key) for key in sorted(cluster))
             warnings.append(
-                f"Schematic and PCB disagree on {ref} pin {pin}: "
-                f"schematic {sch_net} vs PCB {pcb_net}. PCB PAD_NET connectivity was used."
+                f"Schematic and PCB connectivity disagree on {labels}. "
+                "PCB PAD_NET connectivity was used."
             )
+    missing_bits = []
+    if pcb_only:
+        missing_bits.append("missing on the schematic: " + ", ".join(_pin_label(key) for key in pcb_only))
+    if sch_only:
+        missing_bits.append("missing on the PCB: " + ", ".join(_pin_label(key) for key in sch_only))
+    if missing_bits:
+        warnings.append(
+            "Could not compare schematic and PCB connectivity for pins "
+            + "; ".join(missing_bits)
+            + "."
+        )
     return warnings
 
 
@@ -511,17 +798,18 @@ def parse_epru_text(text: str) -> tuple[dict[str, ComponentRecord], dict[tuple[s
         raise ValueError("EasyEDA Pro .epru has no documents")
     unknown = [doc.doc_type for doc in docs if doc.doc_type and doc.doc_type not in _DOC_TYPES]
     devices = _device_index(docs)
-    symbols = _symbol_index(docs)
-    pcb_records, pcb_nets = _parse_pcb(docs, devices, symbols)
-    sch_records, sch_nets = _parse_schematic(docs, devices, symbols)
+    catalog = _symbol_catalog(docs)
+    y_up = _uses_y_up(docs)
+    pcb_records, pcb_nets = _parse_pcb(docs, devices, catalog)
+    sch_records, sch_nets, sch_warnings = _parse_schematic(docs, devices, catalog, y_up=y_up)
     records: dict[str, ComponentRecord] = {}
     for source in (sch_records, pcb_records):
         for record in source.values():
             _merge_record(records, record)
-    warnings: list[str] = []
+    warnings: list[str] = list(sch_warnings)
     if pcb_nets:
         pin_nets = dict(pcb_nets)
-        if sch_nets:
+        if sch_nets or sch_records:
             warnings.extend(_disagreement_warnings(pcb_nets, sch_nets))
             for key, net in sch_nets.items():
                 pin_nets.setdefault(key, net)
